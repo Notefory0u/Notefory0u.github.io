@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forge Pro — оплата</title>
-<meta name="description" content="Аккаунт Forge и подписка Forge Pro: вход по почте, тарифы, оплата через СБП или криптовалютой.">
+<title>Zenith Pro — оплата</title>
+<meta name="description" content="Аккаунт Zenith и подписка Zenith Pro: вход по почте, тарифы, оплата через СБП или криптовалютой.">
 <meta name="theme-color" content="#0b0c0f">
 <link rel="icon" href="../assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -74,14 +74,14 @@
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="../"><img src="../assets/logo.png" alt="">Forge</a>
+    <a class="brand" href="../"><img src="../assets/logo.png" alt="">Zenith</a>
     <nav><a href="../">На главную</a><a href="https://t.me/notefory0u" target="_blank" rel="noopener">Поддержка</a></nav>
   </div>
 </header>
 
 <main class="wrap">
-  <h1>Forge Pro</h1>
-  <p class="lead">Аккаунт и оплата подписки. Смотреть настройки, советы и инструменты в Forge можно бесплатно. С Forge Pro программа применяет изменения и запускает проверки. Отменить изменения можно всегда, и без подписки тоже.</p>
+  <h1>Zenith Pro</h1>
+  <p class="lead">Аккаунт и оплата подписки. Смотреть настройки, советы и инструменты в Zenith можно бесплатно. С Zenith Pro программа применяет изменения и запускает проверки. Отменить изменения можно всегда, и без подписки тоже.</p>
 
   <div class="grid">
     <div>
@@ -131,7 +131,7 @@
     </div>
 
     <aside class="card">
-      <div class="step" style="margin-bottom:4px">Что даёт Forge Pro</div>
+      <div class="step" style="margin-bottom:4px">Что даёт Zenith Pro</div>
       <ul class="list">
         <li>Применение готовых наборов настроек в 10 играх</li>
         <li>Твики Windows с точкой восстановления</li>
@@ -140,14 +140,14 @@
         <li>Свой сервер Rust</li>
       </ul>
       <p class="faint" style="margin-top:14px">Эффект настроек зависит от компьютера, прирост FPS не гарантируется.</p>
-      <a class="btn btn-ghost" style="width:100%;margin-top:16px" id="download" href="../">Скачать Forge</a>
+      <a class="btn btn-ghost" style="width:100%;margin-top:16px" id="download" href="../">Скачать Zenith</a>
     </aside>
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Forge</span>
+    <span>Zenith</span>
     <a href="../legal/offer.html">Оферта</a>
     <a href="../legal/refund.html">Правила возврата</a>
     <a href="../legal/privacy.html">Политика конфиденциальности</a>
@@ -233,10 +233,10 @@
         const s = rows && rows[0]
         const until = s && s.expires_at ? new Date(s.expires_at) : null
         const pro = !!s && s.status === 'active' && s.plan !== 'free' && (!until || until > new Date())
-        $('badge').textContent = pro ? 'Forge Pro' : 'Без подписки'
+        $('badge').textContent = pro ? 'Zenith Pro' : 'Без подписки'
         $('badge').className = 'badge' + (pro ? ' pro' : '')
         $('avatar').className = 'avatar' + (pro ? ' pro' : '')
-        $('who-plan').textContent = pro ? (until ? `Forge Pro до ${until.toLocaleDateString('ru-RU')}. Новая оплата продлит подписку.` : 'Forge Pro без срока') : 'Подписки нет'
+        $('who-plan').textContent = pro ? (until ? `Zenith Pro до ${until.toLocaleDateString('ru-RU')}. Новая оплата продлит подписку.` : 'Zenith Pro без срока') : 'Подписки нет'
       } catch { $('who-plan').textContent = '' }
     }
     payButtons()
@@ -256,7 +256,7 @@
         b.innerHTML = `<div class="t"></div><div class="p"></div><div class="d"></div>`
         b.querySelector('.t').textContent = p.title
         b.querySelector('.p').textContent = `${Number(p.price_rub).toLocaleString('ru-RU')} ₽`
-        b.querySelector('.d').textContent = `${p.days} дн. Forge Pro`
+        b.querySelector('.d').textContent = `${p.days} дн. Zenith Pro`
         b.onclick = () => { pick = p.id; for (const x of box.children) x.classList.toggle('on', x === b); payButtons() }
         box.appendChild(b)
       }
@@ -267,7 +267,7 @@
   function payButtons() {
     const ready = !!session && !!pick && $('agree').checked
     $('pay-platega').disabled = !ready; $('pay-cryptobot').disabled = !ready
-    $('buy-hint').textContent = !session ? 'Сначала войдите в аккаунт.' : !$('agree').checked ? 'Отметьте согласие с офертой.' : 'Оплата проходит на странице платёжного сервиса. Forge не видит данных счёта и кошелька.'
+    $('buy-hint').textContent = !session ? 'Сначала войдите в аккаунт.' : !$('agree').checked ? 'Отметьте согласие с офертой.' : 'Оплата проходит на странице платёжного сервиса. Zenith не видит данных счёта и кошелька.'
   }
   $('agree').onchange = payButtons
 
@@ -305,7 +305,7 @@
       if (!t) { say('buy-msg', 'Войдите в аккаунт, чтобы увидеть статус оплаты.', 'bad'); return }
       try {
         const r = await req('/functions/v1/pay/status', { method: 'POST', body: { id }, token: t })
-        if (r.status === 'paid') { store(() => localStorage.removeItem('forge.site.payment')); say('buy-msg', 'Оплата получена, Forge Pro включён. Войдите в программе с этой же почтой.', 'ok'); render(); return }
+        if (r.status === 'paid') { store(() => localStorage.removeItem('forge.site.payment')); say('buy-msg', 'Оплата получена, Zenith Pro включён. Войдите в программе с этой же почтой.', 'ok'); render(); return }
         if (r.status !== 'pending') { say('buy-msg', r.status === 'expired' ? 'Время на оплату вышло. Создайте новый платёж.' : 'Оплата отменена.', 'bad'); return }
       } catch { /* try again */ }
       await new Promise((r) => setTimeout(r, 5000))
