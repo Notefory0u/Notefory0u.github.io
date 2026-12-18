@@ -2,104 +2,43 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-8PKkn+6NaWDQ3NzYlrbkKsoH5fwzSCNhUPoBxx32IrI='; script-src-attr 'none'; style-src 'self' 'sha256-xX9dgiJiEEIupehD+HVG0WctSPOKGEI9oTxR/naOrj4='; style-src-attr 'unsafe-hashes' 'sha256-hwzeGLVYoxKE9V2D8rfITBZRJS0DVRQwG23MW6Pq/Fk=' 'sha256-33A8yMwf1oUhV3nnI4LClYkaNiTgmECQIsmN9FzfV+Q=' 'sha256-gFlORro6QvfuLdYdj0/pN8rKzrHr3XYvp3O2CRajnXg=' 'sha256-eeNFl/IDofuflkyTGPjBfspjNryNUkzdlm3jkK6MjL8=' 'sha256-PyqER/O7o+drgjLibOOBs9+wg4ioCjd/k1zswRwxe88=' 'sha256-MBZH9QZeml0E0yon5qCXUR0ySivGGUxaqL8ogCbXaKA=' 'sha256-NofbYprGqzDqaQ0jIZMx6OqnN1fjh28BCzD71ycfjVE=' 'sha256-ttSO81DImPEA7lnfvYOQZXU9cyg8qq7layrRRkpwyf8=' 'sha256-2qGDdbWDQyhsthxV0R1rgp5t6dLMpW9aXlby6usl2fA=' 'sha256-aK7dSLAovG7PCGI0bcf5HIR48pRzWnLrJz99BkOF0vA=' 'sha256-u/+1G+Ne241s51/Cx0G4jFxFYuyizvNqXAUEJ2TkCp4=' 'sha256-oHOUbXhr3xxJ2Ezh4KzeZfC2g+jbtPTiiG4MK5YaBUk='; font-src 'self'; img-src 'self' https://shared.akamai.steamstatic.com; media-src 'self'; connect-src https://qsxqkpemtpuyduudrkmc.supabase.co">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zenith — game and Windows tuning</title>
-<meta name="description" content="Zenith tunes game settings to your hardware, sets Windows up for gaming and adds tools for every game. Rust, CS2, PUBG, Fortnite, Dota 2 and more. Everything is reversible.">
-<meta property="og:title" content="Zenith — game and Windows tuning">
+<title>Zenith — PC and game settings</title>
+<meta name="description" content="Tune graphics, check your network and configure Windows with Zenith. Compare options in the interactive demo.">
+<meta property="og:title" content="Zenith — PC and game settings">
 <meta property="og:description" content="Game settings for your hardware, Windows tweaks, network checks and tools for Rust, CS2, PUBG and other games.">
-<meta property="og:image" content="../assets/shots/en/settings.png">
-<meta name="theme-color" content="#0b0c0f">
+<link rel="canonical" href="https://notefory0u.github.io/en/">
+<meta property="og:url" content="https://notefory0u.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://notefory0u.github.io/assets/shots/en/settings.png">
+<meta property="og:image:alt" content="Game settings in Zenith">
+<link rel="license" href="../assets/lucide-license.txt" title="Lucide">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="icon" href="../assets/logo.png">
 <link rel="alternate" hreflang="ru" href="https://notefory0u.github.io/">
 <link rel="alternate" hreflang="en" href="https://notefory0u.github.io/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts.css">
 <style>
-  :root {
-    --bg: #0b0c0f; --bg2: #101115; --panel: #15161a; --panel2: #1b1c21; --panel3: #23242a; --panel4: #2c2d34;
-    --line: rgb(255 255 255 / .07); --line2: rgb(255 255 255 / .12);
-    --text: #ececee; --muted: #a1a3ac; --faint: #6b6d76; --accent: #f0a53c; --accent2: #ff7a2f; --ink: #141414; --ok: #3ddc97;
-    --glow: rgb(240 165 60 / .35);
-  }
   * { box-sizing: border-box; margin: 0; padding: 0 }
   html { scroll-behavior: smooth }
   body { background: var(--bg); color: var(--text); font: 16px/1.55 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden }
   a { color: inherit; text-decoration: none }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
   img { display: block; max-width: 100%; height: auto }
-  .wrap { width: min(1180px, 100% - 32px); margin: 0 auto }
+  .wrap { margin: 0 auto }
   .i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
   .i.f { fill: currentColor; stroke: none }
 
-  /* ---------- header ---------- */
-  header { position: sticky; top: 0; z-index: 30; background: rgb(11 12 15 / .72); backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line) }
-  header .wrap { display: flex; align-items: center; gap: 24px; height: 64px }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px }
-  .brand img { width: 30px; height: 30px }
-  nav.top { display: flex; gap: 24px; margin-left: auto; color: var(--muted); font-weight: 600; font-size: 14px }
-  nav.top a { position: relative; transition: color .2s }
-  nav.top a:hover { color: var(--text) }
-  nav.top a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transition: transform .25s }
-  nav.top a:hover::after { transform: scaleX(1) }
-  .lang { color: var(--muted); font-weight: 700; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line2) }
-  .lang:hover { color: var(--text); border-color: var(--accent) }
+  /* Interactive examples */
+  .win { display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 470px }
 
-  /* ---------- buttons ---------- */
-  .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 26px; border-radius: 14px; font-weight: 700; font-size: 16px; transition: transform .2s, box-shadow .2s, background .2s; white-space: nowrap }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--ink); box-shadow: 0 10px 30px -10px var(--glow) }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -12px rgb(240 165 60 / .6) }
-  .btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .45) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s }
-  .btn-primary:hover::after { transform: translateX(120%) }
-  .btn-ghost { background: var(--panel3); color: var(--text); border: 1px solid var(--line2) }
-  .btn-ghost:hover { background: var(--panel4); transform: translateY(-2px) }
-  .btn-sm { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 11px; gap: 8px }
-  .btn .i { width: 18px; height: 18px }
-
-  /* ---------- hero ---------- */
-  .hero { position: relative; padding: 72px 0 32px; text-align: center; isolation: isolate }
-  .hero-bg { position: absolute; inset: -64px 0 0; z-index: -1; overflow: hidden; pointer-events: none }
-  .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; animation: drift 18s ease-in-out infinite alternate }
-  .blob.a { width: 520px; height: 520px; left: 8%; top: -120px; background: radial-gradient(circle, rgb(240 165 60 / .55), transparent 70%) }
-  .blob.b { width: 460px; height: 460px; right: 6%; top: 40px; background: radial-gradient(circle, rgb(255 90 40 / .35), transparent 70%); animation-delay: -6s }
-  .blob.c { width: 380px; height: 380px; left: 40%; top: 360px; background: radial-gradient(circle, rgb(120 90 255 / .22), transparent 70%); animation-delay: -12s }
-  @keyframes drift { from { transform: translate(0, 0) scale(1) } to { transform: translate(60px, 40px) scale(1.12) } }
-  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgb(240 165 60 / .1); border: 1px solid rgb(240 165 60 / .3); color: var(--accent); font-weight: 700; font-size: 13px }
-  .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 var(--glow); animation: ping 2s infinite }
-  @keyframes ping { 70% { box-shadow: 0 0 0 8px transparent } 100% { box-shadow: 0 0 0 0 transparent } }
-  .hero h1 { font-size: clamp(36px, 5.6vw, 66px); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; max-width: 900px; margin: 20px auto 0 }
-  .hero h1 span { background: linear-gradient(120deg, var(--accent), var(--accent2) 60%, #ffd37a); -webkit-background-clip: text; background-clip: text; color: transparent }
-  .hero p.lead { color: var(--muted); font-size: clamp(16px, 2vw, 19px); max-width: 660px; margin: 20px auto 0 }
-  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px }
-  .hero .meta { color: var(--faint); font-size: 13px; margin-top: 14px }
-  .gift { display: inline-block; margin-top: 18px; padding: 8px 16px; border-radius: 999px; background: rgb(240 165 60 / .12); border: 1px solid rgb(240 165 60 / .35); color: var(--accent); font-weight: 700; font-size: 14px }
-  .gift[hidden] { display: none }
-
-  /* ---------- app window (demo + tour) ---------- */
-  .window { border-radius: 18px; border: 1px solid var(--line2); background: var(--bg2); overflow: hidden; box-shadow: 0 50px 140px -40px rgb(240 165 60 / .28), 0 40px 90px -30px rgb(0 0 0 / .9) }
-  .win-bar { display: flex; align-items: center; gap: 12px; height: 44px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--panel) }
-  .win-bar .dots { display: flex; gap: 7px }
-  .win-bar .dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--panel4) }
-  .win-bar .title { display: flex; align-items: center; gap: 8px; margin: 0 auto; font-size: 13px; font-weight: 700; color: var(--muted) }
-  .win-bar .title img { width: 18px; height: 18px }
-  .win-bar .live { font-size: 11.5px; font-weight: 700; color: var(--ok); display: flex; align-items: center; gap: 6px }
-  .win-bar .live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); animation: ping 2s infinite; box-shadow: 0 0 0 0 rgb(61 220 151 / .5) }
-
-  .demo-wrap { margin: 48px auto 0; max-width: 1080px; text-align: left }
-  .win { display: grid; grid-template-columns: 60px minmax(0, 1fr) 340px; min-height: 470px }
-  .rail { display: flex; flex-direction: column; gap: 6px; padding: 12px 10px; border-right: 1px solid var(--line); background: var(--panel) }
-  .rail button { display: grid; place-items: center; height: 44px; border-radius: 11px; padding: 3px; border: 2px solid transparent; transition: border-color .2s, transform .2s, opacity .2s; opacity: .55 }
-  .rail button:hover { opacity: 1; transform: scale(1.05) }
-  .rail button.on { opacity: 1; border-color: var(--accent) }
-  .rail button img { width: 100%; height: 100%; border-radius: 8px; background: var(--panel3) }
   .win-main { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0 }
   .pick { text-align: left; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s, transform .2s, box-shadow .2s }
   .pick:hover { border-color: var(--line2); transform: translateY(-2px) }
-  .pick.on { border-color: rgb(240 165 60 / .7); box-shadow: 0 0 0 1px rgb(240 165 60 / .4), 0 10px 30px -12px var(--glow) }
-  .game-head { display: flex; gap: 12px; align-items: center }
-  .game-head img { width: 92px; height: 43px; border-radius: 9px; object-fit: cover; background: var(--panel3); flex-shrink: 0 }
-  .game-head b { display: block; font-size: 17px; font-weight: 800 }
-  .game-head small { color: var(--faint); font-size: 12px }
+  .pick.on { border-color: rgb(255 171 54 / .7); box-shadow: 0 0 0 1px rgb(255 171 54 / .4), 0 10px 30px -12px var(--glow) }
+
   .presets { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px }
   .presets .pick { padding: 10px 12px }
   .presets .pick b { display: block; font-size: 13.5px }
@@ -134,8 +73,6 @@
   .toast { position: absolute; left: 16px; right: 16px; bottom: 72px; padding: 10px 12px; border-radius: 12px; background: #13241c; border: 1px solid rgb(61 220 151 / .35); color: #bff3da; font-size: 12.5px; font-weight: 600; display: flex; gap: 8px; align-items: flex-start; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; pointer-events: none }
   .toast.show { opacity: 1; transform: none }
   .toast .i { color: var(--ok); width: 16px; height: 16px; margin-top: 1px }
-  .demo-hint { margin-top: 16px; text-align: center; color: var(--faint); font-size: 13px }
-  .demo-hint b { color: var(--muted) }
 
   /* ---------- before / after ---------- */
   .compare { --x: 50%; position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--panel3); cursor: ew-resize; user-select: none; touch-action: pan-y }
@@ -145,128 +82,21 @@
   .compare .handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: #fff; color: #111; font-weight: 800; font-size: 13px; display: grid; place-items: center; letter-spacing: 2px }
   .compare .lbl { position: absolute; bottom: 8px; padding: 3px 8px; border-radius: 6px; background: rgb(0 0 0 / .6); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase }
   .compare .lbl.l { left: 8px } .compare .lbl.r { right: 8px }
+  .compare .lbl.simulation { top: 8px; bottom: auto; left: 8px; font-size: 10px; font-weight: 500 }
+  .compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y }
+  .compare:has(input:focus-visible) { outline:2px solid var(--accent); outline-offset:3px }
 
   /* ---------- sections ---------- */
-  section { padding: 88px 0; position: relative }
-  .kicker { color: var(--accent); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase }
-  h2 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; margin-top: 10px }
-  .sub { color: var(--muted); margin-top: 12px; max-width: 640px; font-size: 17px }
-  .center { text-align: center } .center .sub { margin-left: auto; margin-right: auto }
-  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1) }
-  .reveal.in { opacity: 1; transform: none }
+  @media (prefers-reduced-motion:no-preference) {
+    .reveal.pending:not(:focus-within) { opacity: 0; transform: translateY(22px) }
+    .reveal.in { transition: opacity .65s var(--ease), transform .65s var(--ease) }
+  }
   .reveal.d1 { transition-delay: .08s } .reveal.d2 { transition-delay: .16s } .reveal.d3 { transition-delay: .24s }
 
-  /* games */
-  .games { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-top: 40px }
-  .game { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line2); background: var(--panel); transform-style: preserve-3d; transition: transform .2s, box-shadow .3s, border-color .3s }
-  .game .art { position: relative; display: block; aspect-ratio: 460 / 215; overflow: hidden; background: linear-gradient(140deg, var(--c1), var(--c2)) }
-  .game img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1) }
-  .game:hover img { transform: scale(1.07) }
-  .game .art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / .2), transparent 55%); opacity: 0; transition: opacity .3s }
-  .game:hover { box-shadow: 0 20px 50px -20px var(--c1); border-color: color-mix(in srgb, var(--c1) 60%, transparent) } .game:hover .art::after { opacity: 1 }
-  .game .gt { display: block; padding: 10px 12px 11px; font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-  .game .gs { display: block; font-size: 11.5px; font-weight: 600; color: var(--faint) }
-  .game .gd { position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 460 / 215; display: flex; align-items: flex-end; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: #fff; background: linear-gradient(180deg, transparent 20%, rgb(0 0 0 / .85)); opacity: 0; transition: opacity .3s }
-  .game:hover .gd, .game:focus-within .gd { opacity: 1 }
-  .game.soon { filter: grayscale(.9); opacity: .55 }
-  .game.soon .gd { opacity: 1 }
-  /* numbers */
-  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 56px }
-  .num { padding: 22px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line) }
-  .num b { display: block; font-size: 38px; font-weight: 800; letter-spacing: -.02em; background: linear-gradient(120deg, #fff, #c9cbd2); -webkit-background-clip: text; background-clip: text; color: transparent }
-  .num span { color: var(--muted); font-size: 14px }
-
-  /* tour */
-  .tour { margin-top: 44px }
-  .tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px }
-  .tab { position: relative; overflow: hidden; display: flex; gap: 14px; text-align: left; padding: 16px; border-radius: 14px; border: 1px solid var(--line); background: rgb(255 255 255 / .015); transition: background .25s, border-color .25s }
-  .tab:hover { background: var(--panel) }
-  .tab.on { background: var(--panel); border-color: var(--line2) }
-  .tab .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--panel3); color: var(--muted); transition: .25s; flex-shrink: 0 }
-  .tab.on .ic { background: rgb(240 165 60 / .15); color: var(--accent) }
-  .tab b { display: block; font-size: 15.5px }
-  .tab em { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-style: normal; color: var(--muted); font-size: 12.5px; margin-top: 2px }
-  .tab .bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--accent) }
-  .tab.on .bar { animation: fill 7s linear forwards }
-  .tour.paused .tab.on .bar { animation-play-state: paused }
-  @keyframes fill { to { width: 100% } }
-
-  /* slider showcase */
-  .look { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; margin-top: 44px }
-  .look .compare { border-radius: 18px; border: 1px solid var(--line2); box-shadow: 0 40px 100px -40px rgb(0 0 0 / .9) }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px }
-  .chip { padding: 9px 15px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line2); font-weight: 700; font-size: 14px; color: var(--muted); transition: .2s }
-  .chip:hover { color: var(--text); border-color: var(--faint) }
-  .chip.on { color: var(--ink); background: var(--accent); border-color: var(--accent) }
-  .look p.note { color: var(--faint); font-size: 13px; margin-top: 18px }
-
-  /* safety */
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px }
-  .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 26px; overflow: hidden; transition: transform .3s, border-color .3s }
-  .card::before { content: ""; position: absolute; inset: -1px; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgb(240 165 60 / .14), transparent 45%); opacity: 0; transition: opacity .3s }
-  .card:hover { transform: translateY(-4px); border-color: var(--line2) } .card:hover::before { opacity: 1 }
-  .card .ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: rgb(240 165 60 / .12); color: var(--accent); margin-bottom: 16px }
-  .card h4 { font-size: 17px; font-weight: 800 }
-  .card p { color: var(--muted); font-size: 14.5px; margin-top: 8px; position: relative }
-
-  /* plans */
-  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 44px auto 0; max-width: 900px; text-align: left }
-  .plan { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 30px }
-  .plan.pro { background: linear-gradient(160deg, rgb(240 165 60 / .1), var(--panel) 55%); border-color: transparent }
-  .plan.pro::before { content: ""; position: absolute; inset: 0; border-radius: 20px; padding: 1px; background: conic-gradient(from var(--a, 0deg), var(--accent), transparent 30%, transparent 70%, var(--accent2)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: rot 6s linear infinite }
-  @property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg }
-  @keyframes rot { to { --a: 360deg } }
-  .plan .name { font-weight: 800; font-size: 20px; display: flex; align-items: center; gap: 10px }
-  .plan .badge { font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--accent); color: var(--ink) }
-  .plan .price { margin-top: 10px; font-size: 15px; color: var(--muted) }
-  .plan .price b { color: var(--text); font-size: 34px; font-weight: 800 }
-  .plan ul { list-style: none; margin-top: 20px; display: grid; gap: 10px; font-size: 15px }
-  .plan li { display: flex; gap: 10px; color: var(--muted) }
-  .plan li .i { color: var(--ok); width: 18px; height: 18px; margin-top: 2px }
-  .plan .note { margin-top: 20px; font-size: 13px; color: var(--faint) }
-
-  /* ask (questions as a chat) */
-  .ask { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; margin-top: 44px; align-items: start }
-  .qs { display: flex; flex-direction: column; gap: 8px }
-  .q { text-align: left; padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; font-size: 14.5px; display: flex; gap: 10px; align-items: center; transition: .2s }
-  .q .i { color: var(--faint); width: 18px; height: 18px; transition: .2s }
-  .q:hover { border-color: var(--line2); transform: translateX(4px) }
-  .q:hover .i { color: var(--accent) }
-  .q.done { color: var(--muted) } .q.done .i { color: var(--ok) }
-  .chat { height: 440px; display: flex; flex-direction: column }
-  .chat .log { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 12px; scroll-behavior: smooth }
-  .msg { max-width: 82%; padding: 12px 15px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; animation: pop .35s cubic-bezier(.2, .8, .2, 1) }
-  .msg.bot { background: var(--panel3); border-bottom-left-radius: 6px; color: #d9dbe0 }
-  .msg.me { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--ink); font-weight: 700; border-bottom-right-radius: 6px }
-  .typing { display: inline-flex; gap: 4px; padding: 14px 16px }
-  .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); animation: blink 1.2s infinite }
-  .typing i:nth-child(2) { animation-delay: .15s } .typing i:nth-child(3) { animation-delay: .3s }
-  @keyframes blink { 0%, 60%, 100% { opacity: .3; transform: none } 30% { opacity: 1; transform: translateY(-3px) } }
-  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98) } }
-  .chat .foot { padding: 12px 20px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12.5px; display: flex; gap: 8px; align-items: center }
-  .chat .foot a { color: var(--accent); font-weight: 700 }
-
-  /* get */
-  .get { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 32px; align-items: center; margin-top: 44px }
-  .steps { display: grid; gap: 14px; counter-reset: s }
-  .step { display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line) }
-  .step .n { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-weight: 800; background: var(--panel3); color: var(--accent); flex-shrink: 0 }
-  .step b { display: block; font-size: 16px }
-  .step span { color: var(--muted); font-size: 14px }
-  .dl { position: relative; padding: 32px; border-radius: 22px; background: radial-gradient(120% 120% at 100% 0%, rgb(240 165 60 / .2), transparent 50%), var(--panel); border: 1px solid rgb(240 165 60 / .35); text-align: center; overflow: hidden }
-  .dl .win-logo { width: 64px; height: 64px; margin: 0 auto; color: var(--accent); filter: drop-shadow(0 8px 24px var(--glow)) }
-  .dl h3 { font-size: 24px; font-weight: 800; margin-top: 16px }
-  .dl .btn { width: 100%; margin-top: 20px; height: 58px; font-size: 17px }
-  .dl .js-version { display: block; color: var(--muted); font-size: 13px; margin-top: 12px }
-  .dl .more { display: flex; gap: 8px; margin-top: 18px }
-  .dl .more a { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 12px; background: var(--panel3); border: 1px solid var(--line2); font-weight: 700; font-size: 14px; color: var(--text); transition: .2s }
-  .dl .more a:hover { background: var(--panel4); transform: translateY(-2px) }
-  .dl .more .i { width: 17px; height: 17px; color: var(--accent) }
-
   /* ---------- feature panels (live, like the app) ---------- */
-  .panels { position: relative; min-height: 470px }
-  .panel { position: absolute; inset: 0; padding: 18px; opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .45s, transform .45s, visibility .45s }
-  .panel.on { position: relative; opacity: 1; visibility: visible; transform: none }
+  .panels { position: relative }
+  .panel { display: none; padding: 18px }
+  .panel.on { display: block }
   .pnote { color: var(--faint); font-size: 12px; margin-top: 12px }
   .sw { position: relative; width: 38px; height: 22px; border-radius: 999px; background: var(--panel4); flex-shrink: 0; transition: background .25s }
   .sw::after { content: ""; position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #cfd1d8; transition: transform .25s cubic-bezier(.3, 1.4, .5, 1), background .25s }
@@ -297,17 +127,17 @@
   .hw-card small { display: block; color: var(--faint); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em }
   .hw-card b { display: block; font-size: 13px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
   .hw-card span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; transition: color .4s }
-  .hw-card.warn { border-color: rgb(240 165 60 / .45) } .hw-card.warn span { color: var(--accent) }
+  .hw-card.warn { border-color: rgb(255 171 54 / .45) } .hw-card.warn span { color: var(--accent) }
   .hw-card.fixed { border-color: rgb(61 220 151 / .45) } .hw-card.fixed span { color: var(--ok) }
   .advs { display: grid; gap: 8px; margin-top: 14px }
   .adv { border-radius: 12px; background: var(--panel); border: 1px solid var(--line); padding: 12px 14px }
   .adv-h { display: flex; gap: 10px; align-items: center }
-  .adv-h .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 0 4px rgb(240 165 60 / .15) }
+  .adv-h .d { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 0 4px rgb(255 171 54 / .15) }
   .adv.ok .adv-h .d { background: var(--ok); box-shadow: 0 0 0 4px rgb(61 220 151 / .15) }
   .adv-h b { flex: 1; font-size: 13.5px }
   .adv p { color: var(--muted); font-size: 12.5px; margin: 6px 0 0 19px }
   .adv ol { margin: 0 0 0 19px; padding-left: 18px; color: #d6d8de; font-size: 12.5px; display: grid; gap: 3px; max-height: 0; overflow: hidden; transition: max-height .4s, margin .4s }
-  .adv.open ol { max-height: 120px; margin-top: 8px }
+  .adv.open ol { max-height: 24em; margin-top: 8px }
 
   /* network */
   .net-speed { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 8px; align-items: stretch }
@@ -343,13 +173,13 @@
   .also { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; align-items: center; font-size: 12.5px; color: var(--faint) }
   .also em { font-style: normal; margin-right: 2px }
   .also span { padding: 5px 10px; border-radius: 999px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font-weight: 600 }
-  .tw-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: rgb(240 165 60 / .12); color: var(--accent) }
+  .tw-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: rgb(255 171 54 / .12); color: var(--accent) }
   .tw-icon .i { width: 26px; height: 26px }
   .tgames { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin }
   .tgames button { flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line2); font-weight: 700; font-size: 13px; color: var(--muted); transition: .2s }
   .tgames button img { width: 46px; height: 26px; border-radius: 8px; object-fit: cover; background: var(--panel3) }
   .tgames button:hover { color: var(--text) }
-  .tgames button.on { border-color: var(--accent); color: var(--text); background: rgb(240 165 60 / .08) }
+  .tgames button.on { border-color: var(--accent); color: var(--text); background: rgb(255 171 54 / .08) }
   .tools-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px; margin-top: 12px }
   .tlist { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
   .tcard { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); animation: pop .35s cubic-bezier(.2, .8, .2, 1) both }
@@ -372,154 +202,159 @@
   footer a:hover { color: var(--text) }
 
   @media (max-width: 980px) {
-    .win { grid-template-columns: 52px minmax(0, 1fr) }
+    .win { grid-template-columns: minmax(0, 1fr) }
     .win-side { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line) }
-    .tour, .look, .ask, .get { grid-template-columns: 1fr }
-    .nums { grid-template-columns: repeat(2, 1fr) }
-    .games { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     .tw, .raid, .tools-body { grid-template-columns: 1fr }
-    .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+
     .hw-cards { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     .net-speed { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .net-speed .mini-apply { grid-column: 1 / -1 }
   }
   @media (max-width: 720px) {
-    nav.top { display: none }
-    .lang { margin-left: auto }
-    section { padding: 64px 0 }
-    .hero { padding-top: 48px }
-    .win { grid-template-columns: 1fr }
-    .win-bar .live { display: none }
-    .win-bar .title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
-    .rail { flex-direction: row; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto }
-    .rail button { width: 48px; flex-shrink: 0 }
+
     .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
     .row .was { display: none }
-    .cards, .plans { grid-template-columns: 1fr }
-    .games { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-    .chat { height: 400px }
     .hw-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
     .tlist { grid-template-columns: 1fr }
-    .tab { padding: 12px; gap: 10px; align-items: center } .tab > span:nth-child(2) { min-width: 0 }
-    .tab .ic { width: 32px; height: 32px; border-radius: 9px } .tab .ic .i { width: 17px; height: 17px }
-    .tab b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .tab em { display: none }
+
     .rg { grid-template-columns: 150px minmax(0, 1fr) 52px; gap: 8px; font-size: 12px }
     .rg .best { margin-left: 4px; padding: 1px 4px; font-size: 10px }
     .panel { padding: 12px }
     footer .links { margin-left: 0 }
   }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
-    .reveal { opacity: 1; transform: none }
-  }
+
 </style>
+<link rel="stylesheet" href="../assets/pass.css">
+<link rel="stylesheet" href="../assets/landing.css">
+<link rel="stylesheet" href="../assets/workbench.css">
+<link rel="stylesheet" href="../assets/library.css">
+<link rel="stylesheet" href="../assets/guide.css">
 </head>
 <body>
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img src="../assets/logo.png" alt="">Zenith</a>
-    <nav class="top">
+    <a class="brand" href="#home"><img src="../assets/zenith-wide.webp" width="521" height="120" alt="Zenith"></a>
+    <nav class="top" id="navigation">
       <a href="#features">Features</a>
       <a href="#games">Games</a>
-      <a href="#pro">Zenith Pro</a>
+      <a href="#pro">Plans</a>
       <a href="#ask">FAQ</a>
-      <a href="../pay/">Account and payment</a>
+      <a href="#get" class="nav-get">Download <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a>
     </nav>
-    <a class="lang" href="../" hreflang="ru">RU</a>
-    <a class="btn btn-primary btn-sm js-download" href="https://t.me/ForgeOptimizer">
-      <svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>Download
-    </a>
+    <div class="actions">
+      <a class="lang" href="../" hreflang="ru">RU</a>
+      <a href="#get" class="compact-get" aria-label="Download for Windows"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 17v3h16v-3"/></svg></a>
+      <a class="account" href="../pay/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21a7.5 7 0 0 1 15 0"/></svg>My account</a>
+      <button class="menu" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="home">
   <div class="hero">
-    <div class="hero-bg"><i class="blob a"></i><i class="blob b"></i><i class="blob c"></i></div>
-    <div class="wrap">
-      <span class="eyebrow reveal"><i class="dot"></i>Beta · looking and learning are free</span>
-      <h1 class="reveal d1">Games and Windows, <span>tuned for your PC</span></h1>
-      <p class="lead reveal d2">Zenith picks graphics settings for your graphics card and processor, trims what Windows doesn't need and shows exactly what it changes. A backup comes before every change.</p>
-      <div class="cta reveal d3">
-        <a class="btn btn-primary js-download" href="https://t.me/ForgeOptimizer">
-          <svg class="i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>
-          Download for Windows
-        </a>
-        <a class="btn btn-ghost" href="#demo"><svg class="i" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>Try it here</a>
+    <div class="wrap stage">
+      <div class="hero-copy">
+        <h1 aria-label="Tune your PC with confidence">
+          <span data-scene="assembled" class="current"><span>Tune your PC</span> <span>with confidence</span></span>
+          <span data-scene="spread"><span>Your hardware</span> <span>up close</span></span>
+          <span data-scene="return"><span>Undo changes</span> <span>anytime</span></span>
+        </h1>
+        <p data-scene="assembled" class="current">Zenith matches game settings to your graphics card and shows you what to adjust in Windows</p>
+        <p data-scene="spread">Memory running at <strong>4800 MT/s</strong> instead of <strong>6000</strong>? Zenith shows you where to enable XMP</p>
+        <p data-scene="return">Prefer your old settings? Restore them for free from your history, even without a subscription</p>
       </div>
-      <div class="meta js-meta">Windows 10 and 11 · free</div>
-      <div class="gift js-gift" hidden></div>
-
-      <div class="demo-wrap" id="demo">
-        <div class="window demo reveal">
-          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title"><img src="../assets/logo.png" alt=""><span class="js-wtitle">Zenith · Game settings</span></span><span class="live">Clickable</span></div>
-          <div class="win">
-            <nav class="rail js-games" aria-label="Games"></nav>
-            <div class="win-main">
-              <div class="game-head"><img class="js-gcover" alt=""><div><b class="js-gname"></b><small>Ready-made sets and settings of this game, straight from the app</small></div></div>
-              <div class="presets js-presets"></div>
-              <div class="rows js-rows"></div>
-              <div class="fit-hint"><svg class="i" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>The app also has a “For this PC” set: Zenith builds it from your graphics card, processor and memory.</div>
-            </div>
-            <aside class="win-side">
-              <div class="compare js-compare js-demoview">
-                <img class="after" alt="" src="../assets/scenes/preset-quality.svg">
-                <img class="before" alt="" src="../assets/scenes/preset-quality.svg">
-                <span class="handle"></span><span class="lbl l">Now</span><span class="lbl r">After</span>
-              </div>
-              <div class="cover-view js-coverview"><img alt=""></div>
-              <div class="side-title js-title">Pick a set</div>
-              <div class="side-note js-note">On the left what is set now, on the right what it becomes. Nothing is written until “Apply”.</div>
-              <ul class="changes js-changes"></ul>
-              <div class="side-actions">
-                <button class="undo js-undo" title="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
-                <button class="apply js-apply" disabled>Apply</button>
-              </div>
-              <div class="toast js-toast" role="status"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
-            </aside>
-          </div>
-        </div>
-        <p class="demo-hint">This is a mock-up of the Zenith settings screen. <b>Pick a game and a set, press “Apply”</b> — the app works the same way.</p>
-        <script type="application/json" id="demo-data">{"games":[{"id":"rust","name":"Rust","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg"},{"id":"cs2","name":"Counter-Strike 2","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg"},{"id":"robrun","name":"ROB RUN","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg"},{"id":"dota2","name":"Dota 2","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg"},{"id":"fortnite","name":"Fortnite","cover":"../assets/covers/fortnite.jpg","coverFit":"cover","coverFilter":null,"coverPos":"50% 45%"},{"id":"pubg","name":"PUBG: Battlegrounds","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg"}],"demo":{"cs2":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything at minimum, no anti-aliasing"},{"id":"comp","title":"Competitive","text":"Low, but with player shadows and 4x anti-aliasing"},{"id":"quality","title":"Quality","text":"A good-looking picture for a powerful PC"}],"rows":[{"label":"Shader quality","values":{"fps":"Low","comp":"Low","quality":"High"}},{"label":"Texture filtering","values":{"fps":"Trilinear","comp":"Anisotropic 4x","quality":"Anisotropic 16x"}},{"label":"Anti-aliasing","values":{"fps":"Off","comp":"4x MSAA","quality":"8x MSAA"}},{"label":"Shadow quality","values":{"fps":"Low","comp":"High","quality":"Very high"}},{"label":"Dynamic shadows","values":{"fps":"Sun only","comp":"All","quality":"All"}}]},"pubg":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything on very low"},{"id":"comp","title":"Competitive","text":"Low, but higher anti-aliasing, textures and view distance"},{"id":"quality","title":"Quality","text":"Everything on ultra"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Very low","comp":"High","quality":"Ultra"}},{"label":"Post-processing","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}},{"label":"Shadows","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}},{"label":"Textures","values":{"fps":"Very low","comp":"Medium","quality":"Ultra"}},{"label":"Effects","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}}]},"valorant":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Draw distance","values":{"fps":"Low","comp":"High","balance":"Medium","quality":"Epic"}},{"label":"Anti-aliasing","values":{"fps":"High","comp":"Epic","balance":"High","quality":"Epic"}},{"label":"Shadows","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Global illumination","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Reflections","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}}]},"fortnite":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Draw distance","values":{"fps":"Low","comp":"High","balance":"Medium","quality":"Epic"}},{"label":"Anti-aliasing","values":{"fps":"Low","comp":"Medium","balance":"High","quality":"Epic"}},{"label":"Shadows","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Global illumination","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Reflections","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}}]},"apex":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Off","comp":"TSAA","balance":"TSAA","quality":"TSAA"}},{"label":"Texture filtering","values":{"fps":"4x","comp":"16x","balance":"16x","quality":"16x"}},{"label":"Sun shadows","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Shadows from lamps and lights","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Ambient occlusion","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}}]},"dota2":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Shadows","values":{"fps":"Off","comp":"Off","balance":"Medium","quality":"High"}},{"label":"Ambient occlusion","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}},{"label":"Fog","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Surface specular","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Specular glow","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}}]},"gta5":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Shaders","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Shadows","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Reflections","values":{"fps":"Normal","balance":"High","quality":"Ultra"}},{"label":"Water","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Particles","values":{"fps":"Normal","balance":"Very high","quality":"Very high"}}]},"robrun":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Off","comp":"SMAA","balance":"SMAA","quality":"SMAA ×4"}},{"label":"Anisotropic filtering","values":{"fps":"On","comp":"For all textures","balance":"For all textures","quality":"For all textures"}},{"label":"Shadows","values":{"fps":"Off","comp":"Off","balance":"Low","quality":"Maximum"}},{"label":"Shadows from lights and lamps","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Additional lights","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}}]},"rust":{"presets":[{"id":"fps","title":"Low detail","text":"1,000 m draw distance, low grass and water quality"},{"id":"balance","title":"Balanced","text":"1,500 m draw distance, medium grass and water quality"},{"id":"quality","title":"Visuals","text":"For screenshots and powerful hardware"}],"rows":[{"label":"Draw distance","values":{"fps":"1000","balance":"1500","quality":"2500"}},{"label":"Water reflections","values":{"fps":"0","balance":"1","quality":"2"}},{"label":"Water quality","values":{"fps":"0","balance":"1","quality":"2"}},{"label":"Anisotropic Filtering Level","values":{"fps":"4","balance":"8","quality":"16"}},{"label":"Parallax Mapping","values":{"fps":"0","balance":"1","quality":"2"}}]}}}</script>
+      <div class="workshop">
+        <img src="../assets/zenith-board.webp" width="1200" height="1300" alt="The Zenith mascot on a motherboard">
+        <canvas aria-hidden="true"></canvas>
       </div>
     </div>
   </div>
 
-  <section id="features">
-    <div class="wrap">
-      <div class="center reveal">
-        <div class="kicker">Features</div>
-        <h2>Everything for the game, in one app</h2>
-        <p class="sub">No magic “+100 FPS” buttons: Zenith shows what it changes and why, and one button puts everything back.</p>
+  <dialog class="motion-demo" aria-labelledby="motion-title">
+    <div class="dialog-head"><div><strong id="motion-title">Refresh rate</strong>
+      <p>Slow-motion illustration. Your display settings stay the same</p></div><button class="dismiss" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <div class="motion-body">
+      <div class="motion-picks">
+        <label for="frequency">Compare 60 Hz with</label>
+        <select id="frequency" class="sel">
+          <option value="75">75 Hz</option><option value="120">120 Hz</option><option value="144">144 Hz</option>
+          <option value="165" selected>165 Hz</option><option value="240">240 Hz</option>
+        </select>
       </div>
-      <div class="tour js-tour">
-        <div class="tabs reveal d1" role="tablist">
-          <button class="tab on" data-shot="tweaks" role="tab"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></span><span><b>Windows for games</b><em>Tweaks for every game at once: what each gives, costs and how to undo</em></span><i class="bar"></i></button>
-          <button class="tab" data-shot="hardware" role="tab"><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg></span><span><b>Computer</b><em>What slows the game and how to fix it: XMP, refresh rate, driver</em></span><i class="bar"></i></button>
-          <button class="tab" data-shot="network" role="tab"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></svg></span><span><b>Network</b><em>Speed, ping to game servers, packet loss and route</em></span><i class="bar"></i></button>
-          <button class="tab" data-shot="tools" role="tab"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span><span><b>Tools</b><em>Raids, monuments, your own server, CS2 crosshair and more</em></span><i class="bar"></i></button>
+      <div class="refresh-demo" aria-live="polite">
+        <div class="lane"><div class="timing"><b>60 Hz</b><span></span></div><div class="track"><i></i></div></div>
+        <div class="lane"><div class="timing"><b>165 Hz</b><span></span></div><div class="track"><i></i></div></div>
+      </div>
+      <p>The more often a display refreshes, the smaller the steps between positions. Zenith shows whether your display is using its available refresh rate</p>
+      <button class="btn btn-primary motion-start">Compare motion</button>
+    </div>
+  </dialog>
+
+  <dialog class="zen-preview" aria-label="Zenith interface">
+    <div class="zen-preview-bar"><strong>App screenshots</strong><button class="dismiss" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <div class="zen-preview-image">
+      <button aria-pressed="false" aria-label="Enlarge screenshot">
+        <img loading="lazy" src="../assets/shots/en/hardware.png" alt="Computer">
+        <img loading="lazy" src="../assets/shots/en/windows.png" alt="Windows" hidden>
+        <img loading="lazy" src="../assets/shots/en/network.png" alt="Network" hidden>
+        <img loading="lazy" src="../assets/shots/en/tools.png" alt="Tools" hidden>
+          <img loading="lazy" data-game-shot src="../assets/shots/en/game-rust.webp" alt="Game settings" hidden>
+      </button>
+    </div>
+    <div class="zen-preview-switch">
+      <button data-view="hardware" aria-pressed="true">Computer</button>
+      <button data-view="tweaks" aria-pressed="false">Windows</button>
+      <button data-view="network" aria-pressed="false">Network</button>
+      <button data-view="tools" aria-pressed="false">Tools</button>
+      <button data-view="settings" aria-pressed="false">Game settings</button>
+    </div>
+  </dialog>
+
+  <section id="features">
+    <div class="wrap tour js-tour">
+      <div class="feature-list reveal">
+        <h2>Inside Zenith</h2>
+        <div class="tabs" role="tablist" aria-label="Features" aria-orientation="vertical">
+          <button role="tab" class="tab on" data-shot="hardware" aria-controls="sample" id="tab-hardware"><svg class="i" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg><span><b>Computer</b><em>Display refresh rate, memory profile and driver status</em></span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button role="tab" class="tab" data-shot="tweaks" aria-controls="sample" id="tab-tweaks"><svg class="i" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span><b>Windows</b><em>Game Mode, background tasks and screen recording</em></span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button role="tab" class="tab" data-shot="network" aria-controls="sample" id="tab-network"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.86a10 10 0 0 1 14 0M8.5 16.43a5 5 0 0 1 7 0"/></svg><span><b>Network</b><em>Connection speed and latency to game servers</em></span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          <button role="tab" class="tab" data-shot="tools" aria-controls="sample" id="tab-tools"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><span><b>Tools</b><em>Device tests, mouse settings and in-game tools</em></span><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
         </div>
-        <div class="window reveal d2">
-          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title"><img src="../assets/logo.png" alt=""><span class="js-ptitle">Zenith · Windows</span></span><span class="live">Clickable</span></div>
-          <div class="panels">
+      </div>
+      <div class="feature-main reveal d1" id="sample" role="tabpanel">
+        <button class="screen" aria-label="Enlarge screenshot" aria-haspopup="dialog">
+          <img data-view="hardware" src="../assets/shots/en/hardware.png" alt="Computer" loading="lazy" width="2160" height="1350">
+          <img data-view="tweaks" src="../assets/shots/en/windows.png" alt="Windows" loading="lazy" width="2160" height="1350" hidden>
+          <img data-view="network" src="../assets/shots/en/network.png" alt="Network" loading="lazy" width="2160" height="1350" hidden>
+          <img data-view="tools" src="../assets/shots/en/tools.png" alt="Tools" loading="lazy" width="2160" height="1350" hidden>
+          <span><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span>
+        </button>
+        <div class="feature-caption"><button class="show-gallery" aria-haspopup="dialog">App screenshots</button>
+          <button class="try-tab" aria-haspopup="dialog"><svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M7 5q0-2 2-1l11 7q1.6 1 0 2L9 20q-2 1-2-1Z"/></svg><span>All PC tips</span></button>
+        </div>
+      </div>
+      <dialog class="practice" aria-labelledby="practice-title">
+        <div class="dialog-head"><div><strong id="practice-title" class="js-ptitle"></strong><p>Demo only. Your PC settings will stay the same</p></div><button class="dismiss" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+        <div class="panels">
 
             <div class="panel on" data-shot="tweaks" data-title="Zenith · Windows">
               <div class="tw">
                 <div class="tw-list js-twlist">
 <!-- tweaks -->
-                  <button class="tw-row" data-tw="game-mode" data-cat="game" data-desc="Enables the built-in Windows Game Mode. Its impact depends on current load and PC configuration; no FPS gain is guaranteed." data-cost="Windows background tasks may run later."><span><b>Windows Game Mode</b><small>Enables the built-in Windows Game Mode. Its impact depends on current load and PC configuration; no FPS gain is guaranteed.</small></span><span class="sw"></span></button>
-                  <button class="tw-row" data-tw="game-dvr-off" data-cat="game" data-desc="Disables Xbox Game Bar capture and background recording. Game Bar screenshots and clips will stop working." data-cost="Both manual capture and background recording in Xbox Game Bar will be turned off."><span><b>Turn off all Xbox Game Bar capture</b><small>Disables Xbox Game Bar capture and background recording. Game Bar screenshots and clips will stop working.</small></span><span class="sw"></span></button>
-                  <button class="tw-row" data-tw="power-plan" data-cat="power" data-desc="Enables the Windows High performance power plan. A gaming benefit is not guaranteed; check heat and battery use." data-cost="Higher power draw and heat; on a laptop the battery drains faster."><span><b>“High performance” power plan</b><small>Enables the Windows High performance power plan. A gaming benefit is not guaranteed; check heat and battery use.</small></span><span class="sw"></span></button>
-                  <button class="tw-row" data-tw="mouse-accel-off" data-cat="input" data-desc="“Enhance pointer precision” is turned off: aim movement depends only on distance, not on how fast your hand moves." data-cost="The Windows cursor will move differently: takes getting used to."><span><b>Turn off mouse acceleration</b><small>“Enhance pointer precision” is turned off: aim movement depends only on distance, not on how fast your hand moves.</small></span><span class="sw"></span></button>
-                  <button class="tw-row" data-tw="background-apps-off" data-cat="windows" data-desc="The Force Deny policy prevents Windows apps from running in the background; classic Win32 apps are unaffected." data-cost="Store apps won't update or send notifications in the background."><span><b>Prevent Windows apps from running in the background</b><small>The Force Deny policy prevents Windows apps from running in the background; classic Win32 apps are unaffected.</small></span><span class="sw"></span></button>
-                  <button class="tw-row" data-tw="transparency-off" data-cat="windows" data-desc="The taskbar and Windows menus are no longer transparent." data-cost="The taskbar and menus look simpler."><span><b>Turn off Windows transparency effects</b><small>The taskbar and Windows menus are no longer transparent.</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="game-mode" data-cat="game" data-desc="Enables the built-in Windows Game Mode. Its impact depends on current load and PC configuration; no FPS gain is guaranteed" data-cost="Windows background tasks may run later"><span><b>Windows Game Mode</b><small>Enables the built-in Windows Game Mode. Its impact depends on current load and PC configuration; no FPS gain is guaranteed</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="game-dvr-off" data-cat="game" data-desc="Disables Xbox Game Bar capture and background recording. Game Bar screenshots and clips will stop working" data-cost="Both manual capture and background recording in Xbox Game Bar will be turned off"><span><b>Turn off all Xbox Game Bar capture</b><small>Disables Xbox Game Bar capture and background recording. Game Bar screenshots and clips will stop working</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="power-plan" data-cat="power" data-desc="Enables the Windows High performance power plan. A gaming benefit is not guaranteed; check heat and battery use" data-cost="Higher power draw and heat; on a laptop the battery drains faster"><span><b>“High performance” power plan</b><small>Enables the Windows High performance power plan. A gaming benefit is not guaranteed; check heat and battery use</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="mouse-accel-off" data-cat="input" data-desc="“Enhance pointer precision” is turned off: aim movement depends only on distance, not on how fast your hand moves" data-cost="The Windows cursor will move differently: takes getting used to"><span><b>Turn off mouse acceleration</b><small>“Enhance pointer precision” is turned off: aim movement depends only on distance, not on how fast your hand moves</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="background-apps-off" data-cat="windows" data-desc="The Force Deny policy prevents Windows apps from running in the background; classic Win32 apps are unaffected" data-cost="Store apps won't update or send notifications in the background"><span><b>Prevent Windows apps from running in the background</b><small>The Force Deny policy prevents Windows apps from running in the background; classic Win32 apps are unaffected</small></span><span class="sw"></span></button>
+                  <button class="tw-row" data-tw="transparency-off" data-cat="windows" data-desc="The taskbar and Windows menus are no longer transparent" data-cost="The taskbar and menus look simpler"><span><b>Turn off Windows transparency effects</b><small>The taskbar and Windows menus are no longer transparent</small></span><span class="sw"></span></button>
 <!-- /tweaks -->
                 </div>
                 <div class="tw-side">
                   <div class="tw-icon js-twicon"></div>
                   <div class="t js-twt"></div>
                   <p class="js-twd"></p>
-                  <p><b>Cost:</b> <span class="js-twc"></span></p>
-                  <p><b>Undo:</b> with the same switch. Before the first change Zenith makes a Windows restore point.</p>
+                  <p><b>Trade-off</b> · <span class="js-twc"></span></p>
+                  <p><b>Undo</b> · Switch it back and click Apply</p>
                   <div class="tw-foot"><span class="js-twn">No changes</span><button class="mini-apply js-twapply" disabled>Apply</button></div>
                 </div>
               </div>
@@ -535,17 +370,18 @@
               </div>
               <div class="advs">
                 <div class="adv js-adv-xmp">
-                  <div class="adv-h"><i class="d"></i><b>Memory runs slower than it can</b><button class="ghost-sm js-xmp">How to fix</button></div>
-                  <p>The modules are rated for 6000 MT/s but run at 4800: the XMP/EXPO profile is off in the BIOS. Games limited by the processor feel this the most.</p>
-                  <ol><li>BIOS → find XMP (Intel) or EXPO / DOCP (AMD).</li><li>Choose Profile 1.</li><li>Save and reboot — Zenith checks the speed itself.</li></ol>
+                  <div class="adv-h"><i class="d"></i><b>Memory runs slower than it can</b><button class="ghost-sm js-xmp" aria-expanded="false" aria-controls="xmp-details">How to fix</button></div>
+                  <p>Memory on this PC runs at 4800 MT/s. Its 6000 MT/s XMP profile is disabled in the BIOS</p>
+                  <ol id="xmp-details" aria-hidden="true"><li>Check which profile your motherboard and memory support</li><li>Look for XMP or EXPO in the BIOS. The menu name varies by motherboard</li><li>After restarting, check the memory speed in Zenith</li></ol>
                 </div>
                 <div class="adv js-adv-hz">
-                  <div class="adv-h"><i class="d"></i><b class="js-hzt">The monitor runs at 60 Hz instead of 165</b><button class="ghost-sm js-hzfix">Fix</button></div>
-                  <p class="js-hzp">The refresh rate can be raised right from Zenith. If the screen goes dark, it comes back by itself in 15 seconds.</p>
+                  <div class="adv-h"><i class="d"></i><b class="js-hzt">The monitor runs at 60 Hz instead of 165</b><button class="ghost-sm js-hzfix">Apply</button></div>
+                  <p class="js-hzp">The refresh rate can be raised right from Zenith. If the screen goes dark, it comes back by itself in 15 seconds</p>
                 </div>
                 <div class="adv ok"><div class="adv-h"><i class="d"></i><b>Graphics card, driver and drive are fine</b></div></div>
               </div>
-              <div class="pnote">An example PC. In the app, it is your hardware and your advice.</div>
+              <button class="ghost-sm compare-hz" data-try="monitor" aria-haspopup="dialog">Compare monitor refresh rates</button>
+              <div class="pnote">An example PC. In the app, it is your hardware and your advice</div>
             </div>
 
             <div class="panel" data-shot="network" data-title="Zenith · Network">
@@ -565,7 +401,7 @@
                 <div class="rg" data-ms="58"><span>London</span><span class="bar"><i></i></span><b>—</b></div>
                 <div class="rg" data-ms="121"><span>New York</span><span class="bar"><i></i></span><b>—</b></div>
               </div>
-              <div class="pnote">An example result. DNS only speeds up looking addresses up — it does not lower in-game ping, and Zenith says so.</div>
+              <div class="pnote">An example result. DNS only speeds up looking addresses up — it does not lower in-game ping, and Zenith says so</div>
             </div>
 
             <div class="panel" data-shot="tools" data-title="Zenith · Tools">
@@ -588,12 +424,18 @@
                     <label class="xh-row">Length<input type="range" min="1" max="12" value="5" data-xh="len"></label>
                     <label class="xh-row">Gap<input type="range" min="0" max="10" value="3" data-xh="gap"></label>
                     <label class="xh-row">Thickness<input type="range" min="1" max="4" value="2" data-xh="w"></label>
-                    <div class="xh-colors js-xhc"><button style="--c:#4cff6a" class="on"></button><button style="--c:#00e5ff"></button><button style="--c:#ffe14c"></button><button style="--c:#ff4ce0"></button><button style="--c:#ffffff"></button></div>
+                    <div class="xh-colors js-xhc">
+                      <button style="--c:#4cff6a" class="on" aria-label="Green crosshair" aria-pressed="true"></button>
+                      <button style="--c:#00e5ff" aria-label="Blue crosshair" aria-pressed="false"></button>
+                      <button style="--c:#ffe14c" aria-label="Yellow crosshair" aria-pressed="false"></button>
+                      <button style="--c:#ff4ce0" aria-label="Pink crosshair" aria-pressed="false"></button>
+                      <button style="--c:#ffffff" aria-label="White crosshair" aria-pressed="false"></button>
+                    </div>
                     <label class="xh-row xh-dot"><input type="checkbox" data-xh="dot"> Center dot</label>
                   </div>
                   <div class="js-try" data-for="*">
                     <div class="raid-h">Try it in the app</div>
-                    <p class="pnote" style="margin-top:6px">These tools work with the game data and your PC, so they live in the app itself.</p>
+                    <p class="pnote" style="margin-top:6px">These tools work with the game data and your PC, so they live in the app itself</p>
                   </div>
                 </div>
               </div>
@@ -601,155 +443,187 @@
               <script type="application/json" id="raid-data">{"build":"22.09.2026","explosives":{"c4":{"sulfur":2200},"rocket":{"sulfur":1400},"satchel":{"sulfur":480},"ammo":{"sulfur":25},"beancan":{"sulfur":120}},"targets":[{"id":"door-wood","title":"Wooden door","group":"doors","cost":{"c4":1,"rocket":1,"satchel":2,"ammo":18,"beancan":7}},{"id":"door-metal","title":"Sheet metal door","group":"doors","cost":{"c4":1,"rocket":2,"satchel":4,"ammo":63,"beancan":21}},{"id":"door-garage","title":"Garage door","group":"doors","cost":{"c4":2,"rocket":3,"satchel":9,"ammo":150,"beancan":49}},{"id":"door-armored","title":"Armored door","group":"doors","cost":{"c4":3,"rocket":5,"satchel":15,"ammo":250,"beancan":82}},{"id":"wall-wood","title":"Wooden wall","group":"walls","cost":{"c4":1,"rocket":2,"satchel":3,"ammo":48,"beancan":18}},{"id":"wall-stone","title":"Stone wall","group":"walls","cost":{"c4":2,"rocket":4,"satchel":10,"ammo":182,"beancan":64}},{"id":"wall-metal","title":"Sheet metal wall","group":"walls","cost":{"c4":4,"rocket":8,"satchel":23,"ammo":399,"beancan":131}},{"id":"wall-armored","title":"Armored wall","group":"walls","cost":{"c4":8,"rocket":15,"satchel":46,"ammo":798,"beancan":262}},{"id":"hatch","title":"Ladder hatch","group":"openings","cost":{"c4":1,"rocket":2,"satchel":4,"ammo":63,"beancan":21}},{"id":"hatch-armored","title":"Armored hatch","group":"openings","cost":{"c4":3,"rocket":5,"satchel":15,"ammo":250,"beancan":82}},{"id":"bars","title":"Metal window bars","group":"openings","cost":{"c4":2,"rocket":4,"satchel":12,"ammo":200,"beancan":66}},{"id":"glass","title":"Reinforced glass window","group":"openings","cost":{"c4":2,"rocket":3,"satchel":9,"ammo":140,"beancan":46}},{"id":"hew-wood","title":"High external wooden wall","group":"external","cost":{"c4":2,"rocket":3,"satchel":6,"ammo":96,"beancan":36}},{"id":"hew-stone","title":"High external stone wall","group":"external","cost":{"c4":2,"rocket":4,"satchel":10,"ammo":182,"beancan":64}},{"id":"tc","title":"Tool Cupboard (TC)","group":"other","cost":{"c4":1,"rocket":1,"satchel":1,"ammo":9,"beancan":4}}]}</script>
             </div>
 
-          </div>
         </div>
-      </div>
+      </dialog>
     </div>
   </section>
-
 
   <section id="games">
     <div class="wrap">
-      <div class="center reveal">
-        <div class="kicker">Games</div>
-        <h2>One app for your games</h2>
-        <p class="sub">Each game gets its own settings and tools, not one shared set of checkboxes.</p>
+      <div class="heading reveal">
+        <h2>Game graphics</h2>
+        <button class="game-screen" aria-haspopup="dialog"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>App screenshot</button>
       </div>
-      <div class="games">
+      <div class="showroom reveal">
+        <div class="game-caption" id="game-showcase" aria-live="polite">
+          <div class="panorama" aria-hidden="true"></div>
+          <div class="game-copy">
+            <h3 class="js-gname"></h3>
+            <span class="game-line"></span>
+            <button class="btn btn-primary" data-try="game">Compare presets <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <div class="games js-games" role="group" aria-label="Games">
 <!-- games -->
-        <div class="game reveal" tabindex="0" style="--c1:#c4421a;--c2:#2a0f08"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg" alt="" loading="lazy"></span><span class="gt">Rust<span class="gs">Facepunch Studios</span></span><span class="gd">Tweaks, graphics, binds, configs, your own server and tools</span></div>
-        <div class="game reveal d1" tabindex="0" style="--c1:#d89a2b;--c2:#1b1407"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg" alt="" loading="lazy"></span><span class="gt">Counter-Strike 2<span class="gs">Valve</span></span><span class="gd">Graphics, visibility, interface and network</span></div>
-        <div class="game reveal d2" tabindex="0" style="--c1:#e8432e;--c2:#160807"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg" alt="" loading="lazy"></span><span class="gt">ROB RUN<span class="gs">Kefir</span></span><span class="gd">Shadows, grass, water and draw distance</span></div>
-        <div class="game reveal d3" tabindex="0" style="--c1:#b8322a;--c2:#160908"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg" alt="" loading="lazy"></span><span class="gt">Dota 2<span class="gs">Valve</span></span><span class="gd">Graphics and display</span></div>
-        <div class="game reveal" tabindex="0" style="--c1:#7b5cff;--c2:#0f0b24"><span class="art"><img src="../assets/covers/fortnite.jpg" alt="" loading="lazy" style="object-fit:cover;object-position:50% 45%"></span><span class="gt">Fortnite<span class="gs">Epic Games</span></span><span class="gd">Graphics and FPS cap</span></div>
-        <div class="game reveal d1" tabindex="0" style="--c1:#f2a900;--c2:#1a1405"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg" alt="" loading="lazy"></span><span class="gt">PUBG: Battlegrounds<span class="gs">Krafton</span></span><span class="gd">Graphics, display and interface</span></div>
-        <div class="game reveal soon d2" tabindex="0" style="--c1:#ff4655;--c2:#1a0b10"><span class="art"><img src="../assets/covers/valorant.webp" alt="" loading="lazy" style="object-fit:contain;filter:invert(1) hue-rotate(180deg)"></span><span class="gt">Valorant<span class="gs">Riot Games</span></span><span class="gd">In development</span></div>
-        <div class="game reveal soon d3" tabindex="0" style="--c1:#da292a;--c2:#170a0a"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1172470/4219c147f1e094297c726d537518babba7f3ae2d/header.jpg" alt="" loading="lazy"></span><span class="gt">Apex Legends<span class="gs">Respawn</span></span><span class="gd">In development</span></div>
-        <div class="game reveal soon" tabindex="0" style="--c1:#9a8866;--c2:#14120d"><span class="art"><img src="../assets/covers/tarkov.png" alt="" loading="lazy" style="object-fit:cover;object-position:50% 85%"></span><span class="gt">Escape from Tarkov<span class="gs">Battlestate Games</span></span><span class="gd">In development</span></div>
-        <div class="game reveal soon d1" tabindex="0" style="--c1:#c9a36b;--c2:#15110b"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1422450/aa249c5e8cc8f90941bd1dbdc311773cd1afe065/header.jpg" alt="" loading="lazy"></span><span class="gt">Deadlock<span class="gs">Valve</span></span><span class="gd">In development</span></div>
-        <div class="game reveal soon d2" tabindex="0" style="--c1:#5aa05f;--c2:#0b130c"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/271590/header.jpg" alt="" loading="lazy"></span><span class="gt">GTA V<span class="gs">Rockstar Games</span></span><span class="gd">In development</span></div>
-        <div class="game reveal soon d3" tabindex="0" style="--c1:#7f8a6a;--c2:#11130d"><span class="art"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1938090/23af6cf41e2d09620caa07700a4cb3288dbcbaa8/header.jpg" alt="" loading="lazy"></span><span class="gt">Call of Duty<span class="gs">Activision</span></span><span class="gd">In development</span></div>
+        <button class="game" data-game="rust" aria-controls="game-showcase" style="--c1:#c4421a;--c2:#2a0f08"><span class="art" aria-hidden="true" data-short="RUST"><img alt="" loading="lazy" decoding="async"></span><span class="gt">Rust</span></button>
+        <button class="game" data-game="cs2" aria-controls="game-showcase" style="--c1:#d89a2b;--c2:#1b1407"><span class="art" aria-hidden="true" data-short="CS2"><img alt="" loading="lazy" decoding="async"></span><span class="gt">Counter-Strike 2</span></button>
+        <button class="game" data-game="robrun" aria-controls="game-showcase" style="--c1:#e8432e;--c2:#160807"><span class="art" aria-hidden="true" data-short="ROBRUN"><img alt="" loading="lazy" decoding="async"></span><span class="gt">ROB RUN</span></button>
+        <button class="game" data-game="dota2" aria-controls="game-showcase" style="--c1:#b8322a;--c2:#160908"><span class="art" aria-hidden="true" data-short="DOTA2"><img alt="" loading="lazy" decoding="async"></span><span class="gt">Dota 2</span></button>
+        <button class="game" data-game="fortnite" aria-controls="game-showcase" style="--c1:#7b5cff;--c2:#0f0b24"><span class="art" aria-hidden="true" data-short="FORTNITE"><img alt="" loading="lazy" decoding="async"></span><span class="gt">Fortnite</span></button>
+        <button class="game" data-game="pubg" aria-controls="game-showcase" style="--c1:#f2a900;--c2:#1a1405"><span class="art" aria-hidden="true" data-short="PUBG"><img alt="" loading="lazy" decoding="async"></span><span class="gt">PUBG: Battlegrounds</span></button>
 <!-- /games -->
+        </div>
       </div>
-      <div class="nums">
-        <div class="num reveal"><b data-count data-n="games">6</b><span>games in the app already</span></div>
-        <div class="num reveal d1"><b data-count data-n="tools">50</b><span>tools for games</span></div>
-        <div class="num reveal d2"><b>1 click</b><span>to put everything back</span></div>
-        <div class="num reveal d3"><b>0 ₽</b><span>for looking, advice and undo</span></div>
-      </div>
+      <dialog class="demo-wrap" aria-labelledby="game-title">
+        <div class="dialog-head"><div><strong class="js-wtitle" id="game-title"></strong><p>Demo only. Your PC settings will stay the same</p></div><button class="dismiss" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+          <div class="win">
+
+            <div class="win-main">
+
+              <div class="presets js-presets"></div>
+              <div class="rows js-rows"></div>
+              <div class="fit-hint"><svg class="i" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>The app also has a “For this PC” set: Zenith builds it from your graphics card, processor and memory</div>
+            </div>
+            <aside class="win-side">
+              <div class="compare js-compare js-demoview">
+                <img class="after" alt="" src="../assets/scenes/preset-quality.svg">
+                <img class="before" alt="" src="../assets/scenes/preset-quality.svg">
+                <span class="handle"></span><span class="lbl l">Now</span><span class="lbl r">After</span>
+                <span class="lbl simulation">Illustration</span>
+                <input type="range" min="0" max="100" value="50" aria-label="Percentage of the original image shown">
+              </div>
+              <div class="cover-view js-coverview art"><img loading="lazy" alt=""></div>
+              <div class="side-title js-title">Pick a set</div>
+              <div class="side-note js-note">On the left what is set now, on the right what it becomes. Nothing is written until “Apply”</div>
+              <ul class="changes js-changes"></ul>
+              <div class="side-actions">
+                <button class="undo js-undo" title="Undo" disabled><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+                <button class="apply js-apply" disabled>Apply</button>
+              </div>
+              <div class="toast js-toast" role="status"><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span></span></div>
+            </aside>
+          </div>
+        <script type="application/json" id="demo-data">{"games":[{"id":"rust","name":"Rust","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg","hero":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/810d28529f0c40e9a283f74cea09583f501c57e2/library_hero.jpg","logo":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/logo.png"},{"id":"cs2","name":"Counter-Strike 2","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/162664aa5da85f418105350c5d67ca565f6c3713/header.jpg","hero":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/library_hero.jpg","logo":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/logo.png"},{"id":"robrun","name":"ROB RUN","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/db8e0cf43c9475b96fb9446b4908de79fcb9f619/header.jpg","hero":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/61dff3c7ebce05c75d9d60d69440b099d16cfd02/library_hero.jpg","logo":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4262460/37659ceb71d44c2f7315bc02caa953b0092610d2/logo.png"},{"id":"dota2","name":"Dota 2","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg","hero":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/64c87dbd90ae6095132729779fb7122481fe817c/library_hero.jpg","logo":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/logo.png"},{"id":"fortnite","name":"Fortnite","cover":"../assets/covers/fortnite.jpg","coverFit":"cover","coverFilter":null,"coverPos":"50% 45%","hero":"../assets/covers/fortnite.jpg","logo":null},{"id":"pubg","name":"PUBG: Battlegrounds","cover":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/841ea38bc58cabb70aef65365cf50bc2d79329d9/header.jpg","hero":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/a14b88ee69f55d5354d3efc1f725eddf40650869/library_hero.jpg","logo":"https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/logo.png"}],"demo":{"cs2":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything at minimum, no anti-aliasing"},{"id":"comp","title":"Competitive","text":"Low, but with player shadows and 4x anti-aliasing"},{"id":"quality","title":"Quality","text":"A good-looking picture for a powerful PC"}],"rows":[{"label":"Shader quality","values":{"fps":"Low","comp":"Low","quality":"High"}},{"label":"Texture filtering","values":{"fps":"Trilinear","comp":"Anisotropic 4x","quality":"Anisotropic 16x"}},{"label":"Anti-aliasing","values":{"fps":"Off","comp":"4x MSAA","quality":"8x MSAA"}},{"label":"Shadow quality","values":{"fps":"Low","comp":"High","quality":"Very high"}},{"label":"Dynamic shadows","values":{"fps":"Sun only","comp":"All","quality":"All"}}]},"pubg":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything on very low"},{"id":"comp","title":"Competitive","text":"Low, but higher anti-aliasing, textures and view distance"},{"id":"quality","title":"Quality","text":"Everything on ultra"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Very low","comp":"High","quality":"Ultra"}},{"label":"Post-processing","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}},{"label":"Shadows","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}},{"label":"Textures","values":{"fps":"Very low","comp":"Medium","quality":"Ultra"}},{"label":"Effects","values":{"fps":"Very low","comp":"Very low","quality":"Ultra"}}]},"valorant":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Draw distance","values":{"fps":"Low","comp":"High","balance":"Medium","quality":"Epic"}},{"label":"Anti-aliasing","values":{"fps":"High","comp":"Epic","balance":"High","quality":"Epic"}},{"label":"Shadows","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Global illumination","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Reflections","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}}]},"fortnite":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Draw distance","values":{"fps":"Low","comp":"High","balance":"Medium","quality":"Epic"}},{"label":"Anti-aliasing","values":{"fps":"Low","comp":"Medium","balance":"High","quality":"Epic"}},{"label":"Shadows","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Global illumination","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}},{"label":"Reflections","values":{"fps":"Low","comp":"Low","balance":"Medium","quality":"Epic"}}]},"apex":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Off","comp":"TSAA","balance":"TSAA","quality":"TSAA"}},{"label":"Texture filtering","values":{"fps":"4x","comp":"16x","balance":"16x","quality":"16x"}},{"label":"Sun shadows","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Shadows from lamps and lights","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Ambient occlusion","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}}]},"dota2":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Shadows","values":{"fps":"Off","comp":"Off","balance":"Medium","quality":"High"}},{"label":"Ambient occlusion","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}},{"label":"Fog","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Surface specular","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Specular glow","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}}]},"gta5":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Shaders","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Shadows","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Reflections","values":{"fps":"Normal","balance":"High","quality":"Ultra"}},{"label":"Water","values":{"fps":"Normal","balance":"High","quality":"Very high"}},{"label":"Particles","values":{"fps":"Normal","balance":"Very high","quality":"Very high"}}]},"robrun":{"presets":[{"id":"fps","title":"Max FPS","text":"Everything heavy at minimum, textures by video memory"},{"id":"comp","title":"Competitive","text":"Minimum, but keeping what helps you see enemies"},{"id":"balance","title":"Balanced","text":"Lowers what costs the most"},{"id":"quality","title":"Quality","text":"Everything at maximum, sync off"}],"rows":[{"label":"Anti-aliasing","values":{"fps":"Off","comp":"SMAA","balance":"SMAA","quality":"SMAA ×4"}},{"label":"Anisotropic filtering","values":{"fps":"On","comp":"For all textures","balance":"For all textures","quality":"For all textures"}},{"label":"Shadows","values":{"fps":"Off","comp":"Off","balance":"Low","quality":"Maximum"}},{"label":"Shadows from lights and lamps","values":{"fps":"Off","comp":"Off","balance":"Off","quality":"On"}},{"label":"Additional lights","values":{"fps":"Off","comp":"Off","balance":"On","quality":"On"}}]},"rust":{"presets":[{"id":"fps","title":"Low detail","text":"1,000 m draw distance, low grass and water quality"},{"id":"balance","title":"Balanced","text":"1,500 m draw distance, medium grass and water quality"},{"id":"quality","title":"Visuals","text":"For screenshots and powerful hardware"}],"rows":[{"label":"Draw distance","values":{"fps":"1000","balance":"1500","quality":"2500"}},{"label":"Water reflections","values":{"fps":"0","balance":"1","quality":"2"}},{"label":"Water quality","values":{"fps":"0","balance":"1","quality":"2"}},{"label":"Anisotropic Filtering Level","values":{"fps":"4","balance":"8","quality":"16"}},{"label":"Parallax Mapping","values":{"fps":"0","balance":"1","quality":"2"}}]}}}</script>
+      </dialog>
+
+      <details class="upcoming"><summary>In development</summary><div class="soon-games"><!-- soon -->Valorant · Apex Legends · Escape from Tarkov · Deadlock · GTA V · Call of Duty<!-- /soon --></div></details>
     </div>
   </section>
 
-  <section>
-    <div class="wrap">
-      <div class="center reveal">
-        <div class="kicker">Safety</div>
-        <h2>No risk to the game or the system</h2>
-      </div>
-      <div class="cards">
-        <div class="card reveal"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span><h4>Everything comes back</h4><p>Zenith copies files before writing, and every action goes into the history. Undo always works, even without a subscription.</p></div>
-        <div class="card reveal d1"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Settings only</h4><p>Zenith changes the same settings files as the game's own menu and never touches its memory or processes. It is not a cheat or a mod.</p></div>
-        <div class="card reveal d2"><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg></span><h4>Protection stays on</h4><p>Zenith never turns off Windows Defender, updates or important services without your consent. Every tweak says what it gives and what it costs.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pro">
-    <div class="wrap center">
-      <div class="reveal">
-        <div class="kicker">Price</div>
-        <h2>Free and Zenith Pro</h2>
-        <p class="sub">Looking, learning and undoing are free. Applying changes and running checks need a subscription.</p>
-      </div>
-      <div class="plans">
-        <div class="plan reveal">
-          <div class="name">Free</div>
-          <div class="price"><b>0 ₽</b></div>
-          <ul>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Settings and hardware recommendations</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Guides and tools</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Undo any change Zenith made</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Launching games</li>
-          </ul>
+  <section id="pro" aria-labelledby="plans-heading">
+    <div class="wrap pass-theme" data-tier="pro">
+      <div class="membership reveal">
+        <div class="plan-heading"><h2 id="plans-heading">Plans</h2></div>
+<!-- tiers -->
+        <div class="tiers" role="group" aria-label="Choose a plan">
+          <button data-plan="free" aria-pressed="false">Zenith</button>
+          <button data-plan="plus" aria-pressed="false" data-plus-only hidden>Zenith Plus</button>
+          <button data-plan="pro" aria-pressed="true">Zenith Pro</button>
         </div>
-        <div class="plan pro reveal d1">
-          <div class="name">Zenith Pro <span class="badge">All included</span></div>
-          <div class="price"><b>149 ₽</b> for 30 days · trial week 39 ₽</div>
-          <ul>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Applying game settings and Windows tweaks</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Network test, server ping, PC diagnostics</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ready-made sets together with Windows tweaks</li>
-            <li><svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Settings sets kept in the cloud</li>
-          </ul>
-          <div class="note">Pay with SBP or cryptocurrency, on the site or in the app. The subscription does not renew by itself.</div>
-          <a class="btn btn-primary" style="margin-top:16px;width:100%" href="../pay/">Buy Zenith Pro</a>
+<!-- /tiers -->
+        <p>You can always undo changes for free, even after your subscription ends</p>
+<!-- benefits -->
+        <ul class="plan" id="benefits-free" hidden>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Settings and hardware recommendations</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Guides and settings preview</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Launch games from the library</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Undo changes at any time</li>
+        </ul>
+        <ul class="plan" id="benefits-plus" hidden>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Apply game and Windows settings</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Ready-made presets</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>PC diagnostics, speed tests and ping checks</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Save presets in the cloud</li>
+        </ul>
+        <ul class="plan" id="benefits-pro">
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span data-legacy-only>Game and Windows settings, PC and network checks</span><span data-plus-only hidden>Everything in Zenith Plus</span></li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>All game and PC tools</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Dota 2 Studio, Rust server and crosshairs</li>
+          <li><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Steam, audio, window controls and smooth scrolling</li>
+        </ul>
+<!-- /benefits -->
+        <div class="plan-actions">
+          <a class="btn js-download" aria-disabled="true" hidden>Download for free</a>
+          <div class="note free-status" hidden><span class="js-free-status" role="status">Download unavailable</span> <button type="button" class="retry-release" hidden>Check again</button></div>
+          <a class="btn plan-account" href="../pay/">View in account <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+          <p id="catalog-note" role="status">Check available plans and the total price in your account</p>
+          <button type="button" class="retry-catalog" hidden>Refresh prices</button>
         </div>
+      </div>
+      <div class="pass-stage reveal">
+        <div class="pass" data-tier="pro">
+          <div class="foil" aria-hidden="true"></div>
+          <div class="pass-top" aria-hidden="true"><img src="../assets/wordmark.png" alt=""><b>PRO</b></div>
+          <div class="pass-price" aria-live="polite" aria-atomic="true">
+<!-- prices -->
+            <div data-price="free" hidden><span class="sr-only">Zenith </span><strong>0 ₽</strong> <div>Free</div></div>
+            <div data-price="plus" hidden><span class="sr-only">Zenith Plus </span><strong>PLUS</strong> <span data-period hidden>for 30 days</span><div>Settings and diagnostics</div></div>
+            <div data-price="pro"><span class="sr-only">Zenith Pro </span><strong>PRO</strong> <span data-period hidden>for 30 days</span><div>All tools</div></div>
+<!-- /prices -->
+          </div>
+          <span class="barcode" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="comparison">
+        <h3 id="plan-comparison">Compare plans</h3>
+<!-- comparison -->
+        <table aria-labelledby="plan-comparison">
+          <thead><tr><th scope="col">Features<span data-period hidden>Price for 30 days</span></th><th scope="col">Zenith<span data-monthly="free" data-expected="0">0 ₽</span></th><th scope="col" data-plus-only hidden>Zenith Plus<span data-monthly="plus" data-expected="149"></span></th><th scope="col">Zenith Pro<span data-monthly="pro" data-expected="399"></span></th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Recommendations, guides and game launcher</th><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included" data-plus-only hidden><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">Undo changes and restore backups</th><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included" data-plus-only hidden><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">Game and Windows settings</th><td><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td class="included" data-plus-only hidden><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">Presets and cloud storage</th><td><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td class="included" data-plus-only hidden><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">PC diagnostics and network tests</th><td><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td class="included" data-plus-only hidden><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">Game tools and Steam</th><td><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td data-plus-only hidden><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+            <tr><th scope="row">PC, display and audio tools</th><td><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td data-plus-only hidden><svg class="i" role="img" aria-label="Not included" viewBox="0 0 24 24"><path d="M6 12h12"/></svg></td><td class="included"><svg class="i" role="img" aria-label="Included" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          </tbody>
+        </table>
+<!-- /comparison -->
       </div>
     </div>
   </section>
 
   <section id="ask">
     <div class="wrap">
-      <div class="center reveal">
-        <div class="kicker">FAQ</div>
-        <h2>Ask, and get a short answer</h2>
+      <div class="reveal">
+        <h2>FAQ</h2>
+        <a href="https://t.me/notefory0u" class="support" rel="noopener" target="_blank">Contact support <svg aria-hidden="true" class="i" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
-      <div class="ask">
-        <div class="qs js-qs reveal d1">
-          <button class="q" data-a="ban"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Can I get banned?</button>
-          <button class="q" data-a="fps"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>How many FPS will I get?</button>
-          <button class="q" data-a="account"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Do I need an account?</button>
-          <button class="q" data-a="wrong"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>What if something goes wrong?</button>
-          <button class="q" data-a="req"><svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>What are the system requirements?</button>
-        </div>
-        <div class="window chat reveal d2">
-          <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title"><img src="../assets/logo.png" alt="">Questions about Zenith</span></div>
-          <div class="log js-log" aria-live="polite">
-            <div class="msg bot">Hi! Pick a question for a short, honest answer.</div>
-          </div>
-          <div class="foot">No answer here? <a href="https://t.me/notefory0u" target="_blank" rel="noopener">Message support</a></div>
-        </div>
+      <div class="questions reveal">
+        <details name="answer"><summary>What can I do for free?</summary><p>You can view recommendations for your PC, compare settings and launch a game. Applying a preset requires a subscription. You can always undo changes for free</p></details>
+        <details name="answer" data-legacy-only><summary>What does Zenith Pro include?</summary><p>Pro lets you apply game and Windows settings, check your PC and network, save presets in the cloud and use every tool in Zenith</p></details>
+        <details name="answer" data-plus-only hidden><summary>How do Zenith Plus and Zenith Pro differ?</summary><p>Plus lets you apply game and Windows settings and run PC and network checks. Pro also unlocks all game and PC tools</p></details>
+        <details name="answer" data-plus-only hidden><summary>How do I upgrade from Plus to Pro?</summary><p>Select Pro in your account. If you’re eligible to upgrade, you’ll see your credit for unused Plus time and how much you’ll pay for 30 days of Pro</p></details>
+        <details name="answer"><summary>How does Zenith change game settings?</summary><p>Zenith writes graphics options to configuration files. Close the game first so it doesn’t overwrite them on exit</p></details>
+        <details name="answer"><summary>How will my FPS change?</summary><p>Results depend on your PC and the game. Compare frame rates in the same scene before and after tuning</p></details>
+        <details name="answer"><summary>Do I need an account?</summary><p>You can download Zenith and use the free features without an account. A subscription needs a sign-in with a code sent by e-mail</p></details>
+        <details name="answer"><summary>How do I undo changes?</summary><p>Restore your original settings from the change history. Before making changes, Zenith saves a backup or creates a restore point</p></details>
+        <details name="answer"><summary>What are the system requirements?</summary><p>Windows 10 or 11, 64-bit. About 150 MB of disk space. Zenith installs everything else itself</p></details>
       </div>
-      <template id="answers">
-        <p data-a="ban">Zenith only changes the game's settings files, the same thing that happens when you move sliders in its menu. It never interferes with the game's memory or processes. Before writing, it asks you to close the game so the game doesn't overwrite the files on exit.</p>
-        <p data-a="fps">It depends on the hardware and the game, so Zenith promises nothing. It explains what each setting does, and the game itself shows FPS before and after: in Rust, for example, console F1 → perf 1.</p>
-        <p data-a="account">You can download Zenith and use the free features without an account. A subscription needs a sign-in with a code sent by e-mail.</p>
-        <p data-a="wrong">Every change can be undone in “Settings → History and backups”, and Zenith makes a restore point before Windows tweaks. If you need help, message support on Telegram.</p>
-        <p data-a="req">Windows 10 or 11, 64-bit. About 150 MB of disk space. Zenith installs everything else itself.</p>
-      </template>
     </div>
   </section>
 
   <section id="get">
-    <div class="wrap">
-      <div class="center reveal">
-        <div class="kicker">Get started</div>
-        <h2>Three steps to your own setup</h2>
-      </div>
-      <div class="get">
-        <div class="steps">
-          <div class="step reveal"><span class="n">1</span><div><b>Download and install</b><span>The installer sets up everything it needs. Administrator rights are not required.</span></div></div>
-          <div class="step reveal d1"><span class="n">2</span><div><b>Pick a game</b><span>Zenith finds it on the PC, reads the current settings and looks at the hardware.</span></div></div>
-          <div class="step reveal d2"><span class="n">3</span><div><b>Compare and apply</b><span>The “For this PC” set or your own. A copy of the old settings is kept automatically.</span></div></div>
-        </div>
-        <div class="dl reveal d1">
-          <svg class="win-logo i f" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7.1H3V5.5Zm8.5-1.2L21 3v8.5h-9.5V4.3ZM3 12.5h7.5v7.1L3 18.5v-6Zm8.5 0H21V21l-9.5-1.3v-7.2Z"/></svg>
-          <h3>Zenith for Windows</h3>
-          <a class="btn btn-primary js-download" href="https://t.me/ForgeOptimizer"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download for free</a>
-          <span class="js-version">Windows 10 / 11 · 64-bit</span>
+    <div class="wrap reveal">
+      <div class="runway" aria-hidden="true"><div class="runner"></div></div>
+      <h2>Zenith for Windows</h2>
+          <a class="btn btn-primary js-download" aria-disabled="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Download for free</a>
+          <span class="js-version" role="status">Download unavailable</span>
+          <button type="button" class="retry-release" hidden>Check again</button>
+          <div class="gift js-gift" hidden></div>
           <div class="more">
             <a href="https://t.me/ForgeOptimizer" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg>Channel</a>
-            <a href="https://t.me/notefory0u" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24M14.83 9.17l4.24-4.24M14.83 14.83l4.24 4.24M9.17 14.83l-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg>Support</a>
+
           </div>
-        </div>
-      </div>
+
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© Zenith. Not affiliated with the game developers. Game names and cover art belong to their owners. Icons: Lucide (ISC).</span>
+    <span>© Zenith. Not affiliated with the game developers. Game names and cover art belong to their owners</span>
     <div class="links">
       <a href="../legal/privacy.html">Privacy policy (in Russian)</a>
       <a href="../legal/offer.html">Terms of service (in Russian)</a>
@@ -759,6 +633,7 @@
   </div>
 </footer>
 
+<script src="../assets/release.js"></script>
 <script>
   const SB = 'https://qsxqkpemtpuyduudrkmc.supabase.co'
   const KEY = 'sb_publishable_oTQ3K531pby9WVkWjoAD-A_n05n0Hqi' // the public key, the same as in Zenith itself
@@ -767,21 +642,40 @@
   const store = (f) => { try { return f() } catch { return null } }
   const $ = (s, el = document) => el.querySelector(s)
   const $$ = (s, el = document) => [...el.querySelectorAll(s)]
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
+  // A local file preview has no HTTP server to resolve directory indexes.
+  if (location.protocol === 'file:') {
+    for (const link of $$('a.lang, a[href$="../pay/"]')) link.href += 'index.html'
+  }
+  if (LANG === 'en') {
+    for (const link of $$('a.account, a.plan-account')) link.search = '?lang=en'
+  }
 
   // An invite code (?ref=) is kept for 30 days, so a visitor who comes back later still gets it. Where visitors come from:
   // utm labels and the referring site's domain only, no IP address, no cookie.
   const q = new URLSearchParams(location.search)
-  const fresh = (q.get('ref') || '').trim().toUpperCase()
-  if (/^[A-Z0-9_-]{3,24}$/.test(fresh)) store(() => localStorage.setItem('forge.ref', JSON.stringify({ code: fresh, at: Date.now() })))
-  const saved = store(() => JSON.parse(localStorage.getItem('forge.ref') || 'null'))
-  const REF = saved && Date.now() - saved.at < 30 * 864e5 ? saved.code : null
+  function inviteCode() {
+    const now = Date.now()
+    const valid = /^[A-Z0-9_-]{3,24}$/
+    const fresh = (q.get('ref') || '').trim().toUpperCase()
+    if (valid.test(fresh)) {
+      store(() => localStorage.setItem('forge.ref', JSON.stringify({ code: fresh, at: now })))
+      return fresh
+    }
+    const raw = store(() => localStorage.getItem('forge.ref'))
+    if (raw == null) return null
+    const saved = store(() => JSON.parse(raw))
+    if (typeof saved?.code === 'string' && valid.test(saved.code) && Number.isSafeInteger(saved.at)
+        && saved.at <= now && now - saved.at < 30 * 864e5) return saved.code
+    store(() => localStorage.removeItem('forge.ref'))
+    return null
+  }
+  const REF = inviteCode()
   let from = null
   try { const r = new URL(document.referrer).hostname; if (r && r !== location.hostname) from = r.replace(/^www\./, '') } catch {}
   const visit = { p_code: REF, p_source: q.get('utm_source'), p_medium: q.get('utm_medium'), p_campaign: q.get('utm_campaign'), p_referrer: from, p_lang: LANG }
   const LIVE = location.hostname.endsWith('github.io') // a local preview of the site is not counted
   if (LIVE && !store(() => sessionStorage.getItem('forge.visit'))) { store(() => sessionStorage.setItem('forge.visit', '1')); rpc('ref_track', { p_event: 'visit', ...visit }).catch(() => {}) }
-  $$('.js-download').forEach((a) => a.addEventListener('click', () => { if (LIVE) rpc('ref_track', { p_event: 'download', ...visit }).catch(() => {}) }))
+  $$('.js-download').forEach((a) => a.addEventListener('click', () => { if (LIVE && a.hasAttribute('href')) rpc('ref_track', { p_event: 'download', ...visit }).catch(() => {}) }))
 
   // The Russian forms are written as codes: the English page is made by replacing Russian text, and these short words would hit longer ones.
   const RU_DAYS = ['\u0434\u0435\u043d\u044c', '\u0434\u043d\u044f', '\u0434\u043d\u0435\u0439']
@@ -793,42 +687,69 @@
     gift.hidden = false
   }).catch(() => {})
 
-  // The installer link comes from the same manifest Zenith itself checks for updates, so the site never lags a release.
-  // With an invite code the file is named ForgeSetup-<version>-ref-<code>.exe: the installer hands the code to Zenith.
-  const MANIFEST = 'https://qsxqkpemtpuyduudrkmc.supabase.co/storage/v1/object/public/releases/latest.json'
-  fetch(MANIFEST, { cache: 'no-store' }).then((r) => r.json()).then((m) => {
-    if (!m || !m.url) return
-    const url = REF ? `${m.url}?download=${encodeURIComponent(`ForgeSetup-${m.version}-ref-${REF}.exe`)}` : m.url
-    $$('.js-download').forEach((a) => { a.href = url; a.removeAttribute('target') })
-    const mb = m.size ? ` · ${(m.size / 1048576).toFixed(0)} MB` : ''
-    $('.js-meta').textContent = `Version ${m.version}${mb} · Windows 10 and 11 · free`
-    $('.js-version').textContent = `Version ${m.version}${mb} · Windows 10 / 11 · 64-bit`
-  }).catch(() => {})
+  async function checkRelease() {
+    if (!globalThis.ZenithRelease) return
+    const links = $$('.js-download')
+    const retry = $$('.retry-release')
+    const status = $('.js-free-status')
+    retry.forEach(button => { button.hidden = true })
+    status.textContent = 'Verifying release…'
+    await globalThis.ZenithRelease(links, $('.js-version'), REF, LANG)
+    const ready = links[0].hasAttribute('href')
+    status.textContent = ready ? '' : 'Download unavailable'
+    retry.forEach(button => { button.hidden = ready })
+  }
+  $$('.retry-release').forEach(button => button.addEventListener('click', checkRelease))
+  checkRelease()
 
   // ---------- appear on scroll ----------
-  const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target) } }), { threshold: .12 })
-  $$('.reveal').forEach((el) => seen.observe(el))
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) if (isIntersecting) {
+        target.classList.replace('pending', 'in')
+        seen.unobserve(target)
+      }
+    }, { rootMargin: '0px 0px 32px' })
+    for (const el of $$('.reveal')) {
+      seen.observe(el)
+      el.classList.add('pending')
+    }
+  }
 
   // ---------- before / after: drag anywhere on the picture ----------
   const SCENES = $('.js-compare img').getAttribute('src').replace(/[^/]+$/, '') // the scenes folder, as this page sees it
   $$('.js-compare').forEach((c) => {
-    const at = (x) => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', `${Math.max(2, Math.min(98, ((x - r.left) / r.width) * 100))}%`) }
-    c.addEventListener('pointerdown', (e) => { c.setPointerCapture(e.pointerId); at(e.clientX) })
-    c.addEventListener('pointermove', (e) => { if (c.hasPointerCapture(e.pointerId)) at(e.clientX) })
+    const slider = $('input', c)
+    slider.addEventListener('input', () => c.style.setProperty('--x', slider.value + '%'))
   })
 
   // ---------- the settings screen mock-up: any game, its own sets and settings from the app (site/data.json) ----------
   const DEMO = JSON.parse($('#demo-data').textContent)
-  const demo = $('#demo')
+  const demo = $('.demo-wrap')
+  let applyTimer
   const view = $('.js-demoview', demo), coverView = $('.js-coverview', demo)
   let game = null, current = null, picked = null, toastT = 0
   const toast = (text) => { const t = $('.js-toast', demo); $('span', t).textContent = text; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3800) }
-  const coverImg = (img, g) => { img.src = g.cover; img.style.objectFit = g.coverFit ?? 'cover'; img.style.filter = g.coverFilter ?? ''; img.style.objectPosition = g.coverPos ?? 'center' }
+  function coverImg(img, g) {
+    img.onerror = () => {
+      if (g.hero && g.hero !== g.cover) {
+        loadArt(img, g, 'hero', () => { img.hidden = false }, false)
+      } else img.hidden = true
+    }
+    img.onload = () => { img.hidden = false }
+    img.hidden = true
+    img.src = g.cover
+    img.style.objectFit = g.coverFit ?? 'cover'
+    img.style.filter = g.coverFilter ?? ''
+    img.style.objectPosition = g.coverPos ?? 'center'
+  }
   const RUST_SCENE = { fps: 'preset-fps', balance: 'preset-balance', quality: 'preset-quality' }
   const show = () => {
     const d = DEMO.demo[game.id], top = d.presets[d.presets.length - 1].id
     const now = current ?? top, next = picked ?? now
-    $$('.js-presets .pick', demo).forEach((b) => b.classList.toggle('on', b.dataset.preset === next))
+    $$('.js-presets .pick', demo).forEach(b => {
+      b.setAttribute('aria-pressed', String(b.classList.toggle('on', b.dataset.preset === next)))
+    })
     const diffs = d.rows.filter((r) => r.values[next] !== r.values[now])
     $$('.js-rows .row', demo).forEach((el, i) => {
       const r = d.rows[i], changed = r.values[next] !== r.values[now]
@@ -841,29 +762,119 @@
     if (isRust) { $('.after', view).src = `${SCENES}${RUST_SCENE[next] ?? 'preset-quality'}.svg`; $('.before', view).src = `${SCENES}${RUST_SCENE[now] ?? 'preset-quality'}.svg` }
     const p = d.presets.find((x) => x.id === next)
     $('.js-title', demo).textContent = picked ? p.title : current ? `${p.title} — applied` : 'Pick a set'
-    $('.js-note', demo).textContent = picked ? (p.text || '') : 'Everything is at maximum now. Pick a set to see what changes on the right. Nothing is written until “Apply”.'
-    $('.js-changes', demo).replaceChildren(...(picked ? [...diffs.map((r) => `${r.label}: ${r.values[now]} → ${r.values[next]}`), diffs.length ? '+ safe Windows tweaks, after a restore point' : 'Already matches the current settings'] : []).map((t, i, a) => {
+    $('.js-note', demo).textContent = picked || current ? (p.text || '') : 'Select a preset to compare it with your current settings'
+    const changes = picked ? diffs.map(r => `${r.label}: ${r.values[now]} → ${r.values[next]}`) : []
+    if (picked && !diffs.length) changes.push('Already matches the current settings')
+    $('.js-changes', demo).replaceChildren(...changes.map((t, i) => {
       const li = document.createElement('li'); li.textContent = t; li.style.animationDelay = `${i * 50}ms`
-      if (i === a.length - 1) li.className = 'ws'
+      if (!diffs.length) li.className = 'ws'
       return li
     }))
+    clearTimeout(applyTimer)
     const apply = $('.js-apply', demo)
+    apply.classList.remove('busy')
     apply.disabled = !picked || !diffs.length
     apply.textContent = picked && diffs.length ? `Apply (${diffs.length})` : 'Apply'
     $('.js-undo', demo).disabled = !picked && !current
   }
+  // Same art source for the panorama and the six thumbnails. Only use
+  // locally cached Steam files on this computer's offline preview.
+  const localPreview = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname) || location.protocol === 'file:'
+  const cachePath = new URL('../.vite/gallery/', $('a.brand img').src)
+  const caption = $('.game-caption')
+  const graphicDetails = {
+    rust:'Draw distance, water and terrain',
+    cs2:'Player shadows, anti-aliasing and shaders',
+    robrun:'Anti-aliasing, shadows and street lighting',
+    dota2:'Fog, highlights and ambient occlusion',
+    fortnite:'Draw distance, lighting and reflections',
+    pubg:'Textures, effects and post-processing'
+  }
+  function loadArt(img, g, role, ready, allowCover = true, unavailable) {
+    const sources = [g[role]]
+    if (allowCover && role === 'hero' && g.cover !== g.hero) sources.push(g.cover)
+    if (localPreview && g[role]?.startsWith('https:')) {
+      sources.unshift(new URL(g.id + (role === 'logo' ? '.png' : '.jpg'), cachePath).href)
+    }
+    const next = () => {
+      const url = sources.shift()
+      if (url) img.src = url
+      else { img.hidden = true; img.onerror = null; unavailable?.() }
+    }
+    img.onerror = next
+    img.onload = ready || null
+    next()
+  }
+  for(const button of $$('.games .game')) {
+    const g = DEMO.games.find(g => g.id === button.dataset.game)
+    loadArt($('img', button), g, 'hero')
+  }
+  // Keep the game comparison useful when both Steam image URLs fail.
+  function presetPreview(g) {
+    const {presets, rows} = DEMO.demo[g.id]
+    const first = presets[0], last = presets.at(-1)
+    const table = document.createElement('table')
+    table.className = 'preset-preview'
+    table.setAttribute('aria-label', g.name)
+    const header = table.createTHead().insertRow()
+    for (const text of ['Graphics setting', first.title, last.title]) {
+      const th = document.createElement('th')
+      th.scope = 'col'
+      th.textContent = text
+      header.append(th)
+    }
+    const body = table.createTBody()
+    for (const row of rows.filter(r => r.values[first.id] !== r.values[last.id]).slice(0, 3)) {
+      const tr = body.insertRow()
+      for (const value of [row.label, row.values[first.id], row.values[last.id]]) tr.insertCell().textContent = value
+    }
+    return table
+  }
+  const showArt = g => {
+    $('.preset-preview', caption)?.remove()
+    const thumb = $('.game[aria-pressed=true] img')
+    const scene = new Image()
+    scene.alt = ''
+    loadArt(scene, g, 'hero', () => scene.classList.add('present'), true, () => {
+      if (scene.isConnected) caption.append(presetPreview(g))
+    })
+    $('.panorama').replaceChildren(scene)
+    caption.dataset.game = g.id
+    caption.style.cssText = thumb.closest('.game').style.cssText
+    const name = $('.js-gname')
+    name.textContent = g.name
+    if (g.logo) {
+      const mark = new Image()
+      mark.alt = ''
+      loadArt(mark, g, 'logo', () => {
+        if (game === g && scene.isConnected) name.append(mark)
+      })
+    }
+    $('.game-line').textContent = graphicDetails[g.id] || DEMO.demo[g.id].rows[0].label
+  }
   const pickGame = (id) => {
+    clearTimeout(applyTimer)
+    $('.js-apply', demo).classList.remove('busy')
+    $('.js-toast', demo).classList.remove('show')
+    $$('.games button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.game === id)))
     game = DEMO.games.find((g) => g.id === id); current = null; picked = null
     const d = DEMO.demo[id]
-    $$('.js-games button', demo).forEach((b) => b.classList.toggle('on', b.dataset.game === id))
     $('.js-wtitle', demo).textContent = `Zenith · Game settings · ${game.name}`
-    $('.js-gname', demo).textContent = game.name
-    coverImg($('.js-gcover', demo), game); coverImg($('img', coverView), game)
+    showArt(game)
+    const art = $('.game[aria-pressed=true] .art')
+    coverView.dataset.short = art.dataset.short
+    coverView.style.cssText = art.parentElement.style.cssText
+    coverImg($('img', coverView), game)
     $('.js-presets', demo).replaceChildren(...d.presets.map((p) => {
       const b = document.createElement('button'); b.className = 'pick'; b.dataset.preset = p.id
       const t = document.createElement('b'); t.textContent = p.title
       const s = document.createElement('small'); s.textContent = p.text || ''
-      b.append(t, s); b.addEventListener('click', () => { picked = p.id === (current ?? d.presets[d.presets.length - 1].id) ? null : p.id; view.style.setProperty('--x', '50%'); show() })
+      b.append(t, s); b.addEventListener('click', () => {
+        picked = p.id === (current ?? d.presets[d.presets.length - 1].id) ? null : p.id
+        $('input', view).value = '50'
+        view.style.setProperty('--x', '50%')
+        show()
+      })
       return b
     }))
     $('.js-presets', demo).style.setProperty('--n', d.presets.length)
@@ -876,37 +887,49 @@
     }))
     show()
   }
-  $('.js-games', demo).replaceChildren(...DEMO.games.filter((g) => DEMO.demo[g.id]).map((g) => {
-    const b = document.createElement('button'); b.dataset.game = g.id; b.title = g.name
-    const img = document.createElement('img'); img.alt = g.name; img.loading = 'lazy'; coverImg(img, g)
-    b.append(img); b.addEventListener('click', () => pickGame(g.id)); return b
-  }))
   $('.js-apply', demo).addEventListener('click', (e) => {
     const btn = e.currentTarget
     btn.classList.add('busy'); btn.disabled = true
-    setTimeout(() => { btn.classList.remove('busy'); current = picked; picked = null; show(); toast('Applied. A copy of the previous settings is kept — one button puts it back.') }, 900)
+    applyTimer = setTimeout(() => { btn.classList.remove('busy'); current = picked; picked = null; show(); toast('Preset applied in the demo. Your PC settings are unchanged') }, 900)
   })
   $('.js-undo', demo).addEventListener('click', () => {
     if (picked) { picked = null; show(); return }
-    current = null; show(); toast('Back as it was: the settings are restored from the copy.')
+    current = null; show(); toast('Original demo settings restored')
   })
-  pickGame(DEMO.games.find((g) => g.id === 'cs2' && DEMO.demo.cs2) ? 'cs2' : Object.keys(DEMO.demo)[0])
+  pickGame($('.games .game').dataset.game)
 
-  // ---------- live panels: tabs switch them, and move on by themselves until the visitor clicks or plays with one ----------
+  // Demos only change when selected, including from the keyboard.
   const tour = $('.js-tour')
-  let tourT = 0, auto = true
-  const stopAuto = () => { auto = false; tour.classList.add('paused'); clearTimeout(tourT) }
-  function pickTab(id, byUser) {
-    if (byUser) stopAuto()
-    $$('.tab', tour).forEach((t) => t.classList.toggle('on', t.dataset.shot === id))
-    $$('.panel', tour).forEach((p) => p.classList.toggle('on', p.dataset.shot === id))
-    $('.js-ptitle', tour).textContent = $(`.panel[data-shot="${id}"]`, tour).dataset.title
-    clearTimeout(tourT)
-    if (auto && !reduced) tourT = setTimeout(() => { const tabs = $$('.tab', tour); const i = tabs.findIndex((t) => t.classList.contains('on')); pickTab(tabs[(i + 1) % tabs.length].dataset.shot) }, 7000)
+  const tabs = $$('.tab', tour)
+  function pickTab(id) {
+    for (const tab of tabs) {
+      const active = tab.dataset.shot === id
+      tab.classList.toggle('on', active)
+      tab.setAttribute('aria-selected', String(active))
+      tab.tabIndex = active ? 0 : -1
+    }
+    $$('.panel', tour).forEach(p => p.classList.toggle('on', p.dataset.shot === id))
+    $('#sample').setAttribute('aria-labelledby', 'tab-' + id)
+    $('.try-tab span').textContent = {hardware:'All PC tips',tweaks:'Tune Windows',network:'Test the network',tools:'Try it out'}[id]
+    $$('.screen img').forEach(image => { image.hidden = image.dataset.view !== id })
+    $('.js-ptitle', tour).textContent = $('.panel.on', tour).dataset.title
   }
-  $$('.tab', tour).forEach((t) => t.addEventListener('click', () => pickTab(t.dataset.shot, true)))
-  $('.panels', tour).addEventListener('pointerdown', stopAuto)
-  new IntersectionObserver((es) => { if (es[0].isIntersecting && auto) { pickTab($('.tab.on', tour).dataset.shot) } }, { threshold: .4 }).observe(tour)
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => pickTab(tab.dataset.shot))
+    tab.addEventListener('keydown', e => {
+      const step = {ArrowRight: 1, ArrowLeft: -1, ArrowDown: 1, ArrowUp: -1}[e.key]
+      if (!step) return
+      e.preventDefault()
+      const next = tabs[(i + step + tabs.length) % tabs.length]
+      next.focus()
+      next.click()
+    })
+  })
+  pickTab(tabs[0].dataset.shot)
+  const narrowTour = matchMedia('(max-width:780px)')
+  const setOrientation = () => $('.tabs', tour).setAttribute('aria-orientation', narrowTour.matches ? 'horizontal' : 'vertical')
+  narrowTour.addEventListener('change', setOrientation)
+  setOrientation()
 
   // Windows tweaks: each row turns its tweak on or off; the side shows what it gives and costs (texts from the app's catalog)
   const ICONS = {
@@ -934,7 +957,9 @@
   }
   $$('.tw-row', tour).forEach((r) => {
     r.addEventListener('pointerenter', () => twFocus(r))
-    r.addEventListener('click', () => { r.classList.toggle('on'); twFocus(r); twCount() })
+    r.addEventListener('focus', () => twFocus(r))
+    r.setAttribute('aria-pressed', 'false')
+    r.addEventListener('click', () => { r.setAttribute('aria-pressed', String(r.classList.toggle('on'))); twFocus(r); twCount() })
   })
   twApply.addEventListener('click', () => {
     twApply.classList.add('busy'); twApply.disabled = true
@@ -943,12 +968,18 @@
   if ($('.tw-row', tour)) twFocus($('.tw-row', tour))
 
   // computer: the XMP advice opens its steps, the refresh rate is fixed in place
-  $('.js-xmp').addEventListener('click', (e) => { const a = $('.js-adv-xmp'); a.classList.toggle('open'); e.currentTarget.textContent = a.classList.contains('open') ? 'Hide' : 'How to fix' })
+  function showXmpAdvice(open) {
+    $('.js-adv-xmp').classList.toggle('open', open)
+    $('.js-xmp').textContent = open ? 'Hide' : 'How to fix'
+    $('.js-xmp').setAttribute('aria-expanded', String(open))
+    $('#xmp-details').setAttribute('aria-hidden', String(!open))
+  }
+  $('.js-xmp').addEventListener('click', () => showXmpAdvice(!$('.js-adv-xmp').classList.contains('open')))
   $('.js-hzfix').addEventListener('click', (e) => {
     const b = e.currentTarget; b.disabled = true; b.textContent = 'Changing…'
     setTimeout(() => {
       $('.js-adv-hz').classList.add('ok'); $('.js-hzt').textContent = 'The monitor runs at 165 Hz'
-      $('.js-hzp').textContent = 'Refresh rate raised. Zenith checked that the picture is there and kept it.'
+      $('.js-hzp').textContent = 'Refresh rate raised. Zenith checked that the picture is there and kept it'
       b.remove(); const mon = $('.js-mon'); mon.classList.remove('warn'); mon.classList.add('fixed'); $('.js-hz').textContent = '165 Hz — the maximum'
     }, 900)
   })
@@ -958,8 +989,8 @@
   $('.js-speed').addEventListener('click', (e) => {
     const b = e.currentTarget; b.classList.add('busy'); b.disabled = true
     const res = { down: 94, up: 41, ping: 12, load: 38 }
-    Object.entries(res).forEach(([k, v], i) => setTimeout(() => run($(`[data-ns="${k}"]`), v, reduced ? 1 : 1400), reduced ? 0 : i * 250))
-    setTimeout(() => { b.classList.remove('busy'); b.disabled = false; b.textContent = 'Again' }, reduced ? 0 : 2200)
+    Object.entries(res).forEach(([k, v], i) => setTimeout(() => run($(`[data-ns="${k}"]`), v, 1400), i * 250))
+    setTimeout(() => { b.classList.remove('busy'); b.disabled = false; b.textContent = 'Again' }, 2200)
   })
   $('.js-ping').addEventListener('click', () => {
     const rows = $$('.rg', tour), min = Math.min(...rows.map((r) => +r.dataset.ms))
@@ -969,7 +1000,7 @@
       $('.bar i', r).style.width = `${Math.min(100, ms / 1.4)}%`
       $('b', r).textContent = `${ms} ms`
       if (ms === min && !$('.best', r)) { const t = document.createElement('em'); t.className = 'best'; t.textContent = 'nearest'; $('span', r).append(t) }
-    }, reduced ? 0 : i * 180))
+    }, i * 180))
   })
 
   // tools: pick a game, see its tools as the app lists them; Rust gets a working raid calculator, CS2 and Valorant a crosshair editor
@@ -1005,7 +1036,15 @@
     const d = $('b', xh); d.hidden = !dot; bar(d, -W / 2, -W / 2, W, W)
   }
   $$('[data-xh]', tour).forEach((inp) => inp.addEventListener('input', () => { xhState[inp.dataset.xh] = inp.type === 'checkbox' ? inp.checked : +inp.value; xhDraw() }))
-  $$('.js-xhc button', tour).forEach((b) => b.addEventListener('click', () => { $$('.js-xhc button', tour).forEach((x) => x.classList.toggle('on', x === b)); xhState.c = b.style.getPropertyValue('--c'); xhDraw() }))
+  const colors = $$('.js-xhc button', tour)
+  colors.forEach(b => b.addEventListener('click', () => {
+    colors.forEach(x => {
+      x.classList.toggle('on', x === b)
+      x.setAttribute('aria-pressed', String(x === b))
+    })
+    xhState.c = b.style.getPropertyValue('--c')
+    xhDraw()
+  }))
   xhDraw()
 
   // raid calculator: the app's own numbers (ui/src/data/raid.ts)
@@ -1034,43 +1073,50 @@
     draw()
   }
 
-  // ---------- numbers count up once they are on screen ----------
-  const counter = new IntersectionObserver((es) => es.forEach((e) => {
-    if (!e.isIntersecting) return
-    counter.unobserve(e.target)
-    const end = Number(e.target.textContent), t0 = performance.now()
-    if (reduced || !end) return
-    const step = (t) => { const k = Math.min(1, (t - t0) / 1200); e.target.textContent = Math.round(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(step) }
-    requestAnimationFrame(step)
-  }), { threshold: .6 })
-  $$('[data-count]').forEach((el) => counter.observe(el))
-
-  // ---------- light follows the mouse on game tiles and cards ----------
-  $$('.game, .card').forEach((el) => el.addEventListener('pointermove', (e) => {
-    const r = el.getBoundingClientRect()
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`)
-    if (el.classList.contains('game') && !reduced) el.style.transform = `perspective(600px) rotateX(${((e.clientY - r.top) / r.height - .5) * -8}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 8}deg)`
+  $$('.games button').forEach(button => button.addEventListener('click', () => {
+    if (game.id !== button.dataset.game) pickGame(button.dataset.game)
   }))
-  $$('.game').forEach((el) => el.addEventListener('pointerleave', () => { el.style.transform = '' }))
 
-  // ---------- questions as a chat ----------
-  const log = $('.js-log')
-  const answers = Object.fromEntries([...$('#answers').content.querySelectorAll('p')].map((p) => [p.dataset.a, p.textContent]))
-  let talking = false, asked = false
-  // The first question asks itself when the chat comes into view, so the visitor sees how it works.
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !asked) { o.disconnect(); setTimeout(() => { if (!asked) $('.js-qs .q').click() }, 600) } }, { threshold: .5 }).observe(log)
-  $$('.js-qs .q').forEach((b) => b.addEventListener('click', () => {
-    asked = true
-    if (talking) return
-    talking = true
-    b.classList.add('done')
-    const add = (cls, text) => { const m = document.createElement('div'); m.className = `msg ${cls}`; m.textContent = text; log.append(m); log.scrollTop = log.scrollHeight; return m }
-    add('me', b.textContent.trim())
-    if (innerWidth < 980) log.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' })
-    const typing = add('bot typing', '')
-    typing.append(document.createElement('i'), document.createElement('i'), document.createElement('i'))
-    setTimeout(() => { typing.remove(); add('bot', answers[b.dataset.a]); talking = false }, reduced ? 0 : 700 + Math.min(900, answers[b.dataset.a].length * 4))
+  const header = $('header')
+  const menu = $('.menu')
+  function setOpen(open) {
+    header.classList.toggle('open', open)
+    menu.setAttribute('aria-expanded', String(open))
+    if (open) $('#navigation a').focus({preventScroll:true})
+  }
+  header.addEventListener('focusout', e => {
+    if (e.relatedTarget && !header.contains(e.relatedTarget)) setOpen(false)
+  })
+  menu.addEventListener('click', () => setOpen(!header.classList.contains('open')))
+  document.addEventListener('click', e => { if (!menu.contains(e.target)) setOpen(false) })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && header.classList.contains('open')) { setOpen(false); menu.focus() }
+  })
+
+  const preview = $('.zen-preview')
+  const gameShot = $('[data-game-shot]', preview)
+  const shotRoot = new URL('.', gameShot.src)
+  const choices = $$('.zen-preview-switch button', preview)
+  const screens = $$('img', preview)
+  choices.forEach((choice, index) => choice.addEventListener('click', () => {
+    const settings = choice.dataset.view === 'settings'
+    if (settings) {
+      gameShot.src = new URL('game-' + game.id + '.webp', shotRoot).href
+      gameShot.alt = game.name + ' · ' + 'App screenshot with sample data'
+    }
+    $('.zen-preview-bar strong', preview).textContent = settings ? gameShot.alt : 'App screenshots'
+    choices.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)))
+    screens.forEach((screen, i) => { screen.hidden = i !== index })
   }))
 </script>
+<script src="../assets/pass.js"></script>
+<script src="../assets/landing.js"></script>
+<script src="../assets/guide.js"></script>
+<script src="../assets/mascot.js"></script>
+<script src="../assets/board.js"></script>
+<script src="../assets/cooling.js"></script>
+<script src="../assets/parts.js"></script>
+<script src="../assets/graphics.js"></script>
+<script src="../assets/gpu.js"></script>
 </body>
 </html>

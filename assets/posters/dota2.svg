@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="depth" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".52" stop-color="#140810" stop-opacity="0"/>
+      <stop offset="1" stop-color="#140810" stop-opacity=".85"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 0v1H0V0zm2 2v1H2V2z" fill="#030818" opacity=".19"/>
+    </pattern>
+    <radialGradient id="dawn" cx=".49" cy=".48" r=".65">
+      <stop stop-color="#ffe585"/>
+      <stop offset=".18" stop-color="#ff9339"/>
+      <stop offset=".34" stop-color="#fc4128"/>
+      <stop offset=".6" stop-color="#871534"/>
+      <stop offset="1" stop-color="#170e24"/>
+    </radialGradient>
+    <linearGradient id="crystal" x1="0" x2=".6" y1=".1" y2=".75">
+      <stop stop-color="#ffde8a"/>
+      <stop offset=".38" stop-color="#ff5525"/>
+      <stop offset=".82" stop-color="#e00e2e"/>
+      <stop offset="1" stop-color="#6f060f"/>
+    </linearGradient>
+    <g id="spire">
+      <path d="M-74 0l38-98-3-26 13 9 23-131 17 89 19-16-3 40 33 107 18 26z"/>
+      <path d="m-4-240 18 83 19-16-9 47 10 52-32-53z" fill="#fd3821" opacity=".53"/>
+      <path d="M-11-97l9-38 1 36-17 31zm21-11 5 10 11 36z" fill="#ffb041"/>
+    </g>
+    <g id="gem">
+      <path d="M0-163l76 96-12 100L0 155-73 34l-4-108z" fill="#6b0827"/>
+      <path d="M0-163l76 96-39 16-55-3z" fill="#ff572d"/>
+      <path d="M0-163L-18-54l-59-20z" fill="#feaa4b"/>
+      <path d="M-18-54l55 3-10 85-70-11z" fill="url(#crystal)"/>
+      <path d="M-18-54l6 39 39 49-70-11z" fill="#ff5528"/>
+      <path d="M-77-74l59 20-25 77-30 11z" fill="#a90d29"/>
+      <path d="M37-51l39-16-12 100L27 34z" fill="#560a2b"/>
+      <path d="M27 34l37-1L0 155z" fill="#92102c"/>
+      <path d="M-43 23l70 11L0 155z" fill="#ed2023"/>
+      <path d="m0-163-14 102 37 10-39-1-40 48 33-49-54-21 56 15zM-73 34l31-13L0 155-45 26z" fill="#ffea8b"/>
+      <path d="M0-163l70 103-8 95L0 155l64-119 14-104z" fill="#ffca64"/>
+    </g>
+    <path id="flare" d="M0-28 4-5l12 5L4 3 0 25-3 3-17 0l14-4z"/>
+  </defs>
+  <path fill="url(#dawn)" d="M0 0h900v600H0z"/>
+  <path d="M0 0h221l46 109-77-50 150 151L102 85l112 99L0 112zM704 0 526 176l131-88-89 95L900 26V0z" fill="#210e29" opacity=".4"/>
+  <g fill="none" stroke="#ffe199">
+    <circle cx="450" cy="233" r="189" stroke-width="2.5" opacity=".42"/>
+    <circle cx="450" cy="233" r="170" stroke-dasharray="1 9" stroke-width="9" opacity=".6"/>
+    <circle cx="450" cy="233" r="164" stroke-width="1.5" opacity=".54"/>
+    <circle cx="450" cy="233" r="143" stroke-width="1.5" opacity=".35"/>
+  </g>
+  <g fill="#891033">
+    <path d="M0 177l170 132 94 13 40 59 42-29 86 83 94-94 32 19 68-70 23 0 103-81 148-16v407H0z"/>
+    <use href="#spire" transform="translate(301 401) scale(.5)"/>
+    <use href="#spire" transform="translate(596 379) scale(-.61 .61)"/>
+  </g>
+  <g fill="#350e25">
+    <use href="#spire" transform="translate(205 398) scale(1.03)"/>
+    <use href="#spire" transform="translate(696 381) scale(-1.27 1.27)"/>
+    <use href="#spire" transform="translate(757 390) scale(-.79 .79)"/>
+    <path d="M0 249l151 48 32 60 51 9 42 17 117 50 102 13 62-34 180-59 163-118v365H0z"/>
+  </g>
+  <path d="M-40 450 177 348l-41 51 288 55-182-54 136 19 65 21 86-42 115-37-104 63 200-47 160-136v359H0z" fill="#f82821"/>
+  <path d="M0 228l135 154 86 25 139 35 89 20 47-27 69-31-26 19 152-29 209-130v336H0z" fill="#220f23"/>
+  <g transform="translate(457 228) rotate(12)">
+    <g class="poster-stone">
+      <use href="#gem" transform="scale(1 .99)"/>
+    </g>
+    <g class="poster-shards">
+      <use href="#gem" transform="translate(-103 -10) rotate(-23) scale(.23 .46)"/>
+      <use href="#gem" transform="translate(110 32) rotate(19) scale(.27 .48)"/>
+      <use href="#gem" transform="translate(-73 111) rotate(-15) scale(.17 .16)"/>
+      <use href="#gem" transform="translate(99 -89) rotate(7) scale(.16 .18)"/>
+    </g>
+  </g>
+  <path d="M30 439q77-20 142-18L457 221 183 428zm430-220 226-112 177-83-189 82z" fill="#ff5429"/>
+  <g fill="#fff5a8">
+    <g class="poster-glint">
+      <use href="#flare" transform="translate(444 174) scale(1.36)"/>
+    </g>
+    <use href="#flare" transform="translate(264 206) scale(.69)"/>
+    <use href="#flare" transform="translate(587 104) scale(.66)"/>
+    <use href="#flare" transform="translate(626 270) scale(.45)"/>
+    <path d="m204 117 7-30 6 16zM158 301l12-21-3 12zM99 164l5-12 1 11zM304 78l6-24 2 17zm389 147 16-18-9 16zm66-116 13-27-4 22zm32 233 20-18-10 15zM0 483l217-62-113 42zm566 24 294-166-65 59z"/>
+  </g>
+  <g fill="#140f20">
+    <use href="#spire" transform="translate(53 426) scale(1.8)"/>
+    <use href="#spire" transform="translate(885 493) scale(-1.83 1.83)"/>
+    <path d="M0 382l138 42 68 64 191 31 130-26 151-50 48-5 174-92v254H0z"/>
+  </g>
+  <path fill="url(#depth)" d="M0 0h900v600H0z"/>
+  <path fill="url(#screen)" d="M0 0h900v600H0z"/>
+</svg>

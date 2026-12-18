@@ -1,0 +1,100 @@
+/* У каждого постера своя система координат 900 × 600. Движется только выбранный. */
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-birds {
+  animation:poster-glide 13s ease-in-out infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-far-birds {
+  animation:poster-glide 18s ease-in-out reverse infinite;
+}
+@keyframes poster-glide {
+  32% { transform:translate(31px,-12px) }
+  68% { transform:translate(-15px,-22px) }
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-sun {
+  animation:poster-rise 9s ease-in-out alternate infinite;
+}
+@keyframes poster-rise {
+  to { transform:translate(3px,-11px) }
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-gleam {
+  animation:poster-gleam 6s ease-in-out infinite;
+}
+@keyframes poster-gleam {
+  30%,85% { opacity:.62 }
+  56% { opacity:1 }
+}
+
+/* Метки удалены от точки схода в 4,4 раза друг относительно друга. */
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-lane {
+  transform-box:view-box;
+  transform-origin:453px 400px;
+  animation:poster-road 1.65s cubic-bezier(.42,.14,.72,.56) infinite;
+}
+@keyframes poster-road {
+  to { transform:scale(4.4) }
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-brake {
+  animation:poster-brake 4.8s ease-in-out infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-reflection {
+  animation:poster-reflection 4.8s ease-in-out infinite;
+}
+@keyframes poster-brake {
+  35%,82% { opacity:.48 }
+  60% { opacity:1 }
+}
+@keyframes poster-reflection {
+  35%,82% { opacity:.28 }
+  60% { opacity:.84 }
+}
+
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-stone {
+  animation:poster-lift 3.2s ease-in-out alternate infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-shards {
+  animation:poster-shards 2.8s ease-in-out alternate infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-glint {
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:poster-glint 6.4s ease-in-out infinite;
+}
+@keyframes poster-lift {
+  to { transform:translateY(-9px) }
+}
+@keyframes poster-shards {
+  to { transform:translateY(6px) rotate(3deg) }
+}
+@keyframes poster-glint {
+  50% { transform:translate(2px,-9px) scale(.66); opacity:.5 }
+}
+
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-clouds {
+  animation:poster-drift 12s ease-in-out alternate infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-balloon {
+  transform-origin:457px 133px;
+  animation:poster-sway 9s ease-in-out infinite;
+}
+@keyframes poster-drift {
+  to { transform:translateX(41px) }
+}
+@keyframes poster-sway {
+  33% { transform:translate(-7px,-11px) rotate(1.7deg) }
+  75% { transform:translate(10px,4px) rotate(-1.6deg) }
+}
+
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-aircraft {
+  transform-origin:480px 167px;
+  animation:poster-bank 10s ease-in-out infinite;
+}
+html[data-motion="on"] .games.playing .game[aria-pressed=true] .poster-smoke {
+  transform-origin:627px 344px;
+  animation:poster-plume 5.2s ease-in-out alternate infinite;
+}
+@keyframes poster-bank {
+  35% { transform:translate(16px,5px) rotate(1deg) }
+  70% { transform:translate(2px,-9px) rotate(-1.6deg) }
+}
+@keyframes poster-plume {
+  to { transform:scale(1.04,1.08) skewX(-2deg); opacity:.79 }
+}

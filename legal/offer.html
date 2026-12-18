@@ -2,27 +2,84 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'none'; script-src-attr 'none'; style-src 'self' 'sha256-hGxucvzG4fg7/JRCZ63cbM6MZNlDbJ0OBTRjnBDMgQs='; style-src-attr 'none'; font-src 'self'; img-src 'self'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101113">
 <title>Публичная оферта — Zenith</title>
 <link rel="icon" href="../assets/logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/fonts.css">
 <style>
-  body { margin: 0; background: #0f1013; color: #ececee; font: 16px/1.65 Manrope, system-ui, sans-serif }
-  a { color: #f0a53c }
-  .wrap { width: min(820px, 100% - 32px); margin: 0 auto; padding: 32px 0 64px }
-  .back { display: inline-flex; gap: 8px; align-items: center; color: #9b9da6; text-decoration: none; font-weight: 600; font-size: 14px }
-  h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin: 24px 0 8px }
-  h2 { font-size: 20px; margin: 32px 0 8px }
-  h3 { font-size: 17px; margin: 24px 0 6px }
-  p, li { color: #c9cad0 }
-  ul { padding-left: 22px }
+  :root { color-scheme: dark; --line: #ffffff1a; --accent: #ffab36 }
+  * { box-sizing: border-box }
+  html { scroll-padding-top: 20px }
+  body { margin: 0; background: radial-gradient(ellipse 42rem 28rem at 12% 0, #ffab3610, transparent), #101113;
+    color: #fffaf1; font: 16px/1.76 Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased }
+  a { color: var(--accent); text-underline-offset: .2em }
+  a:hover { color: #fff }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+  .wrap { width: min(1120px, 100% - 40px); margin: auto; overflow-wrap: anywhere }
+  header { display: flex; align-items: center; justify-content: space-between; min-height: 84px; border-bottom: 1px solid var(--line) }
+  header img { display: block; width: clamp(110px, 14vw, 146px); height: auto; mix-blend-mode: screen }
+  .back { display: inline-flex; gap: 10px; align-items: center; font-size: 14px; font-weight: 600; color: #d3d3d2; text-decoration: none }
+  .back::before { content: "←"; color: var(--accent); font-size: 20px }
+  .reader { display: grid; grid-template-columns: minmax(200px, 23%) minmax(0, 1fr); align-items: start;
+    gap: clamp(44px, 7vw, 108px); padding: clamp(48px, 7vw, 80px) 0 }
+  nav { position: sticky; top: 36px }
+  nav strong { display: block; margin-bottom: 22px; color: #969ba3; font-size: 12px; font-weight: 700;
+    letter-spacing: .13em; text-transform: uppercase }
+  nav a { display: block; padding: 12px 16px; border-left: 2px solid var(--line); text-decoration: none;
+    color: #b6b9bf; font-size: 15px; line-height: 1.5; font-weight: 570 }
+  nav a[aria-current] { border-color: var(--accent); background: linear-gradient(90deg, #ffab3612, transparent);
+    color: var(--accent) }
+  main { max-width: 760px }
+  h1, h2, h3 { line-height: 1.2; text-wrap: balance; font-weight: 690; letter-spacing: -.035em }
+  h1 { font-size: clamp(26px, min(8vw, 28px + 1.5vw), 50px); line-height: 1.09; margin: 0 0 20px; letter-spacing: -.047em }
+  h2 { font-size: clamp(22px, 3vw, 28px); margin: 40px 0 18px; padding-top: 34px; border-top: 1px solid var(--line) }
+  h3 { font-size: 20px; margin: 28px 0 10px }
+  p, li { color: #d2d3d5; margin: .9em 0 }
+  h1 + p, li::marker { color: var(--accent) }
+  h1 + p { font-size: 14px; font-weight: 600 }
+  ul { padding-left: 20px }
+  li { padding-left: .35em }
+  footer { margin-top: 48px; display: flex; justify-content: space-between; gap: 24px; padding-top: 22px;
+    font-size: 14px; border-top: 1px solid var(--line) }
+  footer a { text-decoration: none }
+  @media (max-width: 840px) {
+    header { min-height: 68px }
+    .reader { display: block; padding: 0 0 36px }
+    nav { position: static; display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 16px 0 18px;
+      border-bottom: 1px solid var(--line); margin-bottom: 36px }
+    nav strong { display: none }
+    nav a, nav a[aria-current] { font-size: 13px; padding: 4px 0; background: none; border: 0 }
+    nav a[aria-current] { text-decoration: underline }
+    main { font-size: 15px }
+  }
+  @media print {
+    :root { color-scheme: light; --line: #ccc; --accent: #222 }
+    body, p, li { background: white; color: black }
+    header, nav, footer { display: none }
+    .reader { display: block; padding: 0 }
+    h1, h2, h3 { break-after: avoid }
+  }
 </style>
 </head>
-<body>
+<body id="top">
 <div class="wrap">
-<a class="back" href="../">← Zenith</a>
-<h1>Публичная оферта на подписку Zenith Pro</h1>
-<p>Редакция от 28 ноября 2026 г.</p>
+  <header>
+    <a href="../index.html"><img src="../assets/zenith-wide.webp" width="521" height="120" alt="Zenith"></a>
+    <a class="back" href="../index.html">На главную</a>
+  </header>
+  <div class="reader">
+    <nav aria-label="Документы">
+      <strong>Документы</strong>
+      <a href="offer.html" aria-current="page">Публичная оферта</a>
+      <a href="privacy.html">Политика конфиденциальности</a>
+      <a href="refund.html">Правила возврата</a>
+    </nav>
+    <main>
+<h1>Публичная оферта на подписки Zenith Plus и Zenith Pro</h1>
+<p>Редакция от 16 декабря 2026 г.</p>
 <h2>1. Общие положения</h2>
 <p>1.1. Правообладатель программы Zenith (далее — «Правообладатель») предлагает любому дееспособному лицу (далее — «Пользователь») заключить договор на условиях, изложенных ниже. Этот документ — публичная оферта в смысле статьи 437 Гражданского кодекса РФ.</p>
 <p>1.2. Оплата подписки означает полное и безоговорочное принятие этих условий (акцепт, пункт 3 статьи 438 ГК РФ). Договор считается заключённым с момента, когда платёжный сервис подтвердил оплату.</p>
@@ -31,26 +88,29 @@
 <ul>
 <li><b>Программа</b> — Zenith, программа для настройки компьютера и игр под Windows.</li>
 <li><b>Аккаунт</b> — учётная запись Пользователя. Создаётся и открывается в Программе или на сайте Zenith (<a href="https://notefory0u.github.io/pay/">https://notefory0u.github.io/pay/</a>) по коду из письма на адрес электронной почты; это один и тот же Аккаунт.</li>
-<li><b>Подписка Zenith Pro (Подписка)</b> — право в течение оплаченного срока пользоваться Платными функциями Программы.</li>
-<li><b>Платные функции</b> — применение изменений в настройках игр, Windows, драйвера видеокарты и сети; очистка системы и удаление встроенных приложений; игровой режим; проверки (пинг, скорость, DNS, серверы игр, трассировка, диагностика); анализ компьютера; сохранение наборов настроек в облако; инструменты собственного сервера Rust; другие функции, которые Программа отмечает как требующие Zenith Pro.</li>
+<li><b>Подписка</b> — право в течение оплаченного срока пользоваться функциями выбранного тарифа Zenith Plus или Zenith Pro.</li>
+<li><b>Платные функции</b> зависят от тарифа. Zenith Plus включает применение настроек игр и Windows, готовые наборы, сохранение наборов в облаке, диагностику ПК и проверки сети. Zenith Pro включает всё из Zenith Plus и все инструменты Программы для игр, Steam, ПК, дисплея и звука.</li>
 <li><b>Бесплатные функции</b> — просмотр информации в Программе; отмена изменений, сделанных Программой ранее; просмотр и удаление своих наборов в облаке; запуск игр.</li>
-<li><b>Пробный период</b> — Подписка на 7 дней по сниженной цене, доступная один раз.</li>
+<li><b>Пробный период</b> — Подписка по сниженной цене, доступная один раз.</li>
 <li><b>Код приглашения</b> — код, который Правообладатель выдаёт партнёрам (блогерам, сообществам) или для конкурсов. Код может давать бесплатные дни Подписки.</li>
 </ul>
 <h2>3. Предмет договора</h2>
 <p>3.1. Правообладатель предоставляет Пользователю на срок Подписки простую (неисключительную) лицензию на использование Платных функций Программы на одном или нескольких компьютерах Пользователя, на территории всего мира.</p>
-<p>3.2. Подписка привязана к Аккаунту. Пробный период привязан также к компьютеру — по обезличенному отпечатку оборудования (см. Политику конфиденциальности).</p>
+<p>3.2. Подписка привязана к Аккаунту. Пробный период привязан также к компьютеру — по хешу идентификаторов оборудования (см. Политику конфиденциальности).</p>
 <p>3.3. Исключительные права на Программу, её код, интерфейс, тексты и название принадлежат Правообладателю. Договор их не передаёт.</p>
 <h2>4. Тарифы и оплата</h2>
-<p>4.1. Действующие тарифы указаны в Программе, в разделе «Профиль», и на сайте Zenith на странице «Аккаунт и оплата» (<a href="https://notefory0u.github.io/pay/">https://notefory0u.github.io/pay/</a>). Оплатить Подписку можно в любом из этих мест. Пробный период оформляется только в Программе. На дату этой редакции:</p>
+<p>4.1. Доступные для Аккаунта тарифы, срок и итоговая сумма указаны перед оплатой в разделе «Профиль» Программы и в личном кабинете на сайте Zenith (<a href="https://notefory0u.github.io/pay/">https://notefory0u.github.io/pay/</a>). Карточки с пометкой «Предпросмотр» показывают будущие условия. Оформить Подписку по ним нельзя.</p>
 <ul>
-<li><b>Пробный период</b> — 7 дней за 39 ₽, один раз на Аккаунт и на компьютер;</li>
-<li><b>30 дней</b> — 149 ₽.</li>
+<li>Если доступен только <b>Zenith Pro</b> за 149 ₽ на 30 дней, в эту стоимость входят все функции Pro.</li>
+<li>Если доступны оба платных тарифа, <b>Zenith Plus</b> стоит 149 ₽ за 30 дней, <b>Zenith Pro</b> — 399 ₽ за 30 дней.</li>
+<li><b>Пробный период Zenith Pro</b> оформляется только в Программе, один раз на Аккаунт и на компьютер. Цена и срок указаны перед оплатой.</li>
 </ul>
-<p>4.2. Оплата принимается через платёжные сервисы Platega (Система быстрых платежей и другие способы, доступные на странице оплаты), Crypto Pay в Telegram (криптовалюта) и NicePay (перевод через банк или СБП, для тарифов от 200 ₽). Платёжный сервис может взимать с Пользователя комиссию; её размер показывается на странице оплаты до платежа.</p>
-<p>4.3. Подписка не продлевается автоматически. Без действий Пользователя деньги не списываются, отменять ничего не нужно. Каждая оплата добавляет оплаченное число дней к текущему сроку Подписки, и оплаченный срок действует до конца.</p>
+<p>Если в личном кабинете доступен переход с Plus на Pro, до оплаты видны сумма зачёта и доплата. Зачёт рассчитывается пропорционально неиспользованному оплаченному времени Plus в пределах 30 дней с округлением суммы вверх до целого рубля. С момента подтверждения оплаты Pro действует 30 дней. Часть срока Plus, учтённая в зачёте, расходуется на переход. Оставшийся оплаченный срок Plus возобновляется после окончания Pro.</p>
+<p>Если для ранее оплаченного Pro за 149 ₽ доступен переход на новые условия с зачётом, этот платёж засчитывается один раз. При цене Pro 399 ₽ доплата составит 250 ₽. К действующему сроку Pro добавятся 30 дней. Доступ по уже оплаченной подписке сохраняется и без перехода.</p>
+<p>4.2. Доступные способы оплаты показаны при выборе тарифа. Оплату по СБП проводит Platega. Если доступна оплата криптовалютой, её проводит Crypto Pay в Telegram. Платёжный сервис может взимать с Пользователя комиссию; её размер показывается на странице оплаты до платежа.</p>
+<p>4.3. Подписка не продлевается автоматически. Без действий Пользователя деньги не списываются, отменять ничего не нужно. При продлении того же тарифа оплаченные дни добавляются к его текущему сроку.</p>
 <p>4.4. Срок Подписки начинается с момента подтверждения оплаты платёжным сервисом, обычно — в течение нескольких минут.</p>
-<p>4.5. Правообладатель может менять цены и тарифы. Уже оплаченные дни при этом сохраняются.</p>
+<p>4.5. Правообладатель может менять цены и тарифы. Изменение цены само по себе не меняет оплаченный срок и набор доступных функций.</p>
 <p>4.6. Код приглашения активируется в Программе, в разделе «Профиль», после входа в Аккаунт. На один Аккаунт — один код; бесплатные дни по коду даются один раз на компьютер. Число дней, срок действия и лимит активаций кода устанавливает Правообладатель. Бесплатные дни добавляются к текущему сроку Подписки, не обмениваются на деньги и не возвращаются. Правообладатель вправе выключить код в любой момент; уже полученные дни при этом сохраняются.</p>
 <h2>5. Права и обязанности сторон</h2>
 <p>5.1. Правообладатель обязуется:</p>
@@ -81,6 +141,12 @@
 <p>10.2. Если спор не решён, он рассматривается в суде по законодательству Российской Федерации. Пользователь-потребитель вправе обратиться в суд по месту своего жительства.</p>
 <h2>11. Контакты</h2>
 <p>Поддержка: Telegram @notefory0u (t.me/notefory0u)</p>
+      <footer>
+        <a href="../pay/index.html">Аккаунт и оплата</a>
+        <a href="#top">Наверх ↑</a>
+      </footer>
+    </main>
+  </div>
 </div>
 </body>
 </html>

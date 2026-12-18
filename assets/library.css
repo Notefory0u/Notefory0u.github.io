@@ -1,0 +1,117 @@
+/* Panoramas and the character use separate layers. The title and settings
+   remain available even when the game publisher's art can't be loaded. */
+#games { background:#121315; padding-block:calc(var(--space)*.65) }
+.heading { justify-content:space-between; gap:20px }
+.showroom { margin-top:clamp(28px,3.2vw,52px) }
+.game-caption {
+  isolation:isolate; display:grid; align-items:center;
+  position:relative; border-radius:20px; overflow:hidden;
+  min-height:clamp(336px,29vw,472px);
+  background:linear-gradient(112deg,var(--c2),var(--c1));
+}
+.panorama,.panorama img,.panorama::after,.game-caption::after { position:absolute; inset:0 }
+.panorama { z-index:-1 }
+.panorama img { width:100%; height:100%; object-fit:cover; object-position:var(--frame,center) }
+.panorama img.present { animation:panorama-in .44s ease-out }
+.game-caption:has(.preset-preview) { background:linear-gradient(112deg,#0b0c0e 22%,var(--c2)) }
+.preset-preview { position:absolute; right:5%; width:49%; table-layout:fixed; border-collapse:collapse; font-size:clamp(13px,1.1vw,17px); line-height:1.35; color:#f9f8f6; text-align:right; overflow-wrap:anywhere }
+.preset-preview :is(td,th) { padding:1em .2em; vertical-align:middle }
+.preset-preview tr { border-bottom:1px solid #ffffff26 }
+.preset-preview th { font-weight:750; color:var(--accent) }
+.preset-preview :is(td,th):first-child { text-align:left; color:#dfdfe5; width:38% }
+.preset-preview td:not(:first-child) { font-weight:730 }
+@media (max-width:780px) {
+  .game-caption:has(.preset-preview) { align-content:center; gap:20px; padding:24px 0 42px }
+  .game-caption:has(.preset-preview) .game-copy { padding:0 }
+  .preset-preview { position:static; width:88%; margin:auto; font-size:clamp(11px,2.7vw,15px) }
+  .preset-preview :is(td,th) { padding:.64em .2em }
+}
+@media (max-width:460px) {
+  .preset-preview, .preset-preview thead, .preset-preview tbody { display:block }
+  .preset-preview tr { display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; padding:8px 0 }
+  .preset-preview :is(td,th) { padding:0; font-size:12px }
+  .preset-preview th:first-child { display:none }
+  .preset-preview td:first-child { grid-column:1/-1; width:100%; color:#bdbdc4 }
+  .preset-preview :is(td,th):nth-child(2) { text-align:left }
+}
+@keyframes panorama-in { from { opacity:.28 } }
+.panorama::after {
+  content:"";
+  background:linear-gradient(90deg,rgba(8,9,12,.94),rgba(8,9,12,.68) 23%,transparent 55%),
+             linear-gradient(0deg,#06070b87,transparent 35%);
+}
+.game-caption::after,.game::after { content:""; border-radius:inherit; border:1px solid #ffffff20; pointer-events:none }
+.game-copy { margin-left:5%; padding:38px 0 52px; width:39%; display:flex; flex-direction:column; align-items:start; gap:clamp(15px,1.46vw,25px) }
+.game-copy h3 { font-weight:800; letter-spacing:-.04em; font-size:clamp(36px,4.2vw,75px); line-height:1 }
+.game-copy h3:has(img) { font-size:0 }
+[data-game=fortnite]:has(.panorama .present) .js-gname { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.game-copy img { width:clamp(184px,19.5vw,350px); max-width:100%; height:clamp(87px,9vw,158px); margin-block:-.8vw -1.6vw; object-fit:contain; object-position:left center; filter:drop-shadow(0 3px 13px #0005) }
+.game-line { font-size:clamp(15px,1.16vw,20px); text-wrap:balance; line-height:1.45; color:#f3f3f4; font-weight:570; text-shadow:0 1px 5px #090a0d }
+.game-copy .btn { margin-top:7px; gap:16px }
+.game-copy .btn .i { transition:transform .28s var(--ease) }
+.game-copy .btn:hover .i { transform:translateX(4px) }
+.games { position:relative; display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:clamp(9px,.9vw,15px); margin-top:17px }
+.game { isolation:isolate; position:relative; min-width:0; text-align:left; height:clamp(92px,8.35vw,144px); border-radius:11px; overflow:hidden; background:#141519 }
+.game .art,.game .art::after,.game::after { position:absolute; inset:0 }
+.game .art { z-index:-1; filter:saturate(.6) brightness(.77); transition:filter .25s }
+.game .art::before { font-size:1.65vw }
+.game .art img { object-position:var(--focus,center) }
+.game .art::after { content:""; background:linear-gradient(0deg,#050508ed,#06070bbf 16%,transparent 78%) }
+.gt { position:absolute; bottom:11%; left:7%; max-width:90%; font-size:clamp(13px,1.02vw,17px); font-weight:750; line-height:1.22; text-shadow:0 2px 6px black; letter-spacing:-.02em }
+.game[aria-pressed=true]::after { border:2px solid var(--accent) }
+.game[aria-pressed=true] .gt { color:#ffb94e }
+.game:hover .art, .game[aria-pressed=true] .art { filter:none }
+.game[aria-pressed=false]:hover::after { border-color:#fffc }
+.game[aria-pressed=false]:hover .gt { color:white }
+[data-game=rust] { --frame:88% center; --focus:91% center }
+[data-game=rust] .game-copy img { width:clamp(182px,18vw,315px); filter:brightness(1.35) drop-shadow(0 3px 14px #0008) }
+[data-game=cs2] { --frame:94% center; --focus:96% center }
+[data-game=cs2] .game-copy img { width:clamp(211px,23vw,370px); filter:brightness(0) invert(1) drop-shadow(0 3px 14px #20150f55) }
+[data-game=robrun] { --frame:3% center; --focus:6% center }
+[data-game=robrun] .panorama img { object-position:20% center }
+[data-game=dota2] { --frame:43% center; --focus:50% center }
+[data-game=fortnite] { --frame:center 49%; --focus:center 51% }
+[data-game=pubg] { --frame:48% center; --focus:55% center }
+[data-game=pubg] .game-copy img { width:clamp(151px,17vw,289px) }
+[data-game=dota2] .game-copy img { margin-bottom:-.6vw }
+[data-game=fortnite] .game-line { max-width:76% }
+@media (min-width:781px) {
+  /* Leave the left of the scene free for the logo and call to action. */
+  [data-game=robrun] .panorama, [data-game=dota2] .panorama, [data-game=pubg] .panorama,
+  [data-game=fortnite] .panorama { left:20%; mask-image:linear-gradient(90deg,transparent 0%,black 26%) }
+  [data-game=robrun].game-caption,[data-game=dota2].game-caption,[data-game=pubg].game-caption,
+  [data-game=fortnite].game-caption { background:#0b0c0f }
+  [data-game=robrun] .panorama::after,[data-game=dota2] .panorama::after,[data-game=pubg] .panorama::after,
+  [data-game=fortnite] .panorama::after { background:linear-gradient(90deg,#0b0c0fb3,transparent 39%),linear-gradient(0deg,#06070b80,transparent 33%) }
+  [data-game=robrun] .panorama img { object-position:left }
+  [data-game=fortnite] .panorama { left:23%; mask-image:linear-gradient(90deg,transparent 0%,black 29%) }
+  [data-game=fortnite] .game-line { max-width:min(23vw,370px); font-weight:710; font-size:clamp(20px,1.9vw,34px); letter-spacing:-.03em; line-height:1.26 }
+  [data-game=fortnite] .game-copy { z-index:1 }
+}
+@media (max-width:1020px) {
+  .game-copy { width:40%; margin-left:4% }
+  .game-copy .btn { font-size:14px; min-height:46px; gap:9px }
+  .game .gt { font-size:12px }
+}
+@media (max-width:780px) {
+  .heading { gap:14px }
+  .showroom { margin-top:22px }
+  .games { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px }
+  .game { height:clamp(80px,18vw,112px); border-radius:8px }
+  .game .art::before { font-size:4vw }
+  .game .gt { font-size:clamp(11px,2.7vw,14px); bottom:9% }
+  .game-caption { min-height:clamp(342px,66vw,403px); align-items:end; border-radius:14px; background:#090a0c }
+  .game-copy { width:87%; gap:10px; padding:118px 0 48px; margin-left:6% }
+  .game-copy h3 { font-size:33px }
+  .game-copy h3 img,[data-game=pubg] .game-copy h3 img { width:166px; height:74px; margin-block:-9px -16px }
+  .game-copy .btn { padding-inline:16px; margin-top:6px; min-height:44px }
+  .game-line { font-size:14px }
+  .panorama { bottom:16%; mask-image:linear-gradient(black 88%,transparent) }
+  .panorama::after { background:linear-gradient(0deg,#090a0c,transparent 67%),linear-gradient(65deg,#090a0c,transparent 61%) }
+  [data-game=fortnite] .game-line { max-width:90% }
+  [data-game=robrun] .panorama img { object-position:7% center }
+  [data-game=dota2] { --frame:48% center }
+  [data-game=cs2] { --frame:86% center }
+  [data-game=rust] { --frame:90% center }
+}
+

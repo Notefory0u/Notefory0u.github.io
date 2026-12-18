@@ -1,0 +1,54 @@
+/* The guide follows the selected game without taking up a grid cell. */
+.games.js-games { position:relative }
+.guide-path {
+  --room:144px;
+  position:absolute;
+  inset:calc(-1 * var(--room)) 0 0;
+  z-index:4;
+  pointer-events:none;
+  user-select:none;
+}
+.game-guide {
+  position:absolute;
+  top:var(--room);
+  left:0;
+  width:clamp(56px, 5.3vw, 74px);
+  aspect-ratio:1;
+  filter:drop-shadow(0 3px 4px #0009);
+}
+.game-guide::before, .game-guide::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  transform-origin:50% 100%;
+}
+.game-guide::before { background:center bottom / contain no-repeat url("stand.webp") }
+.game-guide::after {
+  background:left bottom / 400% auto no-repeat url("runner.webp");
+  opacity:0;
+  transform:scaleX(var(--facing,1));
+}
+.game-guide.running::before { opacity:0 }
+.game-guide.running::after {
+  opacity:1;
+  animation:guide-stride .38s steps(4,jump-none) 3;
+}
+@keyframes guide-stride { to { background-position:100% bottom } }
+
+@media (hover:hover) {
+  .game[aria-pressed=true]:hover ~ .guide-path .game-guide:not(.running)::before {
+    animation:guide-nod .48s ease-out;
+  }
+}
+@keyframes guide-nod {
+  25% { transform:rotate(-5deg) scaleY(.94) }
+  57% { transform:rotate(3deg) translateY(-4%) }
+}
+@media (max-width:780px) {
+  .game-guide { width:clamp(34px,11.3vw,44px) }
+  /* Travel behind the top row's labels when crossing to another row. */
+  .guide-path {
+    --edge:calc(var(--room) + var(--first-row));
+    mask-image:linear-gradient(#000 calc(var(--edge) - 26px), transparent calc(var(--edge) - 24px) var(--edge), #000 calc(var(--edge) + 1px));
+  }
+}

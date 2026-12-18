@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <linearGradient id="depth" x1="0" x2="0" y1="0" y2="1">
+      <stop offset=".52" stop-color="#111722" stop-opacity="0"/>
+      <stop offset="1" stop-color="#111722" stop-opacity=".85"/>
+    </linearGradient>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M1 0v1H0V0zm2 2v1H2V2z" fill="#030818" opacity=".19"/>
+    </pattern>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#285168"/>
+      <stop offset=".38" stop-color="#9fc6be"/>
+      <stop offset=".61" stop-color="#ffebae"/>
+    </linearGradient>
+    <linearGradient id="streak" x2="1" y2=".5">
+      <stop stop-color="#fffae5" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fffae5"/>
+    </linearGradient>
+    <linearGradient id="grass" x2=".12" y2=".77">
+      <stop stop-color="#ffd151"/>
+      <stop offset="1" stop-color="#c67219"/>
+    </linearGradient>
+    <g id="tree">
+      <path d="M-5 0v-45l-22-29 23 19 9-27 3 28 16-9-18 17V0z"/>
+      <path d="M-36-54l-14-14 3-17 17-11-3-14 22-12 25 7 11 22 17-1 8 15-10 19-17 7-32-14z"/>
+      <path d="M-48-83l21-18 14 2 15-16-11-9-26 13 1 11-11 8z" fill="#c6bd58"/>
+    </g>
+    <path id="reed" d="M0 0q1-85-16-114Q1-105 4-64l9-116 5 7L4-12l33-73L5 0zm12-163-4-10 5 2-1-11 5 3 1-13 3 10 5-2-4 9 5-2-10 17z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h900v600H0z"/>
+  <circle cx="448" cy="219" r="106" fill="#fff5cb"/>
+  <path d="M0 186l144 2 94 18 153 13-171 1 58 16-278-7zM900 110l-124 15-56 34-103 18 45 14-99 11 337-7z" fill="#f3edd2" opacity=".8"/>
+  <path d="m900 149-78 3-27 12-73 8-44 17 222-12zM0 120l88 22 139 22-227-9z" fill="#719697"/>
+  <g class="poster-aircraft">
+    <path d="M-36 13 442 153 431 152-29 46zm-2 91 436 68L-30 77zm-47-145 537 179L-27-48z" fill="url(#streak)"/>
+    <g transform="translate(480 167) rotate(13)">
+      <path d="M-111 2l-15-17h11l21 8 56 1-55-93h19l85 92h66q32 5 33 12-5 7-29 8H12l-87 83h-16l56-85-58-4-25 13h-13z" fill="#182739"/>
+      <path d="M-32-61h24v10h-24zm24 27h29v11H-8zm-23 84h25v10h-25zm27-25h27v11H-4z" fill="#182739"/>
+      <path d="M-6 10l50-2L78 3l15 4z" fill="#77857c"/>
+    </g>
+  </g>
+  <path d="m0 257 30-21 100 48 43-3 78 34 113-34 75 29 38-20 45 15 89-30 47-3 26-21 51 9 64-34 104 45v150H0z" fill="#7f8e78"/>
+  <path d="m0 293 125 23 72-3 102 39 166-17 91-25 48 8 94 10 128-66 74 19v124H0z" fill="#58695f"/>
+  <g fill="#334447">
+    <use href="#tree" transform="translate(39 339) scale(0.78)"/>
+  <use href="#tree" transform="translate(92 366) scale(0.54)"/>
+  <use href="#tree" transform="translate(115 366) scale(0.83)"/>
+  <use href="#tree" transform="translate(128 364) scale(0.52)"/>
+  <use href="#tree" transform="translate(208 348) scale(0.4)"/>
+  <use href="#tree" transform="translate(365 359) scale(0.31)"/>
+  <use href="#tree" transform="translate(396 357) scale(0.42)"/>
+  <use href="#tree" transform="translate(634 350) scale(0.63)"/>
+  <use href="#tree" transform="translate(664 356) scale(0.55)"/>
+  <use href="#tree" transform="translate(763 344) scale(0.5)"/>
+  <use href="#tree" transform="translate(842 340) scale(0.97)"/>
+    <path d="M0 306l256 42 167 5 160-18 188 3 129-45v127H0z"/>
+  </g>
+  <path d="M0 337l218 30 249-12 230 9 203-43v279H0z" fill="url(#grass)"/>
+  <path d="M0 368l227 30 99-26 139-2 221-2 214-24v18l-207 28-200-6-61 7 100 25-319-1-213-28zm900 58-246 20-84 73 121-53 209-10z" fill="#b4631a"/>
+  <path d="M0 425l298 24 118-23-85 28 30 4 160-51-36-6-276 17 288-23 65 11-362 143L0 493zm900-32-193 23-45 24 111-21 127-6z" fill="#ffda54"/>
+  <g class="poster-smoke">
+    <path d="M621 345q-32-12 3-48-32-8-15-32 19-21 88-26-68-8-43-35 33-27 77-36-22-44 58-72 7-38 111-48v127l-73 18-61 56-46 17-64 28-29 51z" fill="#d44729" opacity=".81"/>
+    <path d="M624 362q-4-48 21-55t47-38q-42 1-23-15t114-41q-56-20 42-46 29-8 75-105v157q-13 37-118 50-83 17-101 45-30 48-57 48" fill="#983231" opacity=".56"/>
+  </g>
+  <g transform="translate(632 336)">
+    <path d="M-39-22h77v60h-77z" fill="#1e3036"/>
+    <path d="M-36-23h73V1l-9-3-12 6-16-7-17 3-19-2z" fill="#31789b"/>
+    <path d="M-34 5h66v29h-66z" fill="#ac3821"/>
+    <path d="M-28-23h6v61h-6zM17-23h7v61h-7z" fill="#17283c"/>
+  </g>
+  <g fill="#1e2b2e">
+    <use href="#tree" transform="translate(62 418) scale(1.73)"/>
+  <use href="#tree" transform="translate(163 413) scale(0.97)"/>
+  <use href="#tree" transform="translate(855 414) scale(1.21)"/>
+    <path d="M0 398l203 71 65-10 256 85 60-37 179-28 137-91v212H0z"/>
+    <use href="#reed" transform="translate(19 520) scale(1.29)"/>
+  <use href="#reed" transform="translate(83 558) scale(0.88)"/>
+  <use href="#reed" transform="translate(171 563) scale(1.07)"/>
+  <use href="#reed" transform="translate(200 560) scale(0.55)"/>
+  <use href="#reed" transform="translate(252 570) scale(0.9)"/>
+  <use href="#reed" transform="translate(292 574) scale(0.71)"/>
+  <use href="#reed" transform="translate(318 570) scale(0.75)"/>
+  <use href="#reed" transform="translate(368 590) scale(0.71)"/>
+  <use href="#reed" transform="translate(550 578) scale(0.62)"/>
+  <use href="#reed" transform="translate(637 576) scale(0.71)"/>
+  <use href="#reed" transform="translate(720 557) scale(1.08)"/>
+  <use href="#reed" transform="translate(761 526) scale(0.82)"/>
+  <use href="#reed" transform="translate(846 540) scale(1.07)"/>
+  <use href="#reed" transform="translate(883 532) scale(0.89)"/>
+  </g>
+  <path fill="url(#depth)" d="M0 0h900v600H0z"/>
+  <path fill="url(#screen)" d="M0 0h900v600H0z"/>
+</svg>

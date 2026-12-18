@@ -1,0 +1,81 @@
+/* Same memory module as the opening shot, with sample data only. */
+.ram-demo {
+  --pad:clamp(22px,2.4vw,48px);
+  --light:#ffb443;
+  position:relative; isolation:isolate; display:grid;
+  grid-template-rows:auto minmax(166px,1fr) auto auto auto;
+  min-height:clamp(430px,34.4vw,592px);
+  border:1px solid #ffffff21; border-radius:20px; overflow:hidden;
+  padding:var(--pad); background:linear-gradient(145deg,#191b20,#111215 68%);
+}
+.ram-head,.ram-foot { display:flex; align-items:center; justify-content:space-between; gap:16px }
+.ram-head h3 { font-size:clamp(20px,1.77vw,30px); letter-spacing:-.037em; font-weight:710; line-height:1.15 }
+.ram-head span { font-size:13px; font-weight:580; color:var(--muted); white-space:nowrap }
+.ram-model { position:relative; margin:0 calc(-1 * var(--pad)); isolation:isolate }
+.ram-model::before { content:""; position:absolute; inset:-23% 0; background:radial-gradient(closest-side, #ee87311c, transparent); pointer-events:none; z-index:-1 }
+.ram-model::after { content:""; position:absolute; inset:84% 21% 2%; transform:rotate(-5deg); background:radial-gradient(ellipse,#0008,transparent 71%); z-index:-1 }
+.ram-model img,.ram-model canvas { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; pointer-events:none }
+.ram-model img { margin:auto }
+.ram-model.ready img { display:none }
+.ram-model:not(.ready) canvas { visibility:hidden }
+.ram-demo[data-state=scanning] .ram-model:not(.ready) img { animation:ram-light 1.65s ease both }
+@keyframes ram-light { 44% { filter:brightness(1.7); transform:translateY(-3%) } }
+.ram-foot { align-items:flex-end }
+.ram-info { font-size:clamp(14px,1.13vw,18px); font-weight:620; letter-spacing:-.02em }
+.ram-number { font-weight:710; letter-spacing:-.055em; font-size:clamp(36px,3.8vw,68px); line-height:1.06; font-variant-numeric:tabular-nums }
+.ram-unit { font-weight:630; color:var(--muted) }
+.ram-message { margin-top:5px }
+.ram-demo[data-state=profile] { --light:#76dfb1 }
+.ram-demo:is([data-state=result],[data-state=profile]) .ram-message { color:var(--light) }
+.ram-demo[data-state=profile] .ram-action { background:#272a31; color:var(--text); box-shadow:inset 0 0 0 1px var(--line2) }
+.ram-demo[data-state=profile] .ram-action .i { transform:rotate(180deg) }
+.ram-action { min-height:48px; font-size:clamp(14px,1.03vw,16px); padding:0 clamp(14px,1.4vw,25px); white-space:nowrap; border-radius:11px }
+.ram-action[aria-disabled=true] { cursor:progress; transform:none }
+.ram-action[aria-disabled=true] .i { visibility:hidden }
+.ram-meter { position:relative; margin:22px 0 14px; height:8px; background:#ffffff17; mask-image:repeating-linear-gradient(90deg,black 0 calc(2% - 3px),transparent calc(2% - 3px) 2%) }
+.ram-meter i { position:absolute; inset:0; background:var(--light); transform-origin:left; transform:scaleX(0); transition:transform .65s var(--ease),background .45s }
+.ram-demo[data-state=scanning] .ram-meter i { transform:scaleX(.8); transition:transform 1.6s ease-in-out }
+.ram-demo[data-state=result] .ram-meter i { transform:scaleX(.8) }
+.ram-demo[data-state=profile] .ram-meter i { transform:scaleX(1) }
+.ram-explainer { font-size:clamp(13px,1.05vw,16px); line-height:1.55; min-height:3.1em; color:var(--muted); text-wrap:pretty }
+.feature-caption { margin-top:16px }
+.feature-caption .try-tab { font-size:clamp(13px,1.06vw,17px); justify-content:flex-end; text-align:right }
+.feature-caption .show-gallery { text-align:left }
+.feature-caption .try-tab .i { width:14px; height:16px }
+.zen-preview-bar strong { text-wrap:pretty }
+@media (min-width:781px) and (max-width:980px) {
+  .ram-demo { --pad:20px; min-height:414px }
+  .ram-action { gap:8px; padding:0 12px; font-size:13px }
+  .ram-foot { align-items:center; gap:8px }
+  .ram-message { font-size:13px }
+}
+@media (max-width:780px) {
+  .ram-demo { min-height:0; --pad:clamp(18px,4vw,29px); border-radius:15px; grid-template-rows:auto clamp(130px,37vw,215px) auto auto auto }
+  .ram-head h3 { font-size:clamp(16px,4.35vw,23px) }
+  .ram-head span { font-size:12px }
+  .ram-foot { align-items:center; flex-wrap:wrap }
+  .ram-meter { margin:16px 0 12px }
+  .ram-explainer { min-height:4.65em }
+  .ram-message { font-size:14px }
+}
+@media (max-width:580px) {
+  .ram-foot { display:contents }
+  .ram-info { display:flex; align-items:center; justify-content:space-between; gap:10px }
+  .ram-info div { white-space:nowrap }
+  .ram-info b { font-size:12px }
+  .ram-message { text-align:right; font-size:13px; margin:0; max-width:11em; text-wrap:balance }
+  .ram-action { order:1; margin-top:16px; width:100%; min-height:45px }
+  .ram-head { gap:5px }
+  .ram-head span { font-size:11px }
+  .ram-number { font-size:clamp(26px,8.5vw,36px) }
+  .ram-meter { height:6px; margin-block:13px }
+  .ram-explainer { font-size:13px }
+}
+@media (max-width:365px) {
+  .ram-demo { --pad:14px }
+  .ram-explainer { font-size:12px }
+  .ram-head h3 { font-size:15px }
+  .ram-action { margin-top:10px }
+  .ram-message { font-size:12px }
+  .feature-caption .try-tab { font-size:12px }
+}

@@ -1,0 +1,103 @@
+/* One em is the full switch footprint, including the recess and travel. */
+.quick .key {
+  position: relative;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  font-size: clamp(54px, 5.25vw, 88px);
+  pointer-events: none;
+}
+.quick .key::before,
+.quick .key::after,
+.quick .keycap::before,
+.quick .keycap::after {
+  content: "";
+  position: absolute;
+}
+
+/* Black switch housing, with light diffusing through the lower seam. */
+.quick .key::before {
+  inset: .19em .067em .054em;
+  border-radius: .151em;
+  background: #070709;
+  box-shadow: inset 0 -1px #ffffff40, 0 .04em .07em #000b;
+}
+.quick .key::after {
+  inset: .45em .097em .098em;
+  border-radius: .11em;
+  background: linear-gradient(90deg, #ab3e03, #ffaf1c 18%, #fff1b7 50%, #ffad23 82%, #9c3c05);
+  box-shadow: 0 .025em .09em #ff790096, 0 .052em .18em #ff880043;
+}
+
+/* The injection-moulded skirt sits behind a tilted, slightly dished top. */
+.quick .keycap {
+  position: absolute;
+  inset: .064em .1em .14em;
+  z-index: 1;
+  transform: perspective(2em) rotateX(5deg);
+  transition: transform .24s cubic-bezier(.2, .9, .3, 1.4);
+}
+.quick .keycap::before {
+  inset: .05em 0 0;
+  border-radius: .13em .13em .108em .108em;
+  background:
+    linear-gradient(0deg, #060608 1%, transparent 14%, #0009 27%, transparent 53%),
+    linear-gradient(90deg, #262320, #4a4640 4%, #28292b 8%, #18191c 15%, #101113 74%, #282623 95%, #111113);
+  box-shadow: inset 0 -1px #ffcf8744, 0 .02em .024em #000d;
+}
+.quick .keycap::after {
+  width: .18em;
+  height: max(1px, .022em);
+  bottom: .061em;
+  left: .31em;
+  border-radius: 2px;
+  background: #ffc460;
+  box-shadow: 0 -1px 1px #000, 0 0 .05em #ff8000b8;
+}
+.quick .keycap svg {
+  display: block;
+  width: .741em;
+  height: .725em;
+  margin: -.049em auto 0;
+  padding: .146em .139em;
+  transform: perspective(1.7em) rotateX(22deg);
+  border-radius: .108em;
+  color: #fff7e6;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.15;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  background:
+    radial-gradient(ellipse 66% 80% at 64% 57%, #17191c, transparent 98%),
+    linear-gradient(128deg, #55575a 0%, #35373b 20%, #282a2d 57%, #1a1b1e 79%, #424144 100%);
+  box-shadow:
+    inset .011em .017em .014em #ffffff69,
+    inset -.012em -.014em .015em #eee7d63b,
+    inset 0 0 .052em #fff2,
+    0 .014em .028em #000;
+}
+.quick .keycap .lit { stroke: #ffb63e }
+
+.quick button:is(:hover, :focus-visible) .key::after {
+  box-shadow: 0 .035em .1em #ff8100cf, 0 .07em .28em #ff930059;
+}
+.quick button:is(:hover, :focus-visible) .keycap .lit {
+  stroke: #ffd78b;
+  filter: drop-shadow(0 0 2px #ff8c00d9);
+}
+html:not([data-motion="off"]) .quick button:is(:hover, :focus-visible) .keycap {
+  transform: translateY(-.04em) perspective(2em) rotateX(1deg);
+}
+html:not([data-motion="off"]) .quick button:active .keycap {
+  transform: translateY(.083em) perspective(2em) rotateX(8deg);
+  transition-duration: .055s;
+}
+
+@media (max-width: 1020px) { .quick .key { font-size: 74px } }
+@media (max-width: 780px) { .quick .key { font-size: 64px } }
+@media (max-width: 540px) {
+  .quick .key { font-size: 50px }
+  .quick .keycap svg { padding: .117em .11em }
+}
+@media (max-width: 380px) { .quick .key { font-size: 38px } }
