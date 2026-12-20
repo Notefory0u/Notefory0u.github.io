@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-cCwChG45ArN5BpOVR446GUaIDQ3sSd1d79BJ4x/RSuo='; script-src-attr 'none'; style-src 'self' 'sha256-xzE7IW1sPbUKtvHVIr3h4fdou2ojD+1aJDlNaRMLSrU='; style-src-attr 'unsafe-hashes' 'sha256-aqNNdDLnnrDOnTNdkJpYlAxKVJtLt9CtFLklmInuUAE='; font-src 'self'; img-src 'self'; connect-src https://qsxqkpemtpuyduudrkmc.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-a8dwtGbZFbMO/EPNKCVzAtEG//650dmXroO02LpIYCY='; script-src-attr 'none'; style-src 'self' 'sha256-W64LKcma6z5cO7frCzZRujXobSAkpx/qv9+9myLEdlg='; style-src-attr 'unsafe-hashes' 'sha256-aqNNdDLnnrDOnTNdkJpYlAxKVJtLt9CtFLklmInuUAE='; font-src 'self'; img-src 'self'; connect-src https://qsxqkpemtpuyduudrkmc.supabase.co">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Личный кабинет — Zenith</title>
@@ -73,7 +73,15 @@
   #upgrade-details { color: var(--muted); font-size: 15px; margin-bottom: 16px }
   #upgrade-details dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; margin: 14px 0 0 }
   #upgrade-details dd { margin: 0; color: var(--text); font-weight: 650; text-align: right }
-  #upgrade-details #upgrade-credit { color: var(--accent) }
+  #upgrade-details #upgrade-until { color: var(--accent) }
+  #upgrade-details details { margin-top: 12px; font-size: 14px }
+  #upgrade-details summary { cursor: pointer; color: #b6dafe; padding: 5px 0; font-weight: 600 }
+  #upgrade-details details p { margin-top: 6px }
+  @media (max-width: 420px) {
+    #upgrade-details dl { grid-template-columns: 1fr; gap: 2px }
+    #upgrade-details dd { text-align: left }
+    #upgrade-details dd + dt { margin-top: 6px }
+  }
   #choice-note a { text-decoration: none; font-weight: 650; color: var(--accent) }
   #renewal { margin-bottom: 16px; font-size: 15px; color: var(--muted) }
   #renewal strong { color: var(--text); font-weight: 650 }
@@ -326,9 +334,14 @@
         <div id="upgrade-details" class="hidden">
           <p id="upgrade-term"></p>
           <dl>
-            <dt>Zenith Pro</dt><dd id="upgrade-price"></dd>
-            <dt id="credit-label">Зачёт за прежний Pro</dt><dd id="upgrade-credit"></dd>
+            <dt>Pro действует до</dt><dd id="upgrade-until"></dd>
+            <dt>Продление отдельно</dt><dd>399 ₽ за 30 дней</dd>
           </dl>
+          <details>
+            <summary>Как рассчитана доплата?</summary>
+            <p>Разница между Pro и Plus за 30 дней составляет <strong id="upgrade-price"></strong>. Вы платите только за оставшееся время. Считаем его в секундах и округляем сумму вверх до целого рубля</p>
+            <p>Например, если остались ровно сутки, 250 ₽ ÷ 30 ≈ 8,33 ₽. После округления вы доплатите 9 ₽ за эти сутки</p>
+          </details>
         </div>
         <div class="offer-fields hidden" id="offer-fields" role="group" aria-labelledby="term-label">
           <div class="duration">
@@ -421,6 +434,9 @@
   const formatPrice = n => Number(n).toLocaleString('ru-RU') + ' ₽'
   const days = new Intl.PluralRules('ru')
   const formatTerm = n => n + ' ' + ({ one:'день', few:'дня', many:'дней' }[days.select(n)] || 'дней')
+  const formatUntil = value => new Date(value).toLocaleString('ru-RU', {
+    day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'
+  })
   // Generated from the app. Marketing data is never a payment quote.
   const cards = /* cards */ [
     {
@@ -661,6 +677,16 @@
   }
 
   // ---------------- plans and payment
+  // Only the server knows the precise remaining fraction of a paid Plus period.
+  // Reject quotes whose price cannot fall in the supplied (rounded-up) day.
+  function validUpgrade({ price, days, until }) {
+    return Number.isInteger(days) && days >= 1 && days <= 30 &&
+      Number.isInteger(price) && price * 30 > 250 * (days - 1) && price <= Math.ceil(250 * days / 30) &&
+      typeof until === 'string' && /^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d\d:\d\d)$/.test(until) &&
+      Date.parse(until) > Date.now()
+  }
+  const upgradeSummary = quote => 'Переход с Plus на Pro до ' + formatUntil(quote.until) + ' · ' + formatPrice(quote.price) +
+    '. Доплата сохраняет прежнюю дату окончания. Ещё 30 дней Pro можно купить отдельно за 399 ₽'
   // Only the active catalog can supply a quote. Trial offers require the desktop app.
   function offers(rows, includeUpgrade) {
     if (!Array.isArray(rows)) throw Error('catalog')
@@ -674,13 +700,10 @@
         || !Number.isFinite(p.price_rub) || p.price_rub < 1 || Number(p.price_rub.toFixed(2)) !== p.price_rub
         || (['plus30','pro30'].includes(p.id) && (p.id !== p.tier + '30' || p.days !== 30))) throw Error('quote')
       if (p.upgrade != null) {
-        const { source, credit, price, kind } = p.upgrade
-        const eligible = kind === 'plus'
-          ? activeTier === 'plus' && Number.isInteger(credit) && credit > 0 && credit <= 149
-          : kind == null && activeTier === 'pro' && credit === 149
+        const { source, kind, until } = p.upgrade
         if (!includeUpgrade || !modern || p.id !== 'pro30' || p.price_rub !== 399 ||
-            typeof source !== 'string' || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(source) ||
-            !eligible || price !== p.price_rub - credit) throw Error('quote')
+            !invoiceId(source) || kind !== 'plus' || !validUpgrade(p.upgrade) ||
+            Date.parse(until) > activeUntil.getTime()) throw Error('quote')
       }
       ids.add(p.id)
       return { ...p, tier:legacy ? 'pro' : p.tier, catalogVersion:version }
@@ -690,8 +713,7 @@
   }
   // A card can be browsed without a quote. Only a matching server ID can be ordered.
   const legacyCatalog = () => plans[0]?.catalogVersion === 1
-  const canRequestUpgrade = () => accountKnown && !!activeTier && !lifetime && !resumePlusUntil
-  const legacyPro = () => activeTier === 'pro' && canRequestUpgrade() && legacyCatalog() && plans.some(p => p.id === 'month' && p.days === 30 && p.price_rub === 149)
+  const canRequestUpgrade = () => accountKnown && activeTier === 'plus' && !lifetime && !resumePlusUntil
   const plusSwitch = plan => activeTier === 'plus' && plan?.tier === 'pro' && plan.upgrade?.kind === 'plus'
   const amountDue = plan => plan.upgrade?.price ?? plan.price_rub
   const quotes = () => legacyCatalog() && !currentPro ? [] : plans
@@ -770,24 +792,17 @@
     $('buy-title').focus()
   }
   $('check-switch').onclick = async () => {
-    const migration = legacyPro() && !currentPro && chosenTier() === 'pro'
-    if (locked() || loadingPlans || (!migration && !switchingFromPlus() && !resumePlusUntil)) return
+    if (locked() || loadingPlans || (!switchingFromPlus() && !resumePlusUntil)) return
     const owner = session?.id
     say('buy-msg', '')
     await refresh()
     if (owner !== session?.id || locked()) return
-    if (migration && chosenTier() === 'pro' && plans.length && !selected()?.upgrade) {
-      say('buy-msg', legacyCatalog() ? 'Переход пока закрыт. Ваша подписка продолжает действовать' :
-        'Сервер не подтвердил зачёт за прежний Pro. Счёт не создан')
-    }
     $('buy-title').focus()
   }
   $('return-to-sale').onclick = () => {
     const available = availableOffer()
     if (!available || locked() || currentPro) return
-    if (legacyPro() && chosenTier() !== 'pro') {
-      chooseTier('pro')
-    } else if (legacyCatalog()) {
+    if (legacyCatalog()) {
       currentPro = true
       rememberView()
       pick = available.id
@@ -856,10 +871,11 @@
     const pausedPlus = resumePlusUntil && tier === 'pro'
     $('card-state').textContent = pending ? '' : lifetime ? 'Бессрочно' : pausedPlus ? 'Plus на паузе' : waiting ? '' :
       free ? 'Бесплатно' : preview ? (comparing && activeTier === tier ? 'Будущая цена' : 'Предпросмотр') :
-      plusSwitch(plan) ? 'Переход с Plus' : plan.upgrade ? 'Переход на новый Pro' :
+      plusSwitch(plan) ? 'Переход с Plus' :
       plan.catalogVersion === 1 ? 'Текущая цена' : activeTier === tier ? 'Ваш тариф' : ''
-    $('card-price').textContent = lifetime || pausedPlus || pending || waiting ? card.name : formatPrice(plan?.price_rub ?? card.price)
-    $('card-term').textContent = free || lifetime || pausedPlus || pending || waiting ? '' : 'за ' + formatTerm(plan?.days ?? 30)
+    $('card-price').textContent = lifetime || pausedPlus || pending || waiting ? card.name : formatPrice(plan ? amountDue(plan) : card.price)
+    $('card-term').textContent = free || lifetime || pausedPlus || pending || waiting ? '' :
+      plusSwitch(plan) ? 'до ' + new Date(plan.upgrade.until).toLocaleDateString('ru-RU') : 'за ' + formatTerm(plan?.days ?? 30)
     $('card-caption').textContent = card.caption
 
     drawActions(card, plan, comparing, preview)
@@ -869,28 +885,26 @@
     const available = availableOffer()
     const free = card.id === 'free'
     const conflict = tierConflict()
-    const migration = comparing && preview && card.id === 'pro' && legacyPro()
     const renewing = !!plan && !plan.upgrade && activeTier === plan.tier && !pending && !lifetime && !resumePlusUntil
     const canChoose = !pending && !lifetime && (free || preview || conflict)
     const fromPlus = canChoose && switchingFromPlus()
-    const checkFirst = migration || fromPlus
+    const checkFirst = fromPlus
     const until = activeUntil?.toLocaleDateString('ru-RU')
     const upgrading = card.id !== 'pro' && upgradeOffer()
     show($('upgrade'), upgrading)
     $('upgrade-when').textContent = !upgrading ? '' : plusSwitch(upgrading)
-      ? 'С учётом остатка Plus · ' + formatPrice(amountDue(upgrading)) : 'После окончания Plus · ' + until
+      ? 'Доплата ' + formatPrice(amountDue(upgrading)) + ' · Pro до ' + formatUntil(upgrading.upgrade.until)
+      : 'После окончания Plus · ' + until
     show($('renewal'), renewing)
     $('renewal-status').textContent = renewing && activeTier === 'pro' && !legacyCatalog() ? 'У вас максимальный тариф.' : ''
     $('renewal-term').textContent = renewing ? 'К текущему сроку добавится ещё ' + formatTerm(plan.days) : ''
     const showUpgrade = !!plan?.upgrade && !pending && canRequestUpgrade()
     show($('upgrade-details'), showUpgrade)
-    $('credit-label').textContent = plusSwitch(plan) ? 'Остаток Plus' : 'Зачёт за прежний Pro'
-    $('upgrade-term').textContent = !showUpgrade ? '' : plusSwitch(plan)
-      ? 'Pro начнёт действовать сразу после оплаты на ' + formatTerm(plan.days) +
-        '. В зачёт пойдёт до 30 оплаченных дней Plus. Оставшиеся дни Plus возобновятся после Pro'
-      : 'Сохраним оплаченный срок до ' + until + ' и добавим ещё ' + formatTerm(plan.days)
-    $('upgrade-price').textContent = showUpgrade ? formatPrice(plan.price_rub) : ''
-    $('upgrade-credit').textContent = showUpgrade ? '−' + formatPrice(plan.upgrade.credit) : ''
+    $('upgrade-term').textContent = !showUpgrade ? '' :
+      'За ' + formatPrice(amountDue(plan)) + ' вы получите Pro только до конца текущего оплаченного периода Plus. Дата окончания не изменится' +
+      (Date.parse(plan.upgrade.until) < activeUntil.getTime() ? '. Затем вернётся оплаченный Plus до ' + formatUntil(activeUntil) : '')
+    $('upgrade-price').textContent = showUpgrade ? '399 − 149 = 250 ₽' : ''
+    $('upgrade-until').textContent = showUpgrade ? formatUntil(plan.upgrade.until) : ''
 
     let title = 'Оплата подписки', copy = ''
     if (pending) title = 'Статус оплаты'
@@ -899,9 +913,8 @@
       title = 'Zenith Pro активен'
       const format = date => date.toLocaleString('ru-RU', { dateStyle:'short', timeStyle:'short' })
       copy = 'Pro действует до ' + format(activeUntil) + '. Затем автоматически вернётся ваш Plus, оплаченный до ' + format(resumePlusUntil)
-    } else if (migration || plan?.upgrade) {
-      title = plusSwitch(plan) ? 'Перейти на Zenith Pro' : 'Улучшить подписку'
-      if (migration) copy = 'Ваш Pro действует до ' + until + '. Переход на новый Pro с зачётом прежнего платежа пока недоступен'
+    } else if (plan?.upgrade) {
+      title = 'Перейти на Zenith Pro'
     } else if (renewing) title = 'Продлить ' + card.name
     else if (comparing && preview && activeTier === 'pro' && card.id === 'pro') {
       title = 'У вас уже есть Zenith Pro'
@@ -936,8 +949,6 @@
     const action = activeTier ? 'Продлить ' : accountKnown ? 'Улучшить до ' : 'Выбрать '
     if (!available) $('return-to-sale').textContent = ''
     else if (fromPlus) $('return-to-sale').textContent = 'К текущему Plus'
-    else if (legacyPro()) $('return-to-sale').textContent = migration ? 'К текущему тарифу' : 'К условиям перехода на новый Pro'
-    else if (available.upgrade) $('return-to-sale').textContent = 'Перейти на новый Pro · ' + formatPrice(amountDue(available))
     else $('return-to-sale').textContent = action + tierName(available.tier) + ' · ' +
       formatPrice(available.price_rub) + ' за ' + formatTerm(available.days)
   }
@@ -983,8 +994,7 @@
       if (!active()) return
       if (owner && !t) throw Error('session')
       const includeUpgrade = !!t && canRequestUpgrade()
-      const body = includeUpgrade ? { catalogVersion:2, includeUpgrade:true } : { catalogVersion:2 }
-      if (includeUpgrade && activeTier === 'plus') body.includePlusUpgrade = true
+      const body = includeUpgrade ? { catalogVersion:2, includeUpgrade:true, includePlusUpgrade:true, prorated:true } : { catalogVersion:2 }
       const all = !t ? await guestPlans() : await req('/functions/v1/pay/plans', { method:'POST', body, token:t }).catch(error => {
         if (error.status !== 404) throw error
         return basePlans()
@@ -993,8 +1003,7 @@
       $('agree').checked = false
       plans = offers(all, includeUpgrade && canRequestUpgrade())
       quoteOwner = t ? owner : null
-      // Old Pro subscribers see the transition first. Renewal is an explicit choice.
-      if (legacyCatalog() && !viewedTier && !locked() && availableOffer()) currentPro = location.hash === '#current' || !legacyPro()
+      if (legacyCatalog() && !viewedTier && !locked() && availableOffer()) currentPro = true
       if (currentPro && !legacyCatalog()) {
         currentPro = false
         viewedTier = 'pro'
@@ -1043,7 +1052,7 @@
       b.ariaPressed = String(id === pick)
     }
     const showOrder = !!plan && !pending && !lifetime && !tierConflict()
-    show($('offer-fields'), showOrder)
+    show($('offer-fields'), showOrder && !plan.upgrade)
     show($('order-controls'), showOrder)
     $('buy').classList.toggle('pending', !!pending?.checking || creating)
     show($('checkout'), !pending && !lifetime)
@@ -1141,16 +1150,18 @@
     let opened = false
     try {
       const body = { plan:orderPlan, provider, site:true, catalogVersion:plan.catalogVersion,
-        expectedPriceRub:amountDue(plan), expectedDays:plan.days }
+        expectedPriceRub:amountDue(plan), expectedDays:plan.upgrade?.days ?? plan.days }
+      if (plan.upgrade && !validUpgrade(plan.upgrade)) throw Error('plan')
       if (plan.upgrade) body.source = plan.upgrade.source
-      if (plusSwitch(plan)) body.includePlusUpgrade = true
+      if (plusSwitch(plan)) Object.assign(body, { includePlusUpgrade:true, prorated:true })
       const r = await req(plan.upgrade ? '/functions/v1/pay/upgrade' : '/functions/v1/pay/create', { method:'POST', body, token:t })
       if (session?.id !== owner || current !== generation) return
       const u = paymentLink(r?.url, provider)
       if (!invoiceId(r?.id) || !u) throw Error('link')
       const legacy = plan.catalogVersion === 1
       const hasTerms = r.price != null || r.days != null
-      if (legacy && hasTerms && (r.price !== amountDue(plan) || r.days !== plan.days)) throw Error('plan')
+      if (hasTerms && (r.price !== body.expectedPriceRub || r.days !== body.expectedDays)) throw Error('plan')
+      if (plan.upgrade && Date.parse(r.until) !== Date.parse(plan.upgrade.until)) throw Error('plan')
       if (plan.upgrade || (legacy && !hasTerms) || (provider === 'platega' && !/(^|\.)platega\.io$/.test(u.hostname))) {
         // The form hostname can change. Verify the exact URL against the pending order
         // stored by the server, using the same account that requested it.
@@ -1161,15 +1172,14 @@
         if (!order || order.user_id !== owner || order.provider !== provider || order.status !== 'pending' ||
             !order.external_id || order.url !== r.url || order.plan_id !== plan.id || order.currency !== 'RUB' ||
             (plan.upgrade && order.upgrade_from !== plan.upgrade.source) ||
-            order.days !== plan.days || Number(order.amount) !== amountDue(plan)) throw Error('link')
+            order.days !== body.expectedDays || Number(order.amount) !== body.expectedPriceRub) throw Error('link')
       }
       const key = paymentKey(owner)
       store(() => localStorage.setItem(key, r.id))
       // Only a display hint for this tab. The server alone determines the invoice and its status.
       const order = {
-        id: r.id, tier: plan.tier, summary: (plusSwitch(plan) ? 'Переход с Plus на Pro' :
-          plan.upgrade ? 'Переход на новый Pro' : tierName(plan.tier)) +
-          ' · ' + formatTerm(plan.days) + ' · ' + formatPrice(amountDue(plan)), englishHome
+        id: r.id, tier: plan.tier, englishHome, summary: plan.upgrade ? upgradeSummary(plan.upgrade) :
+          tierName(plan.tier) + ' · ' + formatTerm(plan.days) + ' · ' + formatPrice(amountDue(plan))
       }
       store(() => sessionStorage.setItem(key, JSON.stringify(order)))
       if (!tab) {
@@ -1221,8 +1231,10 @@
         !Number.isFinite(invoice.price) || invoice.price <= 0 ||
         Number(invoice.price.toFixed(2)) !== invoice.price) return
     const tier = invoice.plan === 'plus30' ? 'plus' : invoice.plan === 'pro30' || invoice.plan === 'month' ? 'pro' : null
+    if (invoice.until != null && (invoice.plan !== 'pro30' || !validUpgrade(invoice))) return
     pending.tier = tier
-    pending.summary = (tier ? tierName(tier) : 'Zenith') + ' · ' + formatTerm(invoice.days) + ' · ' + formatPrice(invoice.price)
+    pending.summary = invoice.until ? upgradeSummary(invoice) :
+      (tier ? tierName(tier) : 'Zenith') + ' · ' + formatTerm(invoice.days) + ' · ' + formatPrice(invoice.price)
     pending.url = invoice.url
   }
   function closePayment(id, key) {
