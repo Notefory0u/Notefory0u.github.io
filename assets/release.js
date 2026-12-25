@@ -54,7 +54,9 @@ globalThis.ZenithRelease = (() => {
       const m = await readManifest()
       const payload = await verify(m)
       const ref = typeof referral === 'string' && /^[A-Z0-9_-]{3,24}$/.test(referral) ? referral : null
-      const url = ref ? m.url + '?download=' + encodeURIComponent('ForgeSetup-' + m.version + '-ref-' + ref + '.exe') : m.url
+      // Older updaters require the signed ForgeSetup path. Only change the name saved by the browser.
+      const filename = 'ZenithSetup-' + m.version + (ref ? '-ref-' + ref : '') + '.exe'
+      const url = m.url + '?download=' + encodeURIComponent(filename)
       const mib = n => (n / 1048576).toLocaleString(en ? 'en-US' : 'ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
       status.textContent = en
         ? `Version ${m.version} · installer ${mib(m.size)} MiB · total ${mib(m.size + payload)} MiB · Windows 10 / 11 x64`
