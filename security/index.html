@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-45d2+G+Ow8MRgBOcZEDZq2La4JWlfG8J02Ol5b93apY='; script-src-attr 'none'; style-src 'self' 'sha256-f826/IeLA1beOYfly/BfyDbzJls09Pnd8USllV5It3o='; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-45d2+G+Ow8MRgBOcZEDZq2La4JWlfG8J02Ol5b93apY='; script-src-attr 'none'; style-src 'self' 'sha256-WlxLT7HKpt+peeD6nTfXz+E4E8LvbWXCKEvAgsqJHIE='; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Безопасность Zenith</title>
@@ -81,6 +81,9 @@ h3 { color:var(--paper); font-weight:690; font-size:20px; letter-spacing:-.025em
 .body>a,details div>a { display:inline-block; margin-top:16px }
 .body a,details div a { color:var(--accent); font-weight:600; font-size:15px; text-underline-offset:4px }
 .body .policy { margin-top:22px }
+.release-links { display:flex; flex-wrap:wrap; gap:0 24px; margin:9px 0 12px }
+.release-links a { display:inline-flex; min-height:44px; align-items:center }
+.release-links a:hover { text-decoration:underline }
 details { border-bottom:1px solid var(--line) }
 summary { display:flex; align-items:center; justify-content:space-between; gap:14px; cursor:pointer; padding:19px 0; list-style:none; color:var(--paper); font-size:18px; letter-spacing:-.015em; font-weight:620; line-height:1.45 }
 summary::-webkit-details-marker { display:none }
@@ -198,6 +201,19 @@ footer a:last-child { margin-left:auto }
   <div class="manual">
   <details><summary>Как проверить вручную в Windows?</summary><div><p>В PowerShell введите команду ниже, заменив имя файла на полный путь к вашей загрузке. Команда только читает файл. Сравните все 64 символа с суммой для нужной версии и типа файла.</p><code>Get-FileHash -Algorithm SHA256 -LiteralPath '.\ZenithSetup-0.0.69.exe' | Select-Object -ExpandProperty Hash</code><p>Имя и код приглашения в имени не влияют на сумму. Для 0.0.62–0.0.64 есть только суммы модулей Steam. Если версия есть в списке, а сумма отличается, оставьте файл закрытым и скачайте заново с главной страницы.</p><a href="../index.html#get">Перейти к загрузке →</a></div></details>
   </div>
+  <section class="row" id="github">
+    <div><h2>GitHub Releases</h2><p class="date">Zenith 0.0.69</p></div>
+    <div class="body">
+      <h3>Тот же установщик, что и на сайте</h3>
+      <p>Файл ZenithSetup-0.0.69.exe с GitHub побайтно совпадает с загрузчиком на сайте. Перетащите его в поле проверки выше или сравните SHA-256 с суммой из выпуска.</p>
+      <div class="release-links">
+        <a href="https://github.com/Notefory0u/Zenith/releases/tag/v0.0.69" target="_blank" rel="noopener noreferrer">Открыть выпуск на GitHub ↗</a>
+        <a href="https://github.com/Notefory0u/Zenith/releases/download/v0.0.69/SHA256SUMS.txt" rel="noopener noreferrer">SHA256SUMS.txt ↓</a>
+      </div>
+      <details><summary>Что защищает Immutable Releases?</summary><div>После публикации GitHub блокирует замену тега версии и приложенных файлов. Это относится к загрузчику и файлу с контрольной суммой. Основную программу загрузчик получает из хранилища Zenith и проверяет отдельно. GitHub не подтверждает безопасность программы.</div></details>
+      <details><summary>Что в архивах Source code?</summary><div>Zenith — программа с закрытым кодом. В автоматических архивах GitHub только документация и изображения. Для установки скачайте EXE из раздела Assets.</div></details>
+    </div>
+  </section>
   <section class="row" id="checks">
     <div><h2>Что проверили</h2><p class="date">30 декабря 2026 года</p></div>
     <div class="body">

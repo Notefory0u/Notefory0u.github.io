@@ -46,13 +46,28 @@ globalThis.ZenithRelease = (() => {
     } finally { clearTimeout(timer) }
   }
 
-  return async function bind(links, status, referral, lang) {
+  // Only link directly to the asset whose size and digest were checked on GitHub.
+  // A new release on the primary server must never silently point to an older installer.
+  function githubLink(link, en, manifest) {
+    if (!link) return
+    const releases = 'https://github.com/Notefory0u/Zenith/releases'
+    const matches = manifest?.version === '0.0.69' && manifest.size === 2297344 &&
+      manifest.sha256.toUpperCase() === '8CDCB30F9FA334AEF416AF9A3277E2CDB0E84AC0353FDC997355FF928BA8ABB8'
+    link.href = matches ? releases + '/download/v0.0.69/ZenithSetup-0.0.69.exe' : releases
+    link.querySelector('span').textContent = matches
+      ? (en ? 'Download from GitHub' : 'Скачать с GitHub')
+      : (en ? 'GitHub releases' : 'Выпуски на GitHub')
+  }
+
+  return async function bind(links, status, referral, lang, github) {
     const en = lang === 'en'
+    githubLink(github, en)
     for (const a of links) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true') }
     status.textContent = en ? 'Verifying release…' : 'Проверяем выпуск…'
     try {
       const m = await readManifest()
       const payload = await verify(m)
+      githubLink(github, en, m)
       const ref = typeof referral === 'string' && /^[A-Z0-9_-]{3,24}$/.test(referral) ? referral : null
       // Older updaters require the signed ForgeSetup path. Only change the name saved by the browser.
       const filename = 'ZenithSetup-' + m.version + (ref ? '-ref-' + ref : '') + '.exe'

@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-etGSmD3SjLNLDgJJT/Y4hFf6rBI+9ERhThKidU7FffU='; script-src-attr 'none'; style-src 'self' 'sha256-xX9dgiJiEEIupehD+HVG0WctSPOKGEI9oTxR/naOrj4='; style-src-attr 'unsafe-hashes' 'sha256-hwzeGLVYoxKE9V2D8rfITBZRJS0DVRQwG23MW6Pq/Fk=' 'sha256-33A8yMwf1oUhV3nnI4LClYkaNiTgmECQIsmN9FzfV+Q=' 'sha256-gFlORro6QvfuLdYdj0/pN8rKzrHr3XYvp3O2CRajnXg=' 'sha256-eeNFl/IDofuflkyTGPjBfspjNryNUkzdlm3jkK6MjL8=' 'sha256-PyqER/O7o+drgjLibOOBs9+wg4ioCjd/k1zswRwxe88=' 'sha256-MBZH9QZeml0E0yon5qCXUR0ySivGGUxaqL8ogCbXaKA=' 'sha256-NofbYprGqzDqaQ0jIZMx6OqnN1fjh28BCzD71ycfjVE=' 'sha256-ttSO81DImPEA7lnfvYOQZXU9cyg8qq7layrRRkpwyf8=' 'sha256-2qGDdbWDQyhsthxV0R1rgp5t6dLMpW9aXlby6usl2fA=' 'sha256-aK7dSLAovG7PCGI0bcf5HIR48pRzWnLrJz99BkOF0vA=' 'sha256-u/+1G+Ne241s51/Cx0G4jFxFYuyizvNqXAUEJ2TkCp4=' 'sha256-oHOUbXhr3xxJ2Ezh4KzeZfC2g+jbtPTiiG4MK5YaBUk='; font-src 'self'; img-src 'self' https://shared.akamai.steamstatic.com; media-src 'self'; connect-src https://qsxqkpemtpuyduudrkmc.supabase.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-zbxLn5fm3y+lJPxqbvOhcY4LyyGA+8Y2Q+ArmsyiLpg='; script-src-attr 'none'; style-src 'self' 'sha256-xX9dgiJiEEIupehD+HVG0WctSPOKGEI9oTxR/naOrj4='; style-src-attr 'unsafe-hashes' 'sha256-hwzeGLVYoxKE9V2D8rfITBZRJS0DVRQwG23MW6Pq/Fk=' 'sha256-33A8yMwf1oUhV3nnI4LClYkaNiTgmECQIsmN9FzfV+Q=' 'sha256-gFlORro6QvfuLdYdj0/pN8rKzrHr3XYvp3O2CRajnXg=' 'sha256-eeNFl/IDofuflkyTGPjBfspjNryNUkzdlm3jkK6MjL8=' 'sha256-PyqER/O7o+drgjLibOOBs9+wg4ioCjd/k1zswRwxe88=' 'sha256-MBZH9QZeml0E0yon5qCXUR0ySivGGUxaqL8ogCbXaKA=' 'sha256-NofbYprGqzDqaQ0jIZMx6OqnN1fjh28BCzD71ycfjVE=' 'sha256-ttSO81DImPEA7lnfvYOQZXU9cyg8qq7layrRRkpwyf8=' 'sha256-2qGDdbWDQyhsthxV0R1rgp5t6dLMpW9aXlby6usl2fA=' 'sha256-aK7dSLAovG7PCGI0bcf5HIR48pRzWnLrJz99BkOF0vA=' 'sha256-u/+1G+Ne241s51/Cx0G4jFxFYuyizvNqXAUEJ2TkCp4=' 'sha256-oHOUbXhr3xxJ2Ezh4KzeZfC2g+jbtPTiiG4MK5YaBUk='; font-src 'self'; img-src 'self' https://shared.akamai.steamstatic.com; media-src 'self'; connect-src https://qsxqkpemtpuyduudrkmc.supabase.co">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zenith — настройка ПК и игр</title>
@@ -609,11 +609,18 @@
     <div class="wrap reveal">
       <div class="runway" aria-hidden="true"><div class="runner"></div></div>
       <h2>Zenith для Windows</h2>
-          <a class="btn btn-primary js-download" aria-disabled="true"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать бесплатно</a>
+          <div class="download-options">
+            <a class="btn btn-primary js-download" aria-disabled="true"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Скачать бесплатно</a>
+            <a class="btn btn-ghost js-github" href="https://github.com/Notefory0u/Zenith/releases" rel="noopener noreferrer" target="_blank">
+              <svg class="i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M6 7.5v9M18 7.5v1a4 4 0 0 1-4 4h-3a5 5 0 0 0-5 4"/></svg>
+              <span>Выпуски на GitHub</span>
+            </a>
+          </div>
           <span class="js-version" role="status">Загрузка недоступна</span>
           <a class="verify-link" href="security/index.html#verify">Проверить установщик по SHA-256 <span aria-hidden="true">→</span></a>
           <button type="button" class="retry-release" hidden>Повторить проверку</button>
           <div class="gift js-gift" hidden></div>
+          <p class="invite-note" hidden>Код <strong></strong> добавится при загрузке с сайта. Если скачаете с GitHub, введите код в профиле Zenith.</p>
           <div class="more">
             <a href="https://t.me/ForgeOptimizer" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M14.54 21.69a.5.5 0 0 0 .94-.03l6.5-19a.5.5 0 0 0-.64-.63l-19 6.5a.5.5 0 0 0-.02.93l7.93 3.18a2 2 0 0 1 1.11 1.11z"/><path d="m21.85 2.15-10.94 10.94"/></svg>Канал</a>
 
@@ -678,15 +685,19 @@
   const visit = { p_code: REF, p_source: q.get('utm_source'), p_medium: q.get('utm_medium'), p_campaign: q.get('utm_campaign'), p_referrer: from, p_lang: LANG }
   const LIVE = location.hostname.endsWith('github.io') // a local preview of the site is not counted
   if (LIVE && !store(() => sessionStorage.getItem('forge.visit'))) { store(() => sessionStorage.setItem('forge.visit', '1')); rpc('ref_track', { p_event: 'visit', ...visit }).catch(() => {}) }
-  $$('.js-download').forEach((a) => a.addEventListener('click', () => { if (LIVE && a.hasAttribute('href')) rpc('ref_track', { p_event: 'download', ...visit }).catch(() => {}) }))
+  $$('.js-download, .js-github').forEach((a) => a.addEventListener('click', () => { if (LIVE && a.hasAttribute('href') && !a.href.endsWith('/releases')) rpc('ref_track', { p_event: 'download', ...visit }).catch(() => {}) }))
 
   // The Russian forms are written as codes: the English page is made by replacing Russian text, and these short words would hit longer ones.
   const RU_DAYS = ['\u0434\u0435\u043d\u044c', '\u0434\u043d\u044f', '\u0434\u043d\u0435\u0439']
   const days = (n) => LANG === 'en' ? `${n} ${n === 1 ? 'day' : 'days'}` : `${n} ${RU_DAYS[n % 10 === 1 && n % 100 !== 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 1 : 2]}`
+  if (REF) {
+    $('.invite-note strong').textContent = REF
+    $('.invite-note').hidden = false
+  }
   if (REF) rpc('ref_info', { p_code: REF }).then((r) => r.json()).then((n) => {
     if (!(n > 0)) return
     const gift = $('.js-gift')
-    gift.textContent = `По приглашению: ${days(n)} Zenith Pro бесплатно, код сработает в программе сам`
+    gift.textContent = `По приглашению: ${days(n)} Zenith Pro бесплатно`
     gift.hidden = false
   }).catch(() => {})
 
@@ -697,7 +708,7 @@
     const status = $('.js-free-status')
     retry.forEach(button => { button.hidden = true })
     status.textContent = 'Проверяем выпуск…'
-    await globalThis.ZenithRelease(links, $('.js-version'), REF, LANG)
+    await globalThis.ZenithRelease(links, $('.js-version'), REF, LANG, $('.js-github'))
     const ready = links[0].hasAttribute('href')
     status.textContent = ready ? '' : 'Загрузка недоступна'
     retry.forEach(button => { button.hidden = ready })
