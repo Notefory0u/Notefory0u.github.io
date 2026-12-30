@@ -168,7 +168,7 @@
     for (const {target, isIntersecting} of entries) target.classList.toggle('playing', isIntersecting)
   })
   for (const target of [$('.runway'), $('.pass-stage')]) visibility.observe(target)
-  const sections = $$('.top a').map(link => ({link, section:$(link.hash)}))
+  const sections = $$('.top a[href^="#"]').map(link => ({link, section:$(link.hash)}))
   let highlighted, frame
   function markSection() {
     frame = 0

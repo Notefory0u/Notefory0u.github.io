@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'sha256-45d2+G+Ow8MRgBOcZEDZq2La4JWlfG8J02Ol5b93apY='; script-src-attr 'none'; style-src 'self' 'sha256-f826/IeLA1beOYfly/BfyDbzJls09Pnd8USllV5It3o='; style-src-attr 'none'; font-src 'self'; img-src 'self'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zenith security</title>
+<meta name="description" content="Check your Zenith installer against published SHA-256 checksums. See what the app changes on your PC and which data it uses.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="canonical" href="https://notefory0u.github.io/en/security/">
+<link rel="alternate" hreflang="ru" href="https://notefory0u.github.io/security/">
+<link rel="alternate" hreflang="en" href="https://notefory0u.github.io/en/security/">
+<link rel="icon" href="../../assets/logo.png">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+:root { color-scheme:dark; --paper:#faf9f6; --muted:#bcbec4; --faint:#a5a9b0; --accent:#ffab36; --line:#ffffff21 }
+* { box-sizing:border-box }
+html { scroll-padding-top:22px }
+body { margin:0; background:#0b0c0e; color:var(--paper); font:16px/1.6 Manrope,system-ui,sans-serif; -webkit-font-smoothing:antialiased }
+h1,h2,h3,p { margin:0 }
+a { color:inherit; text-decoration:none }
+button,select { color:inherit; font:inherit; cursor:pointer }
+button { border:0; background:none; padding:0 }
+:focus-visible { outline:2px solid var(--accent); outline-offset:4px }
+::selection { color:#191309; background:#ffbe61 }
+[hidden] { display:none !important }
+.wrap { width:min(1136px,90%); margin:auto }
+header,nav,footer,.hashhead,.meta,.downloads { display:flex; align-items:center }
+header,footer { min-height:82px; gap:28px; font-size:14px; font-weight:650; color:#d5d5d7 }
+header { border-bottom:1px solid var(--line) }
+header img { width:139px; height:auto; display:block; mix-blend-mode:screen }
+nav { margin:auto; gap:clamp(20px,3vw,48px) }
+.lang { padding:8px 0 }
+.back { padding:9px 16px; border:1px solid #ffffff30; border-radius:11px; background:#ffffff06 }
+.back span { padding-left:6px; color:var(--accent) }
+.intro { position:relative; isolation:isolate; display:flex; align-items:center; min-height:clamp(255px,22vw,310px) }
+.intro::before { content:""; position:absolute; inset:0 0 0 48%; z-index:-2; background:radial-gradient(ellipse 42% 76% at 63% 82%, #feaf3921,transparent) }
+.intro img { position:absolute; z-index:-1; bottom:-4%; right:-1%; height:96%; width:auto; pointer-events:none }
+h1 { font-size:clamp(44px,5vw,71px); line-height:1.08; letter-spacing:-.052em; font-weight:730 }
+h1 em { font-style:normal; color:var(--accent) }
+.intro p { margin-top:18px; max-width:32em; color:var(--muted); font-size:clamp(17px,1.45vw,20px); line-height:1.55 }
+#verify { position:relative; display:grid; grid-template-columns:1fr 1fr; border:1px solid #ffffff23; border-radius:24px;
+  background:linear-gradient(120deg,#1d1e21,#151619 68%); box-shadow:0 20px 60px -40px #000 }
+.drop,.expected,.body { min-width:0 }
+.drop { margin:15px; padding:28px 16px; align-self:stretch; border-radius:14px; border:1px dashed #9f8458;
+  display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center;
+  background:radial-gradient(ellipse at 50% 0,#e79b270e,transparent 85%),#161619 }
+.drop.over { border-color:var(--accent); background:#342818 }
+.document { color:var(--accent); margin-bottom:13px }
+h2 { font-size:clamp(28px,2.7vw,37px); font-weight:710; letter-spacing:-.04em; line-height:1.2 }
+.drop h2 { font-size:26px }
+.hint { color:var(--muted); max-width:345px; font-size:15px; line-height:1.55; margin:9px auto 21px }
+#choose { background:var(--accent); color:#1e1406; min-height:46px; padding:0 24px; font-weight:760; border-radius:11px; font-size:15px }
+#result:not(:empty) { font-size:14px; padding-top:16px; color:var(--muted); max-width:390px }
+#result strong { color:var(--accent); display:block }
+#result code { display:block; margin-top:5px; font-size:12px }
+[data-state=match] strong, [data-state=match] .document { color:#7be1b1 !important }
+[data-state=match] { border-color:#70cb9c }
+.expected { align-self:center; padding:30px clamp(23px,3vw,42px) 30px clamp(17px,2.3vw,32px) }
+label { font-size:22px; font-weight:720; letter-spacing:-.035em }
+select { display:block; width:100%; min-height:45px; background:#101114; border:1px solid #707278; border-radius:10px; padding:0 13px; font-size:15px; margin:14px 0 7px; font-weight:620 }
+.meta,.hashhead { justify-content:space-between; flex-wrap:wrap; gap:2px 14px; color:var(--faint); font-size:13px; font-variant-numeric:tabular-nums }
+.meta span { overflow-wrap:anywhere }
+.hashhead { margin:10px 0 2px; min-height:35px; font-weight:700; letter-spacing:.025em }
+#copy { color:var(--accent); min-height:35px; font-weight:650 }
+code { display:block; overflow-wrap:anywhere; font:15px/1.6 Consolas,"Courier New",monospace; color:#eeefef; user-select:all }
+#digest { max-width:32ch; font-size:clamp(14px,1.3vw,17px) }
+.downloads { gap:22px; margin-top:16px; color:var(--muted); font-size:14px; font-weight:620 }
+.manual { margin:0 0 34px }
+.manual details { border:0 }
+.manual summary { width:fit-content; color:var(--muted); font-size:14px; padding-block:16px }
+.manual details div { max-width:780px }
+.manual code { margin-top:12px; padding:15px; border-radius:10px; background:#18191c }
+.row { display:grid; grid-template-columns:34% minmax(0,1fr); gap:5%; padding:56px 0; border-top:1px solid var(--line) }
+.body { color:var(--muted); max-width:680px }
+h3 { color:var(--paper); font-weight:690; font-size:20px; letter-spacing:-.025em }
+.date { margin-top:12px; color:var(--faint); font-size:15px }
+.body p+h3 { margin-top:26px }
+.body *+p, details p+p,details code+p { margin-top:10px }
+.body>a,details div>a { display:inline-block; margin-top:16px }
+.body a,details div a { color:var(--accent); font-weight:600; font-size:15px; text-underline-offset:4px }
+.body .policy { margin-top:22px }
+details { border-bottom:1px solid var(--line) }
+summary { display:flex; align-items:center; justify-content:space-between; gap:14px; cursor:pointer; padding:19px 0; list-style:none; color:var(--paper); font-size:18px; letter-spacing:-.015em; font-weight:620; line-height:1.45 }
+summary::-webkit-details-marker { display:none }
+summary::after { content:"+"; font-size:23px; color:var(--accent); line-height:1; font-weight:450 }
+details[open] summary::after { content:"−" }
+details div { padding:0 12px 20px 0; color:var(--muted); overflow-wrap:anywhere }
+#data details:first-child summary { padding-top:4px }
+#games .body>p { margin-bottom:12px }
+footer { border-top:1px solid var(--line); padding-block:26px 42px; flex-wrap:wrap; gap:15px 28px }
+footer a:last-child { margin-left:auto }
+@media(hover:hover) {
+  a:hover,summary:hover { color:var(--accent) }
+  .body a:hover,#copy:hover,details div a:hover { color:#fff }
+  #choose:hover { background:#ffc066 }
+}
+@media(max-width:1050px) {
+  .intro img { height:auto; width:39%; right:-4% }
+  .intro p { max-width:60% }
+  .intro { min-height:235px }
+  header { gap:16px }
+  nav { gap:16px }
+  .row { grid-template-columns:30% minmax(0,1fr) }
+}
+@media(max-width:760px) {
+  header { min-height:0; padding:15px 0 10px; flex-wrap:wrap; gap:12px 18px }
+  header img { width:110px }
+  nav { order:4; width:100%; justify-content:space-between; gap:8px; padding:3px 0; font-size:13px }
+  .lang { margin-left:auto }
+  .back { padding:8px 10px; font-size:13px }
+  .intro { min-height:215px; padding:35px 0 }
+  .intro img { width:40%; bottom:-3% }
+  h1 { font-size:clamp(32px,6.6vw,46px) }
+  .intro p { margin-top:12px; font-size:16px; max-width:65% }
+  #verify,.row { grid-template-columns:minmax(0,1fr); gap:0 }
+  .drop { margin:11px; padding:24px 12px }
+  #verify { border-radius:21px }
+  .expected { padding:12px 22px 24px }
+  .row { padding:32px 0; gap:24px }
+  #data { gap:16px }
+  .manual { margin-bottom:12px }
+  summary { font-size:16px }
+  .body,details div { font-size:15px }
+  .meta,.downloads { font-size:12px }
+  #digest { font-size:clamp(12px,3.8vw,16px) }
+}
+@media(max-width:510px) {
+  .intro { min-height:0; padding:31px 0 23px }
+  h1 { font-size:clamp(30px,7vw,35px) }
+  h1 em { display:block }
+  .intro::before { background:radial-gradient(ellipse 48% 39% at 52% 43%, #feaf391a,transparent) }
+  .intro img { width:min(42%,157px); right:-4%; bottom:auto; top:11px }
+  .intro p { max-width:100%; margin-top:24px; font-size:15px }
+  .hint { font-size:14px }
+  .document { width:27px; height:30px }
+  label,.drop h2 { font-size:20px }
+  .manual summary { font-size:13px }
+  footer { font-size:13px }
+}
+@media(max-width:375px) {
+  header { gap:8px 12px }
+  header img { width:95px }
+  nav { font-size:12px }
+  h1 { font-size:26px }
+  .intro img { width:40% }
+  .downloads { gap:16px }
+  select { font-size:13px }
+}
+
+</style>
+</head>
+<body id="top">
+<header class="wrap">
+  <a href="../index.html"><img width="521" height="120" src="../../assets/zenith-wide.webp" alt="Zenith"></a>
+  <nav aria-label="On this page">
+    <a href="#verify">File check</a>
+    <a href="#data">Data</a>
+    <a href="#games">Games and Steam</a>
+  </nav>
+  <a class="lang" href="../../security/index.html" hreflang="ru" lang="ru">RU</a>
+  <a class="back" href="../index.html">Homepage <span aria-hidden="true">↗</span></a>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div><h1><em>Zenith</em> security</h1>
+    <p>Check your download against the original and see what data the app uses.</p></div>
+    <img src="../../assets/zenith-guide.webp" width="1217" height="863" alt="">
+  </section>
+  <section id="verify" aria-label="Check your download">
+    <div class="drop" id="drop">
+      <svg class="document" width="34" height="38" viewBox="0 0 34 38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 3H7a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h20a3 3 0 0 0 3-3V14L19 3Zm0 0v11h11M11 24l4 4 8-9"/></svg>
+      <h2>Check a file</h2>
+      <p class="hint">Drop an EXE or ZIP here. Your browser checks all listed releases without uploading the file.</p>
+      <input type="file" id="file" accept=".exe,.zip" hidden>
+      <button id="choose" type="button" hidden>Choose file</button>
+      <div id="result" role="status" aria-live="polite" aria-atomic="true"></div>
+      <noscript>JavaScript is off. See the manual check below.</noscript>
+    </div>
+    <div class="expected">
+      <label for="release">Published checksums</label>
+      <select id="release" disabled><optgroup label="Zenith 0.0.69"><option data-version="0.0.69" data-bytes="2297344" data-file="ZenithSetup-0.0.69.exe" value="8CDCB30F9FA334AEF416AF9A3277E2CDB0E84AC0353FDC997355FF928BA8ABB8">Online installer · 0.0.69</option><option data-version="0.0.69" data-bytes="73348096" data-file="Zenith-0.0.69-Full.exe" value="BD756A08232BD5E72738C0F1D52DF2BDB61296996EDA294431BACADB061CB97A">Full installer · 0.0.69</option><option data-version="0.0.69" data-bytes="3331651" data-file="steam-module-0.0.69.zip" value="9DCF938BBE783FFDFEAB65598C4D78ABC20DBCA4DF653F6705FEC5EDC8FC2DA1">Steam module · 0.0.69</option></optgroup>
+<optgroup label="Zenith 0.0.68"><option data-version="0.0.68" data-bytes="2185140" data-file="ForgeSetup-0.0.68.exe" value="4CB09AAFD16D45568745578EF9AD1DB3DF6251F21156380CDFA0B3DBB76FED19">Online installer · 0.0.68</option><option data-version="0.0.68" data-bytes="71060785" data-file="Zenith-0.0.68-Full.exe" value="15C1C970917E251F7B615B14CFAA88B73AFE1074AE93B2CF77E4188645A9AB0E">Full installer · 0.0.68</option><option data-version="0.0.68" data-bytes="3331641" data-file="steam-module-0.0.68.zip" value="5AA4C2C8B1F2AFE8318E356F7B4F96F2130C16681A18F76E064A2E55BF63E273">Steam module · 0.0.68</option></optgroup>
+<optgroup label="Zenith 0.0.67"><option data-version="0.0.67" data-bytes="2185072" data-file="ForgeSetup-0.0.67.exe" value="E7E26971C96ACAD7D1540482C11B0366C64DE4FC6325E88C60586EFCDD8A3D69">Online installer · 0.0.67</option><option data-version="0.0.67" data-bytes="51686010" data-file="Zenith-0.0.67-Full.exe" value="4ED71BC8870BC7BC27458B7EA21CECF0C4078C74D7593F6D4A4239C0AC5B805C">Full installer · 0.0.67</option><option data-version="0.0.67" data-bytes="3401903" data-file="steam-module-0.0.67.zip" value="BDEF019CFA5D2EFCCAF797B7559C633A0532B0FCBFBE369141C7B00900FB9933">Steam module · 0.0.67</option></optgroup>
+<optgroup label="Zenith 0.0.66"><option data-version="0.0.66" data-bytes="2185068" data-file="ForgeSetup-0.0.66.exe" value="8F840F920B70B579AB75B9F986DAA44D450A6616FB00D24E100FBC9F961E7EB4">Online installer · 0.0.66</option><option data-version="0.0.66" data-bytes="50755008" data-file="Zenith-0.0.66-offline.exe" value="79ACA6C203E91ABD0AE585A6AF362C4281AA837F5BB7ACEC9DE77EC36CB755F8">Full installer · 0.0.66</option><option data-version="0.0.66" data-bytes="3401744" data-file="steam-module-0.0.66.zip" value="844F376A44B83FF55840B76D66C75CBF8DDC45D3654D050E883CB259213C61A1">Steam module · 0.0.66</option></optgroup>
+<optgroup label="Zenith 0.0.65"><option data-version="0.0.65" data-bytes="2072644" data-file="ForgeSetup-0.0.65.exe" value="9411322A3D9225C785A59397555B1E74EB346A245AB99C7DCCCF89B21D9DFF98">Online installer · 0.0.65</option><option data-version="0.0.65" data-bytes="50255424" data-file="ForgePayload-0.0.65.exe" value="BF315F64D11E758863F2DDD37A1D4B7473B8B99EF4BE197D0A4EC570EBB2F07A">Full installer · 0.0.65</option><option data-version="0.0.65" data-bytes="3330434" data-file="steam-module-0.0.65.zip" value="23D8FB84892088B5AC6744CF8C03863D0B254D94ABB32D37BE05862C71B9E70B">Steam module · 0.0.65</option></optgroup>
+<optgroup label="Zenith 0.0.64"><option data-version="0.0.64" data-bytes="3330434" data-file="steam-module-0.0.64.zip" value="99A196F56F9620677EAFC181F33F90DBFACC910131F1A1DAD4F21B17A3094F97">Steam module · 0.0.64</option></optgroup>
+<optgroup label="Zenith 0.0.63"><option data-version="0.0.63" data-bytes="3330436" data-file="steam-module-0.0.63.zip" value="4C5ED926437011EC16E8DC2A2B051EB374E1A966740AC1D1ABFE08618A6575B1">Steam module · 0.0.63</option></optgroup>
+<optgroup label="Zenith 0.0.62"><option data-version="0.0.62" data-bytes="3330440" data-file="steam-module-0.0.62.zip" value="BB5B4F4DDD7D64776C7049C21137435DE0E21F114AB311A3019CAF0B0425F274">Steam module · 0.0.62</option></optgroup></select>
+      <div class="meta"><span id="filename">ZenithSetup-0.0.69.exe</span><span id="bytes"></span></div>
+      <div class="hashhead"><span>SHA-256</span><button type="button" id="copy" hidden>Copy</button></div>
+      <code id="digest">8CDCB30F9FA334AEF416AF9A3277E2CDB0E84AC0353FDC997355FF928BA8ABB8</code>
+      <div class="downloads"><a href="../../security/SHA256SUMS.txt" download>All checksums in TXT ↓</a>
+      <a href="../../security/releases.json" download>JSON ↓</a></div>
+    </div>
+  </section>
+  <div class="manual">
+  <details><summary>How do I check a file manually in Windows?</summary><div><p>In PowerShell, replace the filename below with the full path to your download. This command only reads the file. Compare all 64 characters with the checksum for the same version and file type.</p><code>Get-FileHash -Algorithm SHA256 -LiteralPath '.\ZenithSetup-0.0.69.exe' | Select-Object -ExpandProperty Hash</code><p>Renaming the file or adding a referral code to its name does not change the checksum. For 0.0.62–0.0.64 only Steam module records are available. If your version is listed but the checksum differs, leave the file closed and download it again from the homepage.</p><a href="../index.html#get">Go to download →</a></div></details>
+  </div>
+  <section class="row" id="checks">
+    <div><h2>What we checked</h2><p class="date">30 December 2026</p></div>
+    <div class="body">
+      <h3>Public release 0.0.69</h3>
+      <p>We compared the six published files with the release archive. All 660 listed installation files and seven Steam module libraries matched in size and SHA-256.</p>
+      <p>A SHA-256 match confirms that the file contents match the reference. Malware detection requires a separate scan.</p>
+      <h3>Local ClamAV 1.5.5 scan</h3>
+      <p>The scanner checked 1,263 files with no detections. The scan included the installers, Steam module and two installed versions of Zenith, including Preview. This is the result of one scanner for those files on that date.</p>
+      <a href="../../security/clamav-2026-12-30.txt" target="_blank" rel="noopener">View the ClamAV summary ↗</a>
+    </div>
+  </section>
+  <section class="row" id="data">
+    <h2>Data and permissions</h2>
+    <div class="body">
+      <details><summary>What changes during installation?</summary><div>Zenith runs as the current user. Windows asks for administrator rights for some system changes. You can skip the optional third-party process managers. Startup with Windows is on by default and can be turned off in Settings → App.</div></details>
+      <details><summary>Why is there a batch file in ROB RUN?</summary><div>If you choose to repair Easy Anti-Cheat, Zenith looks for fix_eac.bat in your ROB RUN folder. The game must be closed. Windows asks for administrator rights before running the file. The file belongs to the game installation and was outside the Zenith file check.</div></details>
+      <details><summary>How are settings applied?</summary><div>You can review a preset before applying it. Close your game and select Apply to write graphics settings. Zenith makes a backup first. Restore your previous settings for free from the change history.</div></details>
+      <details><summary>What can the screen scanner see?</summary><div>Choose a window or screen in the system dialog. The scanner receives video without audio. Rust genes, CS2 scores and Dota 2 heroes are recognized on your PC. Sharing the whole display can include other windows.</div></details>
+      <details><summary>Where do account and player data go?</summary><div>Zenith uses Supabase for email sign-in and cloud presets. Player lookups send a Steam profile identifier or PUBG nickname to the Zenith server, which queries the relevant service. For trials or referral days, a hash of device identifiers helps prevent repeat activation. You enter payment details with the payment provider.</div></details>
+      <details><summary>What does an error report contain?</summary><div>Automatic reports are on by default. When an error occurs, Zenith sends the app version, device details, log excerpts and recent actions to Supabase. It filters email addresses, Windows usernames and Steam IDs. Disable automatic reports in Settings → App. Manual reports can include a log archive and are linked to your account when signed in. Server retention is up to 180 days.</div></details>
+      <a class="policy" href="../../legal/privacy.html">Privacy policy (Russian) →</a>
+    </div>
+  </section>
+  <section class="row" id="games">
+    <h2>Games and Steam</h2>
+    <div class="body">
+      <p>Rules vary by feature and game. We have no publisher confirmation covering Zenith as a whole.</p>
+      <details><summary>Steam · sign-in and saved sessions</summary><div>Linking a Steam ID and signing into the Steam module are separate actions. After sign-in, the module stores the account name, refresh token and any available Steam Guard data on your PC. Windows protects these for the current user. The password is not saved in that file. A saved session lets the module act on behalf of the account.</div></details>
+      <details><summary>Steam · stats and playtime</summary><div>Viewing stats and linking a Steam ID do not start an idling job. A playtime job in the separate module simulates running games and can resume when Zenith restarts. Valve prohibits faking playtime and automating rewards. Steam may restrict the account or subscription. To end a job, select Stop for that account.<p><a href="https://store.steampowered.com/subscriber_agreement/?l=english#4" target="_blank" rel="noopener noreferrer">Steam Subscriber Agreement, section 4.C–D ↗</a></p></div></details>
+      <details><summary>Rust · crosshair, filters and Rust+</summary><div>Facepunch allows third-party crosshairs. The developer describes enhanced night vision through gamma adjustments as an unfair advantage. Third-party Rust+ clients may lead to temporary restrictions on Rust+ access.<p><a href="https://support.facepunchstudios.com/hc/en-us/articles/6142365522577-Can-I-use-third-party-crosshairs-in-Rust" target="_blank" rel="noopener noreferrer">Crosshairs ↗</a> · <a href="https://rust.facepunch.com/news/lighting-the-way" target="_blank" rel="noopener noreferrer">Night lighting ↗</a> · <a href="https://www.reddit.com/r/playrust/comments/1ylo611/comment/19u693zrh7neq/" target="_blank" rel="noopener noreferrer">Developer on Rust+ ↗</a></p></div></details>
+      <details><summary>CS2 and Dota 2 · replays and scanners</summary><div>CS2 demo analysis uses saved replays. The scoreboard and draft scanners process visible game images. Dota 2 Studio modifies local appearance files. We have no confirmation from Valve covering those scanners or file changes.<p><a href="https://help.steampowered.com/en/faqs/view/09a0-4879-4353-ef95" target="_blank" rel="noopener noreferrer">CS2 Trusted Mode ↗</a> · <a href="https://www.dota2.com/newsentry/3677788723152833273" target="_blank" rel="noopener noreferrer">Dota 2 ↗</a></p></div></details>
+      <details><summary>PUBG · graphics settings</summary><div>Zenith writes to GameUserSettings.ini while PUBG is closed. KRAFTON prohibits unauthorized INI changes. We have no approval for the specific settings edited by Zenith.<p><a href="https://pubg.com/en/clause/rules_of_conduct/label_steam/latest" target="_blank" rel="noopener noreferrer">PUBG rules ↗</a></p></div></details>
+      <details><summary>Fortnite · replays and competitions</summary><div>Saved replays are analyzed after the match. Tournaments have specific rules for tools that give an advantage during play.<p><a href="https://www.fortnite.com/competitive/rules-guidelines/rules-library/fortnite-competitive-master-rules?region=NAC" target="_blank" rel="noopener noreferrer">Competition rules ↗</a></p></div></details>
+      <details><summary>ROB RUN · inventory</summary><div>The calculator uses icons from game assets and can recognize visible inventory items. The license restricts data extraction and automated recording. We have no explicit permission covering these uses.<p><a href="https://store.steampowered.com/eula/4262460_eula_0" target="_blank" rel="noopener noreferrer">ROB RUN license ↗</a></p></div></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html#get">Download Zenith ↗</a>
+<a href="https://t.me/notefory0u" rel="noopener noreferrer" target="_blank">Support ↗</a>
+<a href="#top">Back to top ↑</a></footer>
+<script>
+(() => {
+  'use strict'
+  const byId = id => document.getElementById(id)
+  const t = (ru, en) => document.documentElement.lang === 'en' ? en : ru
+  const picker = byId('file')
+  const drop = byId('drop')
+  const select = byId('release')
+  const options = Array.from(select.options)
+  const copy = byId('copy')
+  const result = byId('result')
+  const code = byId('digest')
+  const choose = byId('choose')
+  let pending = 0, resetCopy
+
+  function updateReference() {
+    const opt = select.selectedOptions[0]
+    byId('filename').textContent = opt.dataset.file
+    byId('bytes').textContent = Number(opt.dataset.bytes).toLocaleString(t('ru-RU','en-US')) + t(' байт',' bytes')
+    code.textContent = opt.value
+    copy.textContent = t('Скопировать','Copy')
+    clearTimeout(resetCopy)
+  }
+
+  function show(state, title, explanation = '', hash = '') {
+    drop.dataset.state = state
+    const heading = document.createElement('strong')
+    heading.textContent = title
+    result.replaceChildren(heading, document.createTextNode(explanation))
+    if (hash) {
+      const digest = document.createElement('code')
+      digest.textContent = hash
+      result.append(digest)
+    }
+  }
+
+  async function check(files) {
+    const current = ++pending
+    choose.textContent = t('Другой файл','Choose another')
+    if (files.length !== 1) return show('unknown', t('Выберите один файл','Choose one file'))
+    const file = files[0]
+    if (!options.some(opt => Number(opt.dataset.bytes) === file.size)) {
+      return show('unknown', t('Размер не совпал','Unrecognized file size'),
+        t('Такого размера нет в списке. Проверьте версию и дождитесь окончания скачивания.', 'No published file has this size. Check the version and wait for your download to finish.'))
+    }
+    if (!window.crypto?.subtle) return show('unknown', t('Нужна ручная проверка','Check manually'),
+      t('В этом браузере SHA-256 недоступен. Используйте инструкцию для Windows.', 'SHA-256 is unavailable in this browser. Use the Windows steps below.'))
+    show('busy', t('Сверяем SHA-256…','Checking SHA-256…'))
+    try {
+      const bytes = await file.arrayBuffer()
+      if (current !== pending) return
+      const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
+        b => b.toString(16).padStart(2, '0')).join('').toUpperCase()
+      if (current !== pending) return
+      const match = options.find(opt => Number(opt.dataset.bytes) === file.size && opt.value === hash)
+      if (!match) return show('unknown', t('Сумма SHA-256 не совпала','SHA-256 mismatch'),
+        t('Такой суммы нет в списке. Не запускайте файл. Скачайте его заново с главной. Сумма вашего файла', 'No matching checksum. Leave this file closed and download it again from the homepage. Your checksum'), hash)
+      select.selectedIndex = match.index
+      updateReference()
+      const historical = match.dataset.version !== options[0].dataset.version
+      show('match', historical ? t('Совпадение с архивным выпуском','Matches an archived release')
+        : t('Файл совпадает с оригиналом','File matches the original'), match.label)
+    } catch {
+      if (current === pending) show('unknown', t('Не удалось прочитать файл','Cannot read the file'),
+        t('Выберите файл заново или проверьте его вручную.', 'Select it again or follow the manual steps.'))
+    }
+  }
+
+  select.disabled = false
+  select.addEventListener('change', () => {
+    pending++
+    result.replaceChildren()
+    delete drop.dataset.state
+    choose.textContent = t('Выбрать файл','Choose file')
+    updateReference()
+  })
+  updateReference()
+  copy.hidden = false
+  copy.addEventListener('click', async () => {
+    const value = code.textContent
+    try {
+      await navigator.clipboard.writeText(value)
+      if (value !== code.textContent) return
+      copy.textContent = t('Скопировано','Copied')
+    } catch {
+      if (value !== code.textContent) return
+      const range = document.createRange()
+      range.selectNodeContents(code)
+      const selection = window.getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      copy.textContent = t('Нажмите Ctrl+C','Press Ctrl+C')
+    }
+    clearTimeout(resetCopy)
+    resetCopy = setTimeout(() => { copy.textContent = t('Скопировать','Copy') }, 3000)
+  })
+  choose.hidden = false
+  choose.addEventListener('click', () => picker.click())
+  picker.addEventListener('change', () => {
+    if (picker.files.length) check(Array.from(picker.files))
+    picker.value = ''
+  })
+  const fileDrag = e => e.dataTransfer?.types.includes('Files')
+  window.addEventListener('dragover', e => { if (fileDrag(e)) e.preventDefault() })
+  window.addEventListener('drop', e => { if (fileDrag(e)) e.preventDefault() })
+  drop.addEventListener('dragover', e => {
+    if (fileDrag(e)) { e.preventDefault(); drop.classList.add('over') }
+  })
+  drop.addEventListener('dragleave', e => { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over') })
+  drop.addEventListener('drop', e => {
+    e.preventDefault()
+    drop.classList.remove('over')
+    if (e.dataTransfer?.files.length) check(Array.from(e.dataTransfer.files))
+  })
+})()
+
+</script>
+</body>
+</html>

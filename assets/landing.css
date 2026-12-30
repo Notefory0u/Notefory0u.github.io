@@ -29,7 +29,7 @@ header .wrap { height:var(--nav); justify-content:space-between; gap:28px; borde
 .actions { gap:clamp(20px,2.1vw,36px); font-size:14px; font-weight:650 }
 .lang { gap:7px; color:#cdced0 }
 .lang::before { content:""; width:17px; height:17px; background:url('globe.svg') center/contain no-repeat }
-.account { gap:9px; height:44px; padding:0 18px; background:#ffffff08; border:1px solid #ffffff27; border-radius:11px; transition:.2s }
+.account { gap:9px; height:44px; padding:0 18px; white-space:nowrap; background:#ffffff08; border:1px solid #ffffff27; border-radius:11px; transition:.2s }
 .account .i { width:18px }
 .account:hover,.btn-ghost:hover { background:#ffffff12; border-color:#ffffff60 }
 .menu { display:none }
@@ -154,6 +154,9 @@ summary::-webkit-details-marker { display:none }
 @keyframes track { 0% { left:0 } 49.99% { scale:1 1 } 50% { left:calc(100% - 70px); scale:-1 1 } 99.99% { scale:-1 1 } }
 #get .btn { width:fit-content; margin:32px auto 0 }
 .js-version { display:block }
+.verify-link { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:14px; min-height:44px }
+.verify-link span { color:var(--accent) }
+@media(hover:hover) { .verify-link:hover { color:var(--accent) } }
 .retry-release { color:var(--accent); font-weight:650; padding:6px 0 }
 .retry-release:hover { text-decoration:underline }
 .free-status:has(.js-free-status:empty) { display:none }
@@ -235,15 +238,21 @@ dialog::backdrop { background:#060709cf; backdrop-filter:blur(9px) }
   .motion-demo .motion-body p { font-size:14px }
 }
 
+@media (min-width:1221px) and (max-width:1390px) { .top { gap:22px } }
 @media (max-width:1220px) {
   .wrap { width:90% }
-  .top { gap:22px; font-size:14px }
+  .top { gap:clamp(12px,1.55vw,19px); font-size:14px }
   .actions { gap:19px }
   .account { padding-inline:12px }
   .tour { grid-template-columns:32% minmax(0,1fr); gap:5% }
   .feature-list h2 { font-size:3.65vw }
   .tab { gap:12px }
   .tab em { font-size:14px }
+}
+@media (min-width:1021px) and (max-width:1100px) {
+  header .wrap { gap:15px }
+  .brand img { width:122px }
+  .actions { gap:14px }
 }
 @media (max-width:1020px) {
   .top { max-height:calc(100vh - var(--nav)); max-height:calc(100dvh - var(--nav)); overflow-y:auto; overscroll-behavior:contain }

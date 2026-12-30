@@ -1,0 +1,152 @@
+{
+  "releases": [
+    {
+      "version": "0.0.69",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ZenithSetup-0.0.69.exe",
+          "bytes": 2297344,
+          "sha256": "8CDCB30F9FA334AEF416AF9A3277E2CDB0E84AC0353FDC997355FF928BA8ABB8"
+        },
+        {
+          "kind": "full",
+          "name": "Zenith-0.0.69-Full.exe",
+          "bytes": 73348096,
+          "sha256": "BD756A08232BD5E72738C0F1D52DF2BDB61296996EDA294431BACADB061CB97A"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.69.zip",
+          "bytes": 3331651,
+          "sha256": "9DCF938BBE783FFDFEAB65598C4D78ABC20DBCA4DF653F6705FEC5EDC8FC2DA1"
+        }
+      ]
+    },
+    {
+      "version": "0.0.68",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ForgeSetup-0.0.68.exe",
+          "bytes": 2185140,
+          "sha256": "4CB09AAFD16D45568745578EF9AD1DB3DF6251F21156380CDFA0B3DBB76FED19"
+        },
+        {
+          "kind": "full",
+          "name": "Zenith-0.0.68-Full.exe",
+          "bytes": 71060785,
+          "sha256": "15C1C970917E251F7B615B14CFAA88B73AFE1074AE93B2CF77E4188645A9AB0E"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.68.zip",
+          "bytes": 3331641,
+          "sha256": "5AA4C2C8B1F2AFE8318E356F7B4F96F2130C16681A18F76E064A2E55BF63E273"
+        }
+      ]
+    },
+    {
+      "version": "0.0.67",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ForgeSetup-0.0.67.exe",
+          "bytes": 2185072,
+          "sha256": "E7E26971C96ACAD7D1540482C11B0366C64DE4FC6325E88C60586EFCDD8A3D69"
+        },
+        {
+          "kind": "full",
+          "name": "Zenith-0.0.67-Full.exe",
+          "bytes": 51686010,
+          "sha256": "4ED71BC8870BC7BC27458B7EA21CECF0C4078C74D7593F6D4A4239C0AC5B805C"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.67.zip",
+          "bytes": 3401903,
+          "sha256": "BDEF019CFA5D2EFCCAF797B7559C633A0532B0FCBFBE369141C7B00900FB9933"
+        }
+      ]
+    },
+    {
+      "version": "0.0.66",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ForgeSetup-0.0.66.exe",
+          "bytes": 2185068,
+          "sha256": "8F840F920B70B579AB75B9F986DAA44D450A6616FB00D24E100FBC9F961E7EB4"
+        },
+        {
+          "kind": "full",
+          "name": "Zenith-0.0.66-offline.exe",
+          "bytes": 50755008,
+          "sha256": "79ACA6C203E91ABD0AE585A6AF362C4281AA837F5BB7ACEC9DE77EC36CB755F8"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.66.zip",
+          "bytes": 3401744,
+          "sha256": "844F376A44B83FF55840B76D66C75CBF8DDC45D3654D050E883CB259213C61A1"
+        }
+      ]
+    },
+    {
+      "version": "0.0.65",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ForgeSetup-0.0.65.exe",
+          "bytes": 2072644,
+          "sha256": "9411322A3D9225C785A59397555B1E74EB346A245AB99C7DCCCF89B21D9DFF98"
+        },
+        {
+          "kind": "full",
+          "name": "ForgePayload-0.0.65.exe",
+          "bytes": 50255424,
+          "sha256": "BF315F64D11E758863F2DDD37A1D4B7473B8B99EF4BE197D0A4EC570EBB2F07A"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.65.zip",
+          "bytes": 3330434,
+          "sha256": "23D8FB84892088B5AC6744CF8C03863D0B254D94ABB32D37BE05862C71B9E70B"
+        }
+      ]
+    },
+    {
+      "version": "0.0.64",
+      "files": [
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.64.zip",
+          "bytes": 3330434,
+          "sha256": "99A196F56F9620677EAFC181F33F90DBFACC910131F1A1DAD4F21B17A3094F97"
+        }
+      ]
+    },
+    {
+      "version": "0.0.63",
+      "files": [
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.63.zip",
+          "bytes": 3330436,
+          "sha256": "4C5ED926437011EC16E8DC2A2B051EB374E1A966740AC1D1ABFE08618A6575B1"
+        }
+      ]
+    },
+    {
+      "version": "0.0.62",
+      "files": [
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.62.zip",
+          "bytes": 3330440,
+          "sha256": "BB5B4F4DDD7D64776C7049C21137435DE0E21F114AB311A3019CAF0B0425F274"
+        }
+      ]
+    }
+  ]
+}
