@@ -51,9 +51,9 @@ globalThis.ZenithRelease = (() => {
   function githubLink(link, en, manifest) {
     if (!link) return
     const releases = 'https://github.com/Notefory0u/Zenith/releases'
-    const matches = manifest?.version === '0.0.69' && manifest.size === 2297344 &&
-      manifest.sha256.toUpperCase() === '8CDCB30F9FA334AEF416AF9A3277E2CDB0E84AC0353FDC997355FF928BA8ABB8'
-    link.href = matches ? releases + '/download/v0.0.69/ZenithSetup-0.0.69.exe' : releases
+    const matches = manifest?.version === '0.0.70' && manifest.size === 2307584 &&
+      manifest.sha256.toUpperCase() === '678BB0F032C9598A71A38ACAFAEF41B456199C1A234CDABC3125F1CAA05870F3'
+    link.href = matches ? releases + '/download/v0.0.70/ZenithSetup-0.0.70.exe' : releases
     link.querySelector('span').textContent = matches
       ? (en ? 'Download from GitHub' : 'Скачать с GitHub')
       : (en ? 'GitHub releases' : 'Выпуски на GitHub')

@@ -1,6 +1,29 @@
 {
   "releases": [
     {
+      "version": "0.0.70",
+      "files": [
+        {
+          "kind": "setup",
+          "name": "ZenithSetup-0.0.70.exe",
+          "bytes": 2307584,
+          "sha256": "678BB0F032C9598A71A38ACAFAEF41B456199C1A234CDABC3125F1CAA05870F3"
+        },
+        {
+          "kind": "full",
+          "name": "Zenith-0.0.70-Full.exe",
+          "bytes": 106340864,
+          "sha256": "7DD940B12AE6D2A612CC99F3F14613AF8CC1648A6B185AC48EF15D3A259F983A"
+        },
+        {
+          "kind": "steam",
+          "name": "steam-module-0.0.70.zip",
+          "bytes": 3404447,
+          "sha256": "8ABA4E3F6EC77664B5618F0B0013053373DB65151A6635D525D210194A8F1E18"
+        }
+      ]
+    },
+    {
       "version": "0.0.69",
       "files": [
         {
